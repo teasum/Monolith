@@ -32,11 +32,11 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._ES.Sparks;
 using Robust.Shared.Audio;
 
 // Mono
 using System.Numerics;
-
 namespace Content.Shared.RCD.Systems;
 
 [Virtual]
@@ -57,6 +57,7 @@ public partial class RCDSystem : EntitySystem
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TagSystem _tags = default!;
+    [Dependency] private ESSparksSystem _esSparks = default!; // ES
 
     #region Forge-Change
 
@@ -69,6 +70,7 @@ public partial class RCDSystem : EntitySystem
     private readonly ProtoId<RCDPrototype> _deconstructTileProto = "DeconstructTile";
     private readonly ProtoId<RCDPrototype> _deconstructLatticeProto = "DeconstructLattice";
     private static readonly ProtoId<TagPrototype> CatwalkTag = "Catwalk";
+    private static readonly ProtoId<TagPrototype> WindowTag = "Window"; // Forge-Change
 
     private HashSet<EntityUid> _intersectingEntities = new();
     private readonly List<EntityUid> _rpdDeconstructCandidates = new();
@@ -122,10 +124,12 @@ public partial class RCDSystem : EntitySystem
 
         // Set the current RCD prototype to the one supplied
         component.ProtoId = args.ProtoId;
-        // Forge-Change
+        // Forge-Change-start
         component.UseMirrorPrototype = false;
         component.ConstructionEntity = null;
         component.ConstructionPipeLayer = AtmosPipeLayer.Primary;
+        //Forge-Change-end
+        //_esSparks.DoSparks(uid, 1, user: args.Actor); // ES - Starlight, we don't need sparks on RCD construct selection
         UpdateCachedPrototype(uid, component);
         Dirty(uid, component);
     }
@@ -199,7 +203,16 @@ public partial class RCDSystem : EntitySystem
             }
         }
 
-        if (!IsRCDOperationStillValid(uid, component, mapGridData.Value, deconstructTarget, args.User, rpdConstructionEntity: rpdConstructionEntity))
+        /// Forge-Change-Start
+        if (!IsRCDOperationStillValid(
+                uid,
+                component,
+                mapGridData.Value,
+                deconstructTarget,
+                args.User,
+                rpdConstructionEntity: rpdConstructionEntity,
+                direction: component.ConstructionDirection))
+        /// Forge-Change-End
             return;
 
         if (!_net.IsServer)
@@ -267,6 +280,7 @@ public partial class RCDSystem : EntitySystem
         _transform.SetParent(effect, gridData.GridUid);
         _transform.SetLocalPositionNoLerp(effect, gridData.Position + new Vector2(0.5f, 0.5f));
         // </Mono>
+        _adminLogger.Add(LogType.RCD, LogImpact.Low, $"{ToPrettyString(user):user} spawned {ToPrettyString(effect):effect} with {ToPrettyString(uid):rcd/rpd/rpld} at {location}"); // Starlight, effect logging
         var ev = new RCDDoAfterEvent(
             GetNetCoordinates(mapGridData.Value.Location),
             component.ConstructionDirection,
@@ -319,8 +333,17 @@ public partial class RCDSystem : EntitySystem
         }
 
         var deconstructTarget = GetRpdDeconstructTargetFromDoAfter(args.Event);
+        /// Forge-Change-Start
 
-        if (!IsRCDOperationStillValid(uid, component, mapGridData.Value, deconstructTarget, args.Event.User, rpdConstructionEntity: args.Event.ConstructionEntity))
+        if (!IsRCDOperationStillValid(
+                uid,
+                component,
+                mapGridData.Value,
+                deconstructTarget,
+                args.Event.User,
+                rpdConstructionEntity: args.Event.ConstructionEntity,
+                direction: args.Event.Direction))
+        /// Forge-Change-End
             args.Cancel();
     }
 
@@ -342,7 +365,16 @@ public partial class RCDSystem : EntitySystem
         var deconstructTarget = GetRpdDeconstructTargetFromDoAfter(args);
 
         // Ensure the RCD operation is still valid
-        if (!IsRCDOperationStillValid(uid, component, mapGridData.Value, deconstructTarget, args.User, rpdConstructionEntity: args.ConstructionEntity))
+        /// Forge-Change-Start
+        if (!IsRCDOperationStillValid(
+                uid,
+                component,
+                mapGridData.Value,
+                deconstructTarget,
+                args.User,
+                rpdConstructionEntity: args.ConstructionEntity,
+                direction: args.Direction))
+        /// Forge-Change-End
             return;
 
         // Finalize the operation
@@ -422,7 +454,17 @@ public partial class RCDSystem : EntitySystem
 
     #region Entity construction/deconstruction rule checks
 
-    public bool IsRCDOperationStillValid(EntityUid uid, RCDComponent component, MapGridData mapGridData, EntityUid? target, EntityUid user, bool popMsgs = true, string? rpdConstructionEntity = null)
+    /// Forge-Change-Start
+    public bool IsRCDOperationStillValid(
+        EntityUid uid,
+        RCDComponent component,
+        MapGridData mapGridData,
+        EntityUid? target,
+        EntityUid user,
+        bool popMsgs = true,
+        string? rpdConstructionEntity = null,
+        Direction? direction = null)
+    /// Forge-Change-End
     {
         // Update cached prototype if required
         UpdateCachedPrototype(uid, component);
@@ -457,7 +499,7 @@ public partial class RCDSystem : EntitySystem
         if (!unobstructed)
             return false;
 
-        // Forge-Change
+        /// Forge-Change
         if (component.IsRpd
             && component.CachedPrototype.Mode == RcdMode.ConstructObject
             && rpdConstructionEntity != null
@@ -470,17 +512,39 @@ public partial class RCDSystem : EntitySystem
         }
 
         // Return whether the operation location is valid
+        /// Forge-Change-Start
         switch (component.CachedPrototype.Mode)
         {
-            case RcdMode.ConstructTile: return IsConstructionLocationValid(uid, component, mapGridData, user, popMsgs);
-            case RcdMode.ConstructObject: return IsConstructionLocationValid(uid, component, mapGridData, user, popMsgs);
+            case RcdMode.ConstructTile:
+                return IsConstructionLocationValid(uid, component, mapGridData, user, component.ConstructionDirection, popMsgs);
+            case RcdMode.ConstructObject:
+                return IsConstructionLocationValid(
+                    uid,
+                    component,
+                    mapGridData,
+                    user,
+                    direction ?? component.ConstructionDirection,
+                    popMsgs,
+                    rpdConstructionEntity,
+                    target);
+        /// Forge-Change-End
             case RcdMode.Deconstruct: return IsDeconstructionStillValid(uid, component, mapGridData, target, user, popMsgs);
         }
 
         return false;
     }
 
-    private bool IsConstructionLocationValid(EntityUid uid, RCDComponent component, MapGridData mapGridData, EntityUid user, bool popMsgs = true)
+    /// Forge-Change-Start
+    private bool IsConstructionLocationValid(
+        EntityUid uid,
+        RCDComponent component,
+        MapGridData mapGridData,
+        EntityUid user,
+        Direction direction,
+        bool popMsgs = true,
+        string? rpdConstructionEntity = null,
+        EntityUid? target = null)
+    /// Forge-Change-End
     {
         // Check rule: Must build on empty tile
         if (component.CachedPrototype.ConstructionRules.Contains(RcdConstructionRule.MustBuildOnEmptyTile) && !mapGridData.Tile.Tile.IsEmpty)
@@ -542,11 +606,42 @@ public partial class RCDSystem : EntitySystem
 
         _intersectingEntities.Clear();
         _lookup.GetLocalEntitiesIntersecting(mapGridData.GridUid, mapGridData.Position, _intersectingEntities, -0.05f, LookupFlags.Uncontained);
+        /// Forge-Change-Start
+
+        var constructionEntityPrototype = GetRpdSpawnPrototype(component, rpdConstructionEntity);
 
         foreach (var ent in _intersectingEntities)
         {
-            if (isWindow && HasComp<SharedCanBuildWindowOnTopComponent>(ent))
+            if (isWindow
+                && ent == target
+                && _tags.HasTag(ent, WindowTag)
+                && !IsDirectionalWindow(ent)
+                && IsEntityOnGridTile(ent, mapGridData))
+            {
                 continue;
+            }
+
+            if (isWindow && component.CachedPrototype.AllowMultiDirection && IsDirectionalWindow(ent))
+                continue;
+
+            if (constructionEntityPrototype != null && MetaData(ent).EntityPrototype?.ID == constructionEntityPrototype)
+            {
+                if (component.CachedPrototype.AllowMultiDirection
+                    && Transform(ent).LocalRotation.GetCardinalDir() != direction)
+                {
+                    continue;
+                }
+
+                if (popMsgs)
+                    _popup.PopupClient(Loc.GetString("rcd-component-cannot-build-identical-entity"), uid, user);
+
+                return false;
+            }
+
+            // Allow build windows on grill or window
+            if (isWindow && (HasComp<SharedCanBuildWindowOnTopComponent>(ent) || _tags.HasTag(ent, WindowTag)))
+                continue;
+            // Forge-Change-End
 
             if (isCatwalk && _tags.HasTag(ent, CatwalkTag))
             {
@@ -571,7 +666,7 @@ public partial class RCDSystem : EntitySystem
 
                     // Collision was detected
                     if (popMsgs)
-                        _popup.PopupClient(Loc.GetString("rcd-component-cannot-build-on-occupied-tile-message"), uid, user);
+                        _popup.PopupEntity(Loc.GetString("rcd-component-cannot-build-on-occupied-tile-message"), uid, user); /// Forge-Change
 
                     return false;
                 }
@@ -683,7 +778,7 @@ public partial class RCDSystem : EntitySystem
         {
             case RcdMode.ConstructTile:
                 _mapSystem.SetTile(mapGridData.GridUid, mapGridData.Component, mapGridData.Position, new Tile(_tileDefMan[component.CachedPrototype.Prototype].TileId));
-                _adminLogger.Add(LogType.RCD, LogImpact.High, $"{ToPrettyString(user):user} used RCD to set grid: {mapGridData.GridUid} {mapGridData.Position} to {component.CachedPrototype.Prototype}");
+                _adminLogger.Add(LogType.RCD, LogImpact.High, $"{ToPrettyString(user):user} used {ToPrettyString(uid):rcd} to set grid: {mapGridData.GridUid} {mapGridData.Position} to {component.CachedPrototype.Prototype}"); // Starlight, RCD uid
                 break;
 
             case RcdMode.ConstructObject:
@@ -693,6 +788,10 @@ public partial class RCDSystem : EntitySystem
                 if (string.IsNullOrEmpty(proto))
                     return;
 
+                /// Forge-Change-Start
+                if (component.CachedPrototype.ConstructionRules.Contains(RcdConstructionRule.IsWindow))
+                    DeleteWindowAtTile(component, mapGridData, direction, target);
+                /// Forge-Change-End
                 var entityCoords = _mapSystem.GridTileToLocal(mapGridData.GridUid, mapGridData.Component, mapGridData.Position);
                 var ent = Spawn(proto, entityCoords);
 
@@ -719,7 +818,7 @@ public partial class RCDSystem : EntitySystem
                         _transform.AnchorEntity(ent, xform);
                 }
 
-                // Forge-Change: logistics only — pipes encode layer via alt prototypes; SetPipeLayer resets connectors to center
+                /// Forge-Change: logistics only — pipes encode layer via alt prototypes; SetPipeLayer resets connectors to center
                 if (component.IsRpd
                     && UsesRpdLogisticsPipeLayer(component.CachedPrototype.Prototype)
                     && TryComp<AtmosPipeLayersComponent>(ent, out var pipeLayers))
@@ -742,7 +841,7 @@ public partial class RCDSystem : EntitySystem
                 else
                 {
                     // Deconstruct object
-                    _adminLogger.Add(LogType.RCD, LogImpact.High, $"{ToPrettyString(user):user} used RCD to delete {ToPrettyString(target):target}");
+                    _adminLogger.Add(LogType.RCD, LogImpact.High, $"{ToPrettyString(user):user} used {ToPrettyString(uid):rcd} to delete {ToPrettyString(target):target}"); // Starlight, RCD uid
                     QueueDel(target);
                 }
 
@@ -791,6 +890,49 @@ public partial class RCDSystem : EntitySystem
 
         SanitizeRpdConstructionEntity(uid, component);
     }
+    /// Forge-Change-Start
+    // Replace the clicked full window and directional windows facing the placement direction.
+    private void DeleteWindowAtTile(
+        RCDComponent component,
+        MapGridData mapGridData,
+        Direction direction,
+        EntityUid? target)
+    {
+        if (target is { } clicked
+            && _tags.HasTag(clicked, WindowTag)
+            && !IsDirectionalWindow(clicked)
+            && IsEntityOnGridTile(clicked, mapGridData))
+        {
+            QueueDel(clicked);
+        }
+
+        if (!component.CachedPrototype.AllowMultiDirection
+            || component.CachedPrototype.Rotation != RcdRotation.User)
+        {
+            return;
+        }
+
+        _intersectingEntities.Clear();
+        _lookup.GetLocalEntitiesIntersecting(mapGridData.GridUid, mapGridData.Position, _intersectingEntities, -0.05f, LookupFlags.Uncontained);
+
+        foreach (var entity in _intersectingEntities)
+        {
+            if (IsDirectionalWindow(entity)
+                && IsEntityOnGridTile(entity, mapGridData)
+                && Transform(entity).LocalRotation.GetCardinalDir() == direction)
+            {
+                QueueDel(entity);
+            }
+        }
+    }
+
+    private bool IsDirectionalWindow(EntityUid entity)
+    {
+        return MetaData(entity).EntityPrototype is { } prototype
+            && ProtoMan.EnumerateAllParents<EntityPrototype>(prototype.ID, includeSelf: true)
+                .Any(parent => parent.id == "WindowDirectional");
+    }
+    /// Forge-Change-End
 
     #region Forge-Change
 
