@@ -556,4 +556,30 @@ public sealed class ForgeCCVars
     public static readonly CVarDef<int> RulesChangesSeen =
         CVarDef.Create("forge.rules_changes.seen", 0, CVar.CLIENTONLY | CVar.ARCHIVE);
     #endregion
+
+    #region Radar Hull
+    /// <summary>
+    ///     Client radar hull rendering detail mode: 0 = Off, 1 = Simplified (modules only), 2 = Full (textures).
+    /// </summary>
+    public static readonly CVarDef<int> RadarHullRenderMode =
+        CVarDef.Create("forge.radar.hull_render_mode", 2, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Minimum radar minimap scale (pixels per tile) required to draw full textured ship hulls.
+    /// </summary>
+    public static readonly CVarDef<float> RadarHullMinScale =
+        CVarDef.Create("forge.radar.hull_min_scale", 0.15f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Minimum interval in seconds between server-side hull snapshot rebuilds per grid.
+    /// </summary>
+    public static readonly CVarDef<float> RadarHullScanInterval =
+        CVarDef.Create("forge.radar.hull_scan_interval", 0.75f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Maximum number of grid hull snapshots rebuilt per server tick.
+    /// </summary>
+    public static readonly CVarDef<int> RadarHullMaxRebuildsPerTick =
+        CVarDef.Create("forge.radar.hull_max_rebuilds_per_tick", 4, CVar.SERVERONLY);
+    #endregion
 }

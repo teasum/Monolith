@@ -65,6 +65,7 @@ public sealed partial class GraphicsTab : Control
 
         Control.AddOptionCheckBox(FHCCVars.RenderStarSystem, RenderStarSystemCheckBox); // Far Horizons
         WfAddWeatherQuality(); // WOLFGATE(WolfWeather)
+        ForgeAddRadarHullMode(); // Forge-Change
 
         Control.Initialize();
 

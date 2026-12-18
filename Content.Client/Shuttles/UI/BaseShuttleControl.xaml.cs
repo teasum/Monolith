@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Forge.RadarHull; // Forge-Change
 using Content.Client.UserInterface.Controls;
 using Content.Shared._Mono.GridEdgeMarker; // Mono
 using Content.Shared.Maps; // Mono
@@ -658,10 +659,24 @@ public partial class BaseShuttleControl : MapGridControl
             gridData.LastBuild = grid.Comp.LastTileModifiedTick;
         }
 
+        // Forge-Change-Start: interior-based radar hull textures & simplified module accents
+        RadarHullMesh? forgeSimplifiedMesh = null;
+        if (drawFill)
+        {
+            var hullOutcome = TryDrawOrQueueRadarHull(handle, gridToView, grid, color, queue, out forgeSimplifiedMesh);
+            if (hullOutcome == ForgeHullDrawOutcome.HandledFull)
+                return;
+        }
+        // Forge-Change-End
+
         // WOLFGATE(AsteroidMining) START: queued grids are transformed and drawn with the rest of their loop
         if (queue)
         {
             WfQueueGrid(handle, gridToView, gridData, color, alpha, drawFill);
+            // Forge-Change-Start
+            if (drawFill && forgeSimplifiedMesh != null)
+                ForgeQueueOrDrawSimplifiedModules(handle, gridToView, forgeSimplifiedMesh, true);
+            // Forge-Change-End
             return;
         }
         // WOLFGATE END
@@ -691,6 +706,11 @@ public partial class BaseShuttleControl : MapGridControl
                 var count = end - start;
                 handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, new Span<Vector2>(_allVertices, start, count), fillColor);
             }
+
+            // Forge-Change-Start
+            if (forgeSimplifiedMesh != null)
+                ForgeQueueOrDrawSimplifiedModules(handle, gridToView, forgeSimplifiedMesh, false);
+            // Forge-Change-End
         }
         else
         {

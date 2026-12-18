@@ -852,6 +852,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         {
             if (renderFill)
             {
+                // Forge-Change: ourGrid fill was already drawn above with self IFF color.
+                if (ourGrid != null && grid.Owner == ourGrid.Value.Owner)
+                    continue;
+
                 var detectionLevel = _consoleEntity == null ? DetectionLevel.Detected : GetGridDetected(grid.Owner);
                 var blipOnly = detectionLevel != DetectionLevel.Detected; // don't show outline outside of detection radius even if IFF on
 

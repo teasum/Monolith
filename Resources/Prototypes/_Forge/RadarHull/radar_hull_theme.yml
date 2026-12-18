@@ -1,0 +1,144 @@
+- type: radarHullTheme
+  id: Default
+  atlasTexture: /Textures/_Forge/RadarHull/hull_atlas.png
+  atlasSize: 256, 256
+  tilePixelSize: 16
+  hullTintStrength: 0.78
+  outerHullBrightness: 1.0
+  bulkheadBrightness: 0.92
+  deckBrightness: 0.86
+
+  # 4-quadrant autotile templates (like SS14 wall corners)
+  outerHullCorners:
+    outerCorner: 0, 0
+    horizontalEdge: 16, 0
+    verticalEdge: 32, 0
+    innerCorner: 48, 0
+    interior: 64, 0
+
+  bulkheadCorners:
+    outerCorner: 0, 16
+    horizontalEdge: 16, 16
+    verticalEdge: 32, 16
+    innerCorner: 48, 16
+    interior: 64, 16
+
+  # Multi-tile and single-tile interior deck patterns (chunk-local 8x8 layout)
+  deckPatterns:
+    - id: deck_2x6_spine
+      size: 2, 6
+      allowRotate: true
+      priority: 30
+      weight: 12
+      atlasPos: 64, 80
+    - id: deck_2x6_corridor
+      size: 2, 6
+      allowRotate: true
+      priority: 30
+      weight: 10
+      atlasPos: 96, 80
+    - id: deck_3x3_citadel
+      size: 3, 3
+      allowRotate: false
+      priority: 25
+      weight: 8
+      atlasPos: 128, 80
+    - id: deck_2x4_bay
+      size: 2, 4
+      allowRotate: true
+      priority: 20
+      weight: 12
+      atlasPos: 0, 80
+    - id: deck_2x4_ribs
+      size: 2, 4
+      allowRotate: true
+      priority: 20
+      weight: 10
+      atlasPos: 32, 80
+    - id: deck_2x2_bay
+      size: 2, 2
+      allowRotate: true
+      priority: 10
+      weight: 14
+      atlasPos: 96, 48
+    - id: deck_2x2_hatch
+      size: 2, 2
+      allowRotate: false
+      priority: 10
+      weight: 10
+      atlasPos: 128, 48
+    - id: deck_2x2_brace
+      size: 2, 2
+      allowRotate: false
+      priority: 10
+      weight: 10
+      atlasPos: 160, 48
+    - id: deck_1x2_panel
+      size: 1, 2
+      allowRotate: true
+      priority: 5
+      weight: 12
+      atlasPos: 64, 48
+    - id: deck_1x2_duct
+      size: 1, 2
+      allowRotate: true
+      priority: 5
+      weight: 10
+      atlasPos: 80, 48
+    - id: deck_1x1_plate
+      size: 1, 1
+      allowRotate: false
+      priority: 0
+      weight: 20
+      atlasPos: 0, 48
+    - id: deck_1x1_rivets
+      size: 1, 1
+      allowRotate: false
+      priority: 0
+      weight: 12
+      atlasPos: 16, 48
+    - id: deck_1x1_vent
+      size: 1, 1
+      allowRotate: false
+      priority: 0
+      weight: 8
+      atlasPos: 32, 48
+    - id: deck_1x1_conduit
+      size: 1, 1
+      allowRotate: false
+      priority: 0
+      weight: 8
+      atlasPos: 48, 48
+
+  # Temporary subsystem highlight colors (easy to customize here)
+  moduleStyles:
+    Thruster:
+      color: "#28E84C"
+      activeColor: "#6BFF84"
+      atlasPos: 0, 32
+      activeAtlasPos: 16, 32
+      clusterSize: 2, 1
+      clusterAtlasPos: 160, 128
+      rotateWithEntity: true
+    Weapon:
+      color: "#2EA8FF"
+      atlasPos: 32, 32
+      clusterSize: 2, 1
+      clusterAtlasPos: 192, 128
+      rotateWithEntity: true
+    Reactor:
+      color: "#FF8A1A"
+      activeColor: "#FFB03A"
+      atlasPos: 48, 32
+      clusterSize: 2, 2
+      clusterAtlasPos: 128, 128
+      rotateWithEntity: false
+    Shield:
+      color: "#4DE6FF"
+      activeColor: "#8CF2FF"
+      atlasPos: 64, 32
+      rotateWithEntity: false
+    Bridge:
+      color: "#FFD954"
+      atlasPos: 80, 32
+      rotateWithEntity: false

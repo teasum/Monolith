@@ -66,11 +66,16 @@ public partial class BaseShuttleControl
     /// <summary>Draws every queued grid.</summary>
     protected void WfFlushGrids(DrawingHandleScreen handle)
     {
-        if (_wfGridBatchCount == 0)
-            return;
+        if (_wfGridBatchCount > 0)
+        {
+            handle.DrawPrimitives(_wfGridBatchTopology, Texture.White,
+                new ReadOnlySpan<DrawVertexUV2DColor>(_wfGridBatch, 0, _wfGridBatchCount));
+            _wfGridBatchCount = 0;
+        }
 
-        handle.DrawPrimitives(_wfGridBatchTopology, Texture.White,
-            new ReadOnlySpan<DrawVertexUV2DColor>(_wfGridBatch, 0, _wfGridBatchCount));
-        _wfGridBatchCount = 0;
+        // Forge-Change-Start: flush queued textured ship hulls & simplified modules after flat fills
+        ForgeFlushHullBatch(handle);
+        ForgeFlushSimplifiedModules(handle);
+        // Forge-Change-End
     }
 }
