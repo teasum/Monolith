@@ -1,0 +1,114 @@
+- type: forgeMinigame
+  id: ForgeMinigameBandage
+  title: forge-minigame-bandage-title
+  hint: forge-minigame-bandage-hint
+  authority: ClientSimulatedValidated
+  display: CompactOverlay
+  captureKeyboard: false
+  allowPause: false
+  allowRestart: false
+  minDurationSeconds: 0.35
+  maxDurationSeconds: 12
+  preferredSize: 360, 200
+  tags:
+  - Medical
+  - Bandage
+  config: !type:TracePathMinigameConfig
+    pattern: BandageWrap
+    theme: MedicalArm
+    loops: 3
+    corridorRadius: 0.11
+    checkpoints: 5
+    minCoverage: 0.65
+
+- type: forgeMinigame
+  id: ForgeMinigameTimingDemo
+  title: forge-minigame-timing-title
+  hint: forge-minigame-timing-hint
+  authority: ClientSimulatedValidated
+  display: CompactOverlay
+  captureKeyboard: false
+  allowPause: false
+  allowRestart: false
+  minDurationSeconds: 0.25
+  maxDurationSeconds: 18
+  preferredSize: 360, 145
+  tags:
+  - Technical
+  config: !type:TimingBarMinigameConfig
+    stages: 3
+    cursorSpeed: 1.05
+    speedStepPerStage: 0.16
+    oscillate: true
+    zoneWidth: 0.20
+    perfectZoneWidth: 0.055
+    maxMisses: 1
+
+- type: forgeMinigame
+  id: ForgeMinigameSequenceServerDemo
+  title: forge-minigame-sequence-title
+  hint: forge-minigame-sequence-hint
+  authority: ServerAuthoritative
+  display: ActionWindow
+  captureKeyboard: false
+  allowPause: false
+  allowRestart: false
+  minDurationSeconds: 0.1
+  maxDurationSeconds: 25
+  preferredSize: 380, 165
+  tags:
+  - Hacking
+  config: !type:SequenceMinigameConfig
+    length: 4
+    symbolCount: 4
+    mode: PromptVisible
+    labelStyle: Arrows
+    maxMistakes: 1
+    minStepSeconds: 0.06
+
+- type: forgeMinigame
+  id: ForgeMinigameBalanceDemo
+  title: forge-minigame-balance-title
+  hint: forge-minigame-balance-hint
+  authority: ClientSimulatedValidated
+  display: CompactOverlay
+  captureKeyboard: false
+  allowPause: false
+  allowRestart: false
+  minDurationSeconds: 0.4
+  maxDurationSeconds: 25
+  preferredSize: 340, 175
+  tags:
+  - Engineering
+  config: !type:BalanceGaugeMinigameConfig
+    holdAcceleration: 2.5
+    gravity: 2.0
+    maxVelocity: 1.55
+    targetZoneHeight: 0.30
+    targetDriftSpeed: 0.78
+    chargeRate: 0.36
+    drainRate: 0.20
+    startCharge: 0.25
+    targetCharge: 1.0
+
+- type: forgeMinigame
+  id: ForgeMinigameAstroDodge
+  title: forge-minigame-astrododge-title
+  hint: forge-minigame-astrododge-hint
+  authority: ClientSimulatedValidated
+  display: StandaloneWindow
+  captureKeyboard: true
+  allowPause: true
+  allowRestart: true
+  minDurationSeconds: 0.3
+  maxDurationSeconds: 0
+  preferredSize: 460, 320
+  tags:
+  - Arcade
+  config: !type:AstroDodgeConfig
+    virtualWidth: 360
+    virtualHeight: 240
+    startingLives: 3
+    targetScore: 0
+    asteroidInterval: 0.72
+    orbInterval: 2.4

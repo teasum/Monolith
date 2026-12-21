@@ -244,6 +244,26 @@ public sealed class ForgeCCVars
         CVarDef.Create("forge.mapping.palette_recents", "", CVar.CLIENTONLY | CVar.ARCHIVE);
     #endregion
 
+    #region Minigames
+    /// <summary>
+    ///     Enables the Corvax Forge minigame framework globally.
+    /// </summary>
+    public static readonly CVarDef<bool> MinigamesEnabled =
+        CVarDef.Create("forge.minigames.enabled", true, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     When enabled, using gauze triggers the bandaging minigame instead of the standard DoAfter.
+    /// </summary>
+    public static readonly CVarDef<bool> MinigamesBandageEnabled =
+        CVarDef.Create("forge.minigames.bandage_enabled", false, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     Allowed network latency tolerance in seconds when validating client-simulated minigame timings.
+    /// </summary>
+    public static readonly CVarDef<float> MinigamesValidationToleranceSeconds =
+        CVarDef.Create("forge.minigames.validation_tolerance_seconds", 0.6f, CVar.SERVERONLY);
+    #endregion
+
     #region Physic
     /// <summary>
     ///     Nudge entities that stay in hard contact with static geometry for a long time (anti-stuck).

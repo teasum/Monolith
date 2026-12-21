@@ -1,0 +1,60 @@
+- type: entity
+  id: ForgeTrainingBandage
+  parent: Gauze1
+  name: training bandage
+  description: A practice roll of sterile gauze fitted with tension sensors. Triggers the bandaging minigame even on healthy targets.
+  components:
+  - type: ForgeTrainingBandage
+    minigame: ForgeMinigameBandage
+
+- type: entity
+  id: ArcadeForgeAstroDodge
+  parent: ArcadeBase
+  name: forge multi-arcade
+  description: An arcade cabinet loaded with Corvax Forge minigames and local high scores.
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/arcade.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      state: arcade
+    - map: ["computerLayerScreen"]
+      state: screen_invaders
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: panel
+      visible: false
+  - type: ForgeMinigameHost
+    catalogTitle: forge-minigame-catalog-title
+    games:
+    - ForgeMinigameAstroDodge
+    - ForgeMinigameTimingDemo
+    - ForgeMinigameBalanceDemo
+    requirePower: true
+    allowSpectators: true
+    singlePlayerLock: false
+    openOnActivate: true
+
+- type: entity
+  id: AstroDodgeCartridge
+  parent: NFBasePDACartridge
+  name: astrododge cartridge
+  description: A pocket arcade cartridge containing AstroDodge.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart-y
+  - type: UIFragment
+    ui: !type:ForgeMinigameCartridgeUi
+  - type: Cartridge
+    programName: forge-minigame-astrododge-program-name
+    icon:
+      sprite: Structures/Machines/arcade.rsi
+      state: screen_invaders
+  - type: ForgeMinigameCartridge
+    minigame: ForgeMinigameAstroDodge
+  - type: ForgeMinigameHost
+    games:
+    - ForgeMinigameAstroDodge
+    requirePower: false
+    allowSpectators: false
+    openOnActivate: false
