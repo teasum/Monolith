@@ -3,6 +3,7 @@ using Content.Shared._Forge.Minigames;
 using Robust.Client.UserInterface;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Reflection;
 
 namespace Content.Client._Forge.Minigames;
 
@@ -14,6 +15,7 @@ public sealed partial class ClientForgeMinigameSystem : EntitySystem
 {
     [Dependency] private IDynamicTypeFactory _typeFactory = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IReflectionManager _reflection = default!;
     [Dependency] private IUserInterfaceManager _uiManager = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
@@ -32,7 +34,7 @@ public sealed partial class ClientForgeMinigameSystem : EntitySystem
     {
         base.Initialize();
 
-        _registry.Initialize(IoCManager.Resolve<Robust.Shared.Reflection.IReflectionManager>());
+        _registry.Initialize(_reflection);
 
         SubscribeNetworkEvent<ForgeMinigameStartNetworkEvent>(OnStartNetwork);
         SubscribeNetworkEvent<ForgeMinigameStateNetworkEvent>(OnStateNetwork);

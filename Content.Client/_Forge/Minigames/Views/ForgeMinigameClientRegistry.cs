@@ -1,4 +1,3 @@
-using System.Reflection;
 using Content.Shared._Forge.Minigames;
 using Robust.Shared.Reflection;
 
@@ -24,7 +23,7 @@ public sealed class ForgeMinigameClientRegistry
             if (type.IsAbstract || type.IsGenericTypeDefinition)
                 continue;
 
-            var idAttr = type.GetCustomAttribute<ForgeMinigameIdAttribute>();
+            var idAttr = Attribute.GetCustomAttribute(type, typeof(ForgeMinigameIdAttribute)) as ForgeMinigameIdAttribute;
             if (idAttr != null && !string.IsNullOrWhiteSpace(idAttr.Id))
                 _viewsById[idAttr.Id] = type;
 
