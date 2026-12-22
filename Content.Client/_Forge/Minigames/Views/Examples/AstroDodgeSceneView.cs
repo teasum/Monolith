@@ -16,6 +16,8 @@ public sealed class AstroDodgeSceneView : ForgeMinigameSceneView<AstroDodgeConfi
     private AstroDodgeInputBits _lastBits;
     private bool _finished;
     private int _lastScore;
+    private int _lastWave = 1;
+    private string _waveLabel = "WAVE 1";
 
     protected override Vector2 DefaultVirtualSize =>
         Context == null ? new Vector2(360f, 240f) : new Vector2(Config.VirtualWidth, Config.VirtualHeight);
@@ -29,6 +31,8 @@ public sealed class AstroDodgeSceneView : ForgeMinigameSceneView<AstroDodgeConfi
         _lastBits = AstroDodgeInputBits.None;
         _finished = false;
         _lastScore = 0;
+        _lastWave = _sim.Wave;
+        _waveLabel = $"WAVE {_lastWave}";
 
         _stars.Clear();
         var starRng = new MinigameRng(Context.Seed ^ 0x1337BEEF);
@@ -41,7 +45,7 @@ public sealed class AstroDodgeSceneView : ForgeMinigameSceneView<AstroDodgeConfi
         }
 
         Context.SetHudScore(0);
-        Context.SetHudStatus(Loc.GetString("forge-minigame-astrododge-status", ("lives", _sim.Lives), ("wave", _sim.Wave)));
+        UpdateHudStatus();
     }
 
     protected override void OnSceneUpdate(float dt)
@@ -79,13 +83,24 @@ public sealed class AstroDodgeSceneView : ForgeMinigameSceneView<AstroDodgeConfi
             Context.PlaySound("/Audio/Effects/kaching.ogg", -10f);
         }
 
+        var statusChanged = false;
         if ((_sim.LastEvents & AstroDodgeEventFlags.ShipHit) != 0)
         {
             Particles.EmitBurst(_sim.LastEventPosition, 26, Color.FromHex("#FF6E4A"), 36f, 120f, 0.55f, 3f);
             Particles.AddShake(5f, 0.25f);
             Context.PlaySound("/Audio/Machines/buzz-two.ogg", -6f);
-            Context.SetHudStatus(Loc.GetString("forge-minigame-astrododge-status", ("lives", _sim.Lives), ("wave", _sim.Wave)));
+            statusChanged = true;
         }
+
+        if (_sim.Wave != _lastWave)
+        {
+            _lastWave = _sim.Wave;
+            _waveLabel = $"WAVE {_lastWave}";
+            statusChanged = true;
+        }
+
+        if (statusChanged)
+            UpdateHudStatus();
 
         if (_sim.Score != _lastScore)
         {
@@ -97,7 +112,7 @@ public sealed class AstroDodgeSceneView : ForgeMinigameSceneView<AstroDodgeConfi
         {
             _finished = true;
             var outcome = _sim.Won ? ForgeMinigameOutcome.Succeeded : ForgeMinigameOutcome.Failed;
-            var quality = _sim.Won ? 1f : MinigameMath.Clamp01(_sim.Score / 500f);
+            var quality = AstroDodgeSim.ComputeQuality(Config, _sim.Won, _sim.Score);
             var proof = new AstroDodgeProof(new List<AstroDodgeInputFrame>(_frames), _sim.Tick);
             Context.Complete(outcome, quality, _sim.Score, proof);
         }
@@ -148,11 +163,16 @@ public sealed class AstroDodgeSceneView : ForgeMinigameSceneView<AstroDodgeConfi
         }
 
         // Top HUD bar inside canvas.
-        draw.Text($"WAVE {_sim.Wave}", new Vector2(8f, 4f), 11f, Color.FromHex("#9DB5D9"), bold: true);
+        draw.Text(_waveLabel, new Vector2(8f, 4f), 11f, Color.FromHex("#9DB5D9"), bold: true);
         for (var i = 0; i < _sim.Lives; i++)
         {
             draw.Circle(new Vector2(Config.VirtualWidth - 12f - i * 14f, 10f), 4f, Color.FromHex("#FF6464"));
         }
+    }
+
+    private void UpdateHudStatus()
+    {
+        Context.SetHudStatus(Loc.GetString("forge-minigame-astrododge-status", ("lives", _sim.Lives), ("wave", _sim.Wave)));
     }
 
     private AstroDodgeInputBits ReadInputBits()

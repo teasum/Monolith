@@ -1,6 +1,7 @@
 using Content.Server.Administration.Logs;
 using Content.Server.Power.Components;
 using Content.Shared._Forge.Minigames;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Database;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
@@ -21,8 +22,10 @@ public sealed partial class ForgeMinigameHostSystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private ServerForgeMinigameSystem _minigames = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
 
     public override void Initialize()
     {
@@ -56,8 +59,13 @@ public sealed partial class ForgeMinigameHostSystem : EntitySystem
 
     private void OnGetVerbs(Entity<ForgeMinigameHostComponent> ent, ref GetVerbsEvent<ActivationVerb> args)
     {
-        if (!args.CanAccess || !args.CanInteract || ent.Comp.Games.Count == 0)
+        if (!args.CanAccess
+            || !args.CanInteract
+            || ent.Comp.Games.Count == 0
+            || (!ent.Comp.OpenOnActivate && !ent.Comp.OpenOnUseInHand))
+        {
             return;
+        }
 
         if (!IsPowered(ent))
             return;
@@ -92,7 +100,7 @@ public sealed partial class ForgeMinigameHostSystem : EntitySystem
 
     private void OnCatalogLaunch(ForgeMinigameHostLaunchNetworkEvent msg, EntitySessionEventArgs args)
     {
-        if (args.SenderSession.AttachedEntity is not { } user)
+        if (args.SenderSession.AttachedEntity is not { } user || TerminatingOrDeleted(user))
             return;
 
         if (!TryGetEntity(msg.HostNetEntity, out var hostUid) || !TryComp<ForgeMinigameHostComponent>(hostUid, out var comp))
@@ -101,8 +109,14 @@ public sealed partial class ForgeMinigameHostSystem : EntitySystem
         if (!comp.Games.Contains(msg.PrototypeId) || !IsPowered((hostUid.Value, comp)))
             return;
 
+        if (!_actionBlocker.CanInteract(user, hostUid.Value) || !_interaction.InRangeUnobstructed(user, hostUid.Value))
+            return;
+
         if (msg.Spectate)
         {
+            if (!comp.AllowSpectators)
+                return;
+
             foreach (var session in _minigames.GetHostSessions(hostUid.Value))
             {
                 if (session.Prototype.ID == msg.PrototypeId)
@@ -153,6 +167,16 @@ public sealed partial class ForgeMinigameHostSystem : EntitySystem
         if (!TryComp<ActorComponent>(user, out var actor))
             return false;
 
+        HashSet<string>? spectatableGames = null;
+        if (ent.Comp.AllowSpectators)
+        {
+            foreach (var s in _minigames.GetHostSessions(ent.Owner))
+            {
+                if (s.User != user)
+                    (spectatableGames ??= new HashSet<string>()).Add(s.Prototype.ID);
+            }
+        }
+
         var entries = new List<ForgeMinigameCatalogEntry>(ent.Comp.Games.Count);
         foreach (var gameId in ent.Comp.Games)
         {
@@ -165,19 +189,7 @@ public sealed partial class ForgeMinigameHostSystem : EntitySystem
                 bestPlayer = list[0].PlayerName;
             }
 
-            var canSpectate = false;
-            if (ent.Comp.AllowSpectators)
-            {
-                foreach (var s in _minigames.GetHostSessions(ent.Owner))
-                {
-                    if (s.Prototype.ID == gameId && s.User != user)
-                    {
-                        canSpectate = true;
-                        break;
-                    }
-                }
-            }
-
+            var canSpectate = spectatableGames != null && spectatableGames.Contains(gameId);
             entries.Add(new ForgeMinigameCatalogEntry(gameId, title, bestScore, bestPlayer, canSpectate));
         }
 
@@ -207,10 +219,14 @@ public sealed partial class ForgeMinigameHostSystem : EntitySystem
         if (ent.Comp.HighScores.TryGetValue(gameId, out var scores) && scores.Count > 0)
             bestScore = scores[0].Score;
 
+        var interrupts = ForgeMinigameInterruptRules.DefaultStandalone();
+        if (ent.Comp.OpenOnActivate && !ent.Comp.OpenOnUseInHand)
+            interrupts.DistanceThreshold = SharedInteractionSystem.InteractionRange;
+
         var startArgs = new ForgeMinigameStartArgs(user, gameId, eventTarget: ent.Owner, host: ent.Owner)
         {
             DisplayOverride = ForgeMinigameDisplayMode.StandaloneWindow,
-            InterruptsOverride = ForgeMinigameInterruptRules.DefaultStandalone(),
+            InterruptsOverride = interrupts,
             AllowSpectators = ent.Comp.AllowSpectators,
             HighScore = bestScore,
         };
@@ -244,7 +260,6 @@ public sealed partial class ForgeMinigameHostSystem : EntitySystem
         if (list.Count > max)
             list.RemoveRange(max, list.Count - max);
 
-        Dirty(ent);
         return isNewTop;
     }
 }

@@ -75,9 +75,7 @@ public sealed class ForgeMinigameCanvas : Control
     {
         base.MouseMove(args);
         UpdateViewportTransform();
-        var vp = ScreenToVirtual(args.RelativePixelPosition);
-        var inside = vp.X >= 0f && vp.Y >= 0f && vp.X <= _virtualSize.X && vp.Y <= _virtualSize.Y;
-        Input.SetPointer(vp, inside);
+        UpdatePointer(args.RelativePixelPosition);
     }
 
     protected override void MouseExited()
@@ -91,11 +89,7 @@ public sealed class ForgeMinigameCanvas : Control
         base.KeyBindDown(args);
         UpdateViewportTransform();
         if (args.PointerLocation.IsValid)
-        {
-            var vp = ScreenToVirtual(args.PointerLocation.Position - GlobalPixelPosition);
-            var inside = vp.X >= 0f && vp.Y >= 0f && vp.X <= _virtualSize.X && vp.Y <= _virtualSize.Y;
-            Input.SetPointer(vp, inside);
-        }
+            UpdatePointer(args.PointerLocation.Position - GlobalPixelPosition);
 
         Input.HandleKeyDown(args, CaptureKeyboard);
     }
@@ -131,6 +125,13 @@ public sealed class ForgeMinigameCanvas : Control
         _viewportOrigin = new Vector2(
             (size.X - _virtualSize.X * _viewportScale) * 0.5f,
             (size.Y - _virtualSize.Y * _viewportScale) * 0.5f);
+    }
+
+    private void UpdatePointer(Vector2 localPixelPos)
+    {
+        var vp = ScreenToVirtual(localPixelPos);
+        var inside = vp.X >= 0f && vp.Y >= 0f && vp.X <= _virtualSize.X && vp.Y <= _virtualSize.Y;
+        Input.SetPointer(vp, inside);
     }
 
     private Vector2 ScreenToVirtual(Vector2 pixelPos)

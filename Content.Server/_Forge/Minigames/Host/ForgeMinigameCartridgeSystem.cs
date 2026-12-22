@@ -20,24 +20,12 @@ public sealed partial class ForgeMinigameCartridgeSystem : EntitySystem
 
         SubscribeLocalEvent<ForgeMinigameCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
         SubscribeLocalEvent<ForgeMinigameCartridgeComponent, CartridgeMessageEvent>(OnMessage);
+        SubscribeLocalEvent<ForgeMinigameCartridgeComponent, ForgeMinigameEndedEvent>(OnMinigameEnded, after: [typeof(ForgeMinigameHostSystem)]);
     }
 
     private void OnUiReady(Entity<ForgeMinigameCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
-        var title = _proto.TryIndex(ent.Comp.Minigame, out var proto)
-            ? Loc.GetString(proto.Title)
-            : ent.Comp.Minigame.Id;
-
-        var running = TryComp<ForgeMinigameHostComponent>(ent, out _) && HasActiveHostSession(ent.Owner);
-        var best = 0;
-        if (TryComp<ForgeMinigameHostComponent>(ent, out var host)
-            && host.HighScores.TryGetValue(ent.Comp.Minigame, out var scores)
-            && scores.Count > 0)
-        {
-            best = scores[0].Score;
-        }
-
-        _cartridgeLoader.UpdateCartridgeUiState(args.Loader, new ForgeMinigameCartridgeUiState(title, best, running));
+        UpdateUiState(ent, args.Loader);
     }
 
     private void OnMessage(Entity<ForgeMinigameCartridgeComponent> ent, ref CartridgeMessageEvent args)
@@ -55,18 +43,38 @@ public sealed partial class ForgeMinigameCartridgeSystem : EntitySystem
         {
             DisplayOverride = ForgeMinigameDisplayMode.StandaloneWindow,
             InterruptsOverride = ForgeMinigameInterruptRules.DefaultStandalone(),
+            HighScore = GetBestScore(ent.Owner, ent.Comp.Minigame),
         };
 
         _minigames.TryStart(startArgs, out _);
     }
 
-    private bool HasActiveHostSession(EntityUid hostUid)
+    private void OnMinigameEnded(EntityUid uid, ForgeMinigameCartridgeComponent comp, ForgeMinigameEndedEvent args)
     {
-        foreach (var _ in _minigames.GetHostSessions(hostUid))
+        var parent = Transform(uid).ParentUid;
+        if (parent.IsValid() && TryComp<CartridgeLoaderComponent>(parent, out var loader) && loader.ActiveProgram == uid)
+            UpdateUiState((uid, comp), parent, loader);
+    }
+
+    private void UpdateUiState(Entity<ForgeMinigameCartridgeComponent> ent, EntityUid loaderUid, CartridgeLoaderComponent? loader = null)
+    {
+        var title = _proto.TryIndex(ent.Comp.Minigame, out var proto)
+            ? Loc.GetString(proto.Title)
+            : ent.Comp.Minigame.Id;
+
+        var best = GetBestScore(ent.Owner, ent.Comp.Minigame);
+        _cartridgeLoader.UpdateCartridgeUiState(loaderUid, new ForgeMinigameCartridgeUiState(title, best), loader: loader);
+    }
+
+    private int GetBestScore(EntityUid hostUid, string minigameId)
+    {
+        if (TryComp<ForgeMinigameHostComponent>(hostUid, out var host)
+            && host.HighScores.TryGetValue(minigameId, out var scores)
+            && scores.Count > 0)
         {
-            return true;
+            return scores[0].Score;
         }
 
-        return false;
+        return 0;
     }
 }

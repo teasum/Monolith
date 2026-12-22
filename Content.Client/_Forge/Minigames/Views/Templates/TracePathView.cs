@@ -7,9 +7,13 @@ public sealed class TracePathView : ForgeMinigameSceneView<TracePathMinigameConf
 {
     private List<Vector2> _path = new();
     private List<Vector2> _checkpoints = new();
+    private Vector2[] _virtualPath = Array.Empty<Vector2>();
+    private Vector2[] _virtualCheckpoints = Array.Empty<Vector2>();
     private readonly List<TraceSample> _samples = new();
-    private readonly List<Vector2> _drawn = new();
+    private readonly List<Vector2> _drawnVirtual = new();
+    private string _counterText = "0/0";
     private float _corridor;
+    private float _totalDistError;
     private int _nextCheckpoint;
     private bool _drawing;
     private bool _finished;
@@ -24,13 +28,28 @@ public sealed class TracePathView : ForgeMinigameSceneView<TracePathMinigameConf
         _path = TracePathMath.BuildPath(Context.Seed, Config, Context.DifficultyMultiplier);
         _corridor = TracePathMath.EffectiveCorridorRadius(Config, Context.DifficultyMultiplier);
         _checkpoints = TracePathMath.BuildCheckpoints(_path, Config.Checkpoints);
+
+        _virtualPath = new Vector2[_path.Count];
+        for (var i = 0; i < _path.Count; i++)
+        {
+            _virtualPath[i] = ToVirtual(_path[i]);
+        }
+
+        _virtualCheckpoints = new Vector2[_checkpoints.Count];
+        for (var i = 0; i < _checkpoints.Count; i++)
+        {
+            _virtualCheckpoints[i] = ToVirtual(_checkpoints[i]);
+        }
+
         _samples.Clear();
-        _drawn.Clear();
+        _drawnVirtual.Clear();
         _nextCheckpoint = 0;
+        _counterText = $"0/{_checkpoints.Count}";
         _drawing = false;
         _finished = false;
         _sampleCooldown = 0f;
         _insideCount = 0;
+        _totalDistError = 0f;
 
         Context.SetHudStatus(Loc.GetString("forge-minigame-trace-prompt"));
     }
@@ -58,13 +77,7 @@ public sealed class TracePathView : ForgeMinigameSceneView<TracePathMinigameConf
         }
 
         if (_drawing && !Input.PrimaryMouseDown && _nextCheckpoint >= _checkpoints.Count)
-        {
             FinishTrace();
-        }
-        else if (_drawing && Input.PrimaryMouseJustReleased && _nextCheckpoint >= _checkpoints.Count)
-        {
-            FinishTrace();
-        }
     }
 
     private void RecordSample(Vector2 normPos)
@@ -77,21 +90,25 @@ public sealed class TracePathView : ForgeMinigameSceneView<TracePathMinigameConf
 
         var clamped = new Vector2(MinigameMath.Clamp01(normPos.X), MinigameMath.Clamp01(normPos.Y));
         _samples.Add(new TraceSample(clamped.X, clamped.Y, Context.ElapsedSeconds));
-        _drawn.Add(clamped);
+        _drawnVirtual.Add(ToVirtual(clamped));
 
         var dist = MinigameMath.DistanceToPolyline(clamped, _path);
+        _totalDistError += dist;
         if (dist <= _corridor)
             _insideCount++;
 
-        var cpRadius = _corridor * 1.45f;
+        var cpRadius = _corridor * TracePathMath.CheckpointRadiusMultiplier;
+        var prevCheckpoint = _nextCheckpoint;
         while (_nextCheckpoint < _checkpoints.Count && Vector2.Distance(clamped, _checkpoints[_nextCheckpoint]) <= cpRadius)
         {
-            var visual = ToVirtual(_checkpoints[_nextCheckpoint]);
-            Particles.EmitBurst(visual, 10, Color.FromHex("#5CC882"), 18f, 65f, 0.35f, 2f);
+            Particles.EmitBurst(_virtualCheckpoints[_nextCheckpoint], 10, Color.FromHex("#5CC882"), 18f, 65f, 0.35f, 2f);
             Context.PlaySound("/Audio/Machines/beep.ogg", -10f);
             Context.ReportProgress(_nextCheckpoint, _checkpoints.Count, 1f);
             _nextCheckpoint++;
         }
+
+        if (_nextCheckpoint != prevCheckpoint)
+            _counterText = $"{_nextCheckpoint}/{_checkpoints.Count}";
 
         if (_nextCheckpoint >= _checkpoints.Count && _samples.Count >= 4)
             FinishTrace();
@@ -104,9 +121,11 @@ public sealed class TracePathView : ForgeMinigameSceneView<TracePathMinigameConf
 
         _finished = true;
         var coverage = _samples.Count > 0 ? _insideCount / (float) _samples.Count : 0f;
-        var succeeded = _nextCheckpoint >= _checkpoints.Count && coverage >= Math.Clamp(Config.MinCoverage, 0.2f, 0.98f);
-        var quality = succeeded ? coverage : 0f;
-        var score = (int) MathF.Round(quality * 1000f);
+        var avgError = _samples.Count > 0 ? _totalDistError / _samples.Count : float.MaxValue;
+        var checkpointsRatio = _checkpoints.Count > 0 ? _nextCheckpoint / (float) _checkpoints.Count : 1f;
+        var succeeded = _nextCheckpoint >= _checkpoints.Count && coverage >= TracePathMath.EffectiveMinCoverage(Config);
+        var quality = succeeded ? TracePathMath.ComputeQuality(coverage, avgError, _corridor) : 0f;
+        var score = TracePathMath.ComputeScore(quality, checkpointsRatio);
         Context.Complete(succeeded ? ForgeMinigameOutcome.Succeeded : ForgeMinigameOutcome.Failed, quality, score, new TracePathProof(_samples));
     }
 
@@ -130,24 +149,18 @@ public sealed class TracePathView : ForgeMinigameSceneView<TracePathMinigameConf
         }
 
         // Target path guide.
-        if (_path.Count >= 2)
+        if (_virtualPath.Length >= 2)
         {
-            var virtualPath = new Vector2[_path.Count];
-            for (var i = 0; i < _path.Count; i++)
-            {
-                virtualPath[i] = ToVirtual(_path[i]);
-            }
-
             var guideCol = Config.Theme == TracePathTheme.Welding
                 ? Color.FromHex("#F5A62388")
                 : Color.FromHex("#7BD4FF88");
-            draw.Polyline(virtualPath, guideCol);
+            draw.Polyline(_virtualPath, guideCol);
         }
 
         // Checkpoints.
-        for (var i = 0; i < _checkpoints.Count; i++)
+        for (var i = 0; i < _virtualCheckpoints.Length; i++)
         {
-            var vp = ToVirtual(_checkpoints[i]);
+            var vp = _virtualCheckpoints[i];
             var reached = i < _nextCheckpoint;
             var current = i == _nextCheckpoint;
             var color = reached
@@ -161,21 +174,21 @@ public sealed class TracePathView : ForgeMinigameSceneView<TracePathMinigameConf
         }
 
         // Player trace / bandage ribbon.
-        if (_drawn.Count >= 2)
+        if (_drawnVirtual.Count >= 2)
         {
             var ribbonColor = Config.Theme == TracePathTheme.MedicalArm
                 ? Color.FromHex("#EAEFF5")
                 : Color.FromHex("#5CC882");
-            for (var i = 0; i < _drawn.Count - 1; i++)
+            for (var i = 0; i < _drawnVirtual.Count - 1; i++)
             {
-                draw.Line(ToVirtual(_drawn[i]), ToVirtual(_drawn[i + 1]), ribbonColor);
+                draw.Line(_drawnVirtual[i], _drawnVirtual[i + 1], ribbonColor);
                 if (Config.Theme == TracePathTheme.MedicalArm)
-                    draw.Circle(ToVirtual(_drawn[i]), 5.5f, ribbonColor.WithAlpha(0.75f));
+                    draw.Circle(_drawnVirtual[i], 5.5f, ribbonColor.WithAlpha(0.75f));
             }
         }
 
         draw.Text(
-            $"{_nextCheckpoint}/{_checkpoints.Count}",
+            _counterText,
             new Vector2(326f, 10f),
             11f,
             Color.FromHex("#DCE6F5"),

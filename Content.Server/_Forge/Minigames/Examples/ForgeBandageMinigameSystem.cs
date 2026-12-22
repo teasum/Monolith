@@ -85,16 +85,7 @@ public sealed partial class ForgeBandageMinigameSystem : EntitySystem
 
     private void OnGauzeUseInHand(Entity<TagComponent> ent, ref UseInHandEvent args)
     {
-        if (args.Handled
-            || !_cfg.GetCVar(ForgeCCVars.MinigamesBandageEnabled)
-            || HasComp<ForgeTrainingBandageComponent>(ent.Owner)
-            || !HasComp<HealingComponent>(ent.Owner)
-            || !_tags.HasTag(ent.Owner, GauzeTag))
-        {
-            return;
-        }
-
-        if (!HasComp<DamageableComponent>(args.User))
+        if (args.Handled || !IsInterceptableGauze(ent.Owner) || !HasComp<DamageableComponent>(args.User))
             return;
 
         if (StartBandage(args.User, args.User, ent.Owner, BandageMinigameId, isTraining: false))
@@ -103,22 +94,22 @@ public sealed partial class ForgeBandageMinigameSystem : EntitySystem
 
     private void OnGauzeAfterInteract(Entity<TagComponent> ent, ref AfterInteractEvent args)
     {
-        if (args.Handled || !args.CanReach || args.Target is not { } target)
+        if (args.Handled || !args.CanReach || args.Target is not { } target || !IsInterceptableGauze(ent.Owner))
             return;
-
-        if (!_cfg.GetCVar(ForgeCCVars.MinigamesBandageEnabled)
-            || HasComp<ForgeTrainingBandageComponent>(ent.Owner)
-            || !HasComp<HealingComponent>(ent.Owner)
-            || !_tags.HasTag(ent.Owner, GauzeTag))
-        {
-            return;
-        }
 
         if (!HasComp<DamageableComponent>(target) || (args.User != target && !_interaction.InRangeUnobstructed(args.User, target)))
             return;
 
         if (StartBandage(args.User, target, ent.Owner, BandageMinigameId, isTraining: false))
             args.Handled = true;
+    }
+
+    private bool IsInterceptableGauze(EntityUid uid)
+    {
+        return _cfg.GetCVar(ForgeCCVars.MinigamesBandageEnabled)
+            && !HasComp<ForgeTrainingBandageComponent>(uid)
+            && HasComp<HealingComponent>(uid)
+            && _tags.HasTag(uid, GauzeTag);
     }
 
     private bool StartBandage(
@@ -148,7 +139,12 @@ public sealed partial class ForgeBandageMinigameSystem : EntitySystem
 
     private void OnBandageProgress(ForgeMinigameProgressEvent args)
     {
-        if (args.PrototypeId != BandageMinigameId || TerminatingOrDeleted(args.User))
+        if (TerminatingOrDeleted(args.User))
+            return;
+
+        var isBandage = args.PrototypeId == BandageMinigameId
+            || (args.Used is { } used && TryComp<ForgeTrainingBandageComponent>(used, out var training) && args.PrototypeId == training.Minigame);
+        if (!isBandage)
             return;
 
         _popup.PopupEntity(

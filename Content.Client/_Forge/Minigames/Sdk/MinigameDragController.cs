@@ -105,7 +105,7 @@ public sealed class MinigameDragController
     private MinigameDropZone? FindMatchingZone(MinigameDraggable item)
     {
         MinigameDropZone? best = null;
-        var bestDist = float.MaxValue;
+        var bestDistSq = float.MaxValue;
 
         foreach (var zone in Zones)
         {
@@ -114,11 +114,12 @@ public sealed class MinigameDragController
             if (zone.AcceptedTag != null && zone.AcceptedTag != item.Tag)
                 continue;
 
-            var d = Vector2.Distance(item.Position, zone.Position);
-            if (d <= zone.Radius + item.Radius * 0.5f && d < bestDist)
+            var maxDist = zone.Radius + item.Radius * 0.5f;
+            var distSq = Vector2.DistanceSquared(item.Position, zone.Position);
+            if (distSq <= maxDist * maxDist && distSq < bestDistSq)
             {
                 best = zone;
-                bestDist = d;
+                bestDistSq = distSq;
             }
         }
 

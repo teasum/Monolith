@@ -18,7 +18,7 @@ public sealed class SequenceServerHandler : ForgeMinigameServerHandler<SequenceM
             return ForgeMinigameValidationResult.Reject("Missing SequenceProof.");
 
         var expected = SequenceMath.GenerateSequence(session.Seed, config, session.DifficultyMultiplier);
-        var maxMistakes = Math.Clamp(config.MaxMistakes, 0, 10);
+        var maxMistakes = SequenceMath.EffectiveMaxMistakes(config);
         var maxEntries = expected.Length + maxMistakes + 1;
 
         if (proof.Steps.Count > maxEntries)
@@ -29,15 +29,16 @@ public sealed class SequenceServerHandler : ForgeMinigameServerHandler<SequenceM
         var lastTime = -config.MinStepSeconds;
         var minStep = MathF.Max(0f, config.MinStepSeconds - 0.025f);
 
-        foreach (var step in proof.Steps)
+        for (var i = 0; i < proof.Steps.Count; i++)
         {
-            if (!MinigameMath.IsFinite(step.TimeSeconds) || step.TimeSeconds < 0f)
+            var step = proof.Steps[i];
+            if (!float.IsFinite(step.TimeSeconds) || step.TimeSeconds < 0f)
                 return ForgeMinigameValidationResult.Reject("Invalid sequence timestamp.");
 
             if (step.TimeSeconds < lastTime - 0.001f)
                 return ForgeMinigameValidationResult.Reject("Non-monotonic sequence timestamp.");
 
-            if (index > 0 && step.TimeSeconds - lastTime < minStep)
+            if (i > 0 && step.TimeSeconds - lastTime < minStep)
                 return ForgeMinigameValidationResult.Reject("Sequence input faster than allowed minimum.");
 
             lastTime = step.TimeSeconds;
@@ -50,25 +51,17 @@ public sealed class SequenceServerHandler : ForgeMinigameServerHandler<SequenceM
 
             mistakes++;
             if (mistakes > maxMistakes)
-            {
-                return ForgeMinigameValidationResult.Accept(
-                    ForgeMinigameOutcome.Failed,
-                    0f,
-                    index * 100,
-                    null,
-                    new Dictionary<string, float> { ["mistakes"] = mistakes, ["matched"] = index });
-            }
+                break;
         }
 
-        var succeeded = index >= expected.Length;
-        var quality = succeeded
-            ? MinigameMath.Clamp01(1f - mistakes * 0.25f)
-            : 0f;
+        var succeeded = mistakes <= maxMistakes && index >= expected.Length;
+        var quality = succeeded ? SequenceMath.ComputeQuality(mistakes) : 0f;
+        var score = SequenceMath.ComputeScore(index, mistakes, succeeded);
 
         return ForgeMinigameValidationResult.Accept(
             succeeded ? ForgeMinigameOutcome.Succeeded : ForgeMinigameOutcome.Failed,
             quality,
-            index * 100 + (succeeded && mistakes == 0 ? 150 : 0),
+            score,
             null,
             new Dictionary<string, float> { ["mistakes"] = mistakes, ["matched"] = index });
     }
@@ -88,7 +81,7 @@ public sealed class SequenceAuthoritativeInstance : IForgeMinigameAuthoritativeI
     private readonly int _maxMistakes;
     private readonly SequenceMode _mode;
     private readonly SequenceLabelStyle _labelStyle;
-    private readonly float _flashDuration;
+    private readonly float _revealDuration;
 
     private int _index;
     private int _mistakes;
@@ -107,10 +100,10 @@ public sealed class SequenceAuthoritativeInstance : IForgeMinigameAuthoritativeI
     {
         _sequence = SequenceMath.GenerateSequence(seed, config, difficultyMultiplier);
         _symbolCount = SequenceMath.EffectiveSymbolCount(config);
-        _maxMistakes = Math.Clamp(config.MaxMistakes, 0, 10);
+        _maxMistakes = SequenceMath.EffectiveMaxMistakes(config);
         _mode = config.Mode;
         _labelStyle = config.LabelStyle;
-        _flashDuration = MathF.Max(0.15f, config.FlashDuration);
+        _revealDuration = SequenceMath.MemoryRevealDuration(config, _sequence.Length);
     }
 
     public ForgeMinigameStateSnapshot GetSnapshot()
@@ -148,9 +141,8 @@ public sealed class SequenceAuthoritativeInstance : IForgeMinigameAuthoritativeI
             {
                 IsFinished = true;
                 Outcome = ForgeMinigameOutcome.Succeeded;
-                Quality = MinigameMath.Clamp01(1f - _mistakes * 0.25f);
-                if (_mistakes == 0)
-                    Score += 150;
+                Quality = SequenceMath.ComputeQuality(_mistakes);
+                Score = SequenceMath.ComputeScore(_index, _mistakes, succeeded: true);
             }
         }
         else
@@ -173,7 +165,7 @@ public sealed class SequenceAuthoritativeInstance : IForgeMinigameAuthoritativeI
             return;
 
         _elapsed += MathF.Max(0f, dt);
-        if (_elapsed >= MathF.Max(1.0f, _flashDuration * _sequence.Length))
+        if (_elapsed >= _revealDuration)
         {
             _revealedExpired = true;
             dirty = true;

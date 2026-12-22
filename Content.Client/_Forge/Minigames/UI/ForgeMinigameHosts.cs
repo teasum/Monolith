@@ -19,6 +19,47 @@ public interface IForgeMinigameHostWindow
     void CloseHost();
 }
 
+internal static class ForgeMinigameHostHelpers
+{
+    public static StyleBoxFlat CreateFlatStyle(Color background, Color border, int marginH, int marginV)
+    {
+        return new StyleBoxFlat
+        {
+            BackgroundColor = background,
+            BorderColor = border,
+            BorderThickness = new Thickness(1),
+            ContentMarginLeftOverride = marginH,
+            ContentMarginRightOverride = marginH,
+            ContentMarginTopOverride = marginV,
+            ContentMarginBottomOverride = marginV,
+        };
+    }
+
+    public static void UpdateTimerBar(ProgressBar bar, float remainingSeconds, float totalSeconds)
+    {
+        if (totalSeconds <= 0f)
+        {
+            bar.Visible = false;
+            return;
+        }
+
+        bar.Visible = true;
+        bar.Value = MinigameMath.Clamp01(remainingSeconds / totalSeconds);
+    }
+
+    public static string FormatOutcomeHeadline(ForgeMinigameEndNetworkEvent args)
+    {
+        return args.Outcome switch
+        {
+            ForgeMinigameOutcome.Succeeded => Loc.GetString("forge-minigame-result-succeeded", ("quality", (int) MathF.Round(args.Quality * 100f))),
+            ForgeMinigameOutcome.TimedOut => Loc.GetString("forge-minigame-result-timeout"),
+            ForgeMinigameOutcome.Cancelled => Loc.GetString("forge-minigame-result-cancelled"),
+            ForgeMinigameOutcome.Rejected => Loc.GetString("forge-minigame-result-rejected"),
+            _ => Loc.GetString("forge-minigame-result-failed"),
+        };
+    }
+}
+
 /// <summary>
 /// Compact floating widget docked above the bottom hotbar for action-bound QTEs and bandaging.
 /// Keeps the character and surroundings visible while playing.
@@ -42,16 +83,11 @@ public sealed class CompactOverlayHost : PanelContainer, IForgeMinigameHostWindo
     {
         _onClose = onClose;
 
-        PanelOverride = new StyleBoxFlat
-        {
-            BackgroundColor = Color.FromHex("#141923E6"),
-            BorderColor = Color.FromHex("#4B607F"),
-            BorderThickness = new Thickness(1),
-            ContentMarginLeftOverride = 8,
-            ContentMarginRightOverride = 8,
-            ContentMarginTopOverride = 6,
-            ContentMarginBottomOverride = 6,
-        };
+        PanelOverride = ForgeMinigameHostHelpers.CreateFlatStyle(
+            Color.FromHex("#141923E6"),
+            Color.FromHex("#4B607F"),
+            marginH: 8,
+            marginV: 6);
 
         var width = Math.Clamp(preferredSize.X, 280f, 520f);
         var height = Math.Clamp(preferredSize.Y, 120f, 340f);
@@ -133,14 +169,7 @@ public sealed class CompactOverlayHost : PanelContainer, IForgeMinigameHostWindo
 
     public void SetTimeRemaining(float remainingSeconds, float totalSeconds)
     {
-        if (totalSeconds <= 0f)
-        {
-            _timerBar.Visible = false;
-            return;
-        }
-
-        _timerBar.Visible = true;
-        _timerBar.Value = MinigameMath.Clamp01(remainingSeconds / totalSeconds);
+        ForgeMinigameHostHelpers.UpdateTimerBar(_timerBar, remainingSeconds, totalSeconds);
     }
 
     public void SetPaused(bool paused)
@@ -150,14 +179,7 @@ public sealed class CompactOverlayHost : PanelContainer, IForgeMinigameHostWindo
 
     public void ShowResult(ForgeMinigameEndNetworkEvent args)
     {
-        _statusLabel.Text = args.Outcome switch
-        {
-            ForgeMinigameOutcome.Succeeded => Loc.GetString("forge-minigame-result-succeeded", ("quality", (int) MathF.Round(args.Quality * 100f))),
-            ForgeMinigameOutcome.TimedOut => Loc.GetString("forge-minigame-result-timeout"),
-            ForgeMinigameOutcome.Cancelled => Loc.GetString("forge-minigame-result-cancelled"),
-            ForgeMinigameOutcome.Rejected => Loc.GetString("forge-minigame-result-rejected"),
-            _ => Loc.GetString("forge-minigame-result-failed"),
-        };
+        // Compact overlays close immediately upon session completion.
     }
 
     public void CloseHost()
@@ -301,16 +323,11 @@ public sealed class ForgeMinigameWindowHost : DefaultWindow, IForgeMinigameHostW
         _overlayBanner = new PanelContainer
         {
             Visible = false,
-            PanelOverride = new StyleBoxFlat
-            {
-                BackgroundColor = Color.FromHex("#0F131BD8"),
-                BorderColor = Color.FromHex("#5B7399"),
-                BorderThickness = new Thickness(1),
-                ContentMarginLeftOverride = 14,
-                ContentMarginRightOverride = 14,
-                ContentMarginTopOverride = 10,
-                ContentMarginBottomOverride = 10,
-            },
+            PanelOverride = ForgeMinigameHostHelpers.CreateFlatStyle(
+                Color.FromHex("#0F131BD8"),
+                Color.FromHex("#5B7399"),
+                marginH: 14,
+                marginV: 10),
             HorizontalAlignment = HAlignment.Center,
             VerticalAlignment = VAlignment.Center,
         };
@@ -377,14 +394,7 @@ public sealed class ForgeMinigameWindowHost : DefaultWindow, IForgeMinigameHostW
 
     public void SetTimeRemaining(float remainingSeconds, float totalSeconds)
     {
-        if (totalSeconds <= 0f)
-        {
-            _timerBar.Visible = false;
-            return;
-        }
-
-        _timerBar.Visible = true;
-        _timerBar.Value = MinigameMath.Clamp01(remainingSeconds / totalSeconds);
+        ForgeMinigameHostHelpers.UpdateTimerBar(_timerBar, remainingSeconds, totalSeconds);
     }
 
     public void SetPaused(bool paused)
@@ -398,14 +408,7 @@ public sealed class ForgeMinigameWindowHost : DefaultWindow, IForgeMinigameHostW
 
     public void ShowResult(ForgeMinigameEndNetworkEvent args)
     {
-        var headline = args.Outcome switch
-        {
-            ForgeMinigameOutcome.Succeeded => Loc.GetString("forge-minigame-result-succeeded", ("quality", (int) MathF.Round(args.Quality * 100f))),
-            ForgeMinigameOutcome.TimedOut => Loc.GetString("forge-minigame-result-timeout"),
-            ForgeMinigameOutcome.Cancelled => Loc.GetString("forge-minigame-result-cancelled"),
-            ForgeMinigameOutcome.Rejected => Loc.GetString("forge-minigame-result-rejected"),
-            _ => Loc.GetString("forge-minigame-result-failed"),
-        };
+        var headline = ForgeMinigameHostHelpers.FormatOutcomeHeadline(args);
 
         if (args.Score > 0)
             headline += $"\n{Loc.GetString("forge-minigame-hud-score", ("score", args.Score))}";
@@ -438,96 +441,5 @@ public sealed class ForgeMinigameWindowHost : DefaultWindow, IForgeMinigameHostW
 
         _suppressCloseCallback = true;
         _onClose();
-    }
-}
-
-/// <summary>
-/// Game catalog picker window shown when a multi-game <see cref="ForgeMinigameHostComponent"/> is activated.
-/// </summary>
-public sealed class ForgeMinigameCatalogWindow : DefaultWindow
-{
-    public ForgeMinigameCatalogWindow(
-        ForgeMinigameCatalogOpenNetworkEvent catalog,
-        Action<string, bool> onSelect)
-    {
-        Title = catalog.Title;
-        MinSize = new Vector2(360f, 240f);
-
-        var list = new BoxContainer
-        {
-            Orientation = BoxContainer.LayoutOrientation.Vertical,
-            SeparationOverride = 6,
-        };
-
-        foreach (var entry in catalog.Games)
-        {
-            var row = new PanelContainer
-            {
-                PanelOverride = new StyleBoxFlat
-                {
-                    BackgroundColor = Color.FromHex("#1A202C"),
-                    BorderColor = Color.FromHex("#3A485E"),
-                    BorderThickness = new Thickness(1),
-                    ContentMarginLeftOverride = 8,
-                    ContentMarginRightOverride = 8,
-                    ContentMarginTopOverride = 6,
-                    ContentMarginBottomOverride = 6,
-                },
-            };
-
-            var rowBox = new BoxContainer
-            {
-                Orientation = BoxContainer.LayoutOrientation.Horizontal,
-                SeparationOverride = 8,
-            };
-
-            var info = new BoxContainer
-            {
-                Orientation = BoxContainer.LayoutOrientation.Vertical,
-                HorizontalExpand = true,
-            };
-            info.AddChild(new Label { Text = entry.Title });
-            if (entry.BestScore > 0)
-            {
-                info.AddChild(new Label
-                {
-                    Text = Loc.GetString(
-                        "forge-minigame-catalog-best",
-                        ("score", entry.BestScore),
-                        ("player", entry.BestPlayer ?? "?")),
-                    FontColorOverride = Color.FromHex("#F5C451"),
-                });
-            }
-            rowBox.AddChild(info);
-
-            if (entry.CanSpectate)
-            {
-                var specBtn = new Button { Text = Loc.GetString("forge-minigame-btn-spectate") };
-                specBtn.OnPressed += _ =>
-                {
-                    onSelect(entry.PrototypeId, true);
-                    Close();
-                };
-                rowBox.AddChild(specBtn);
-            }
-
-            var playBtn = new Button { Text = Loc.GetString("forge-minigame-btn-play") };
-            playBtn.OnPressed += _ =>
-            {
-                onSelect(entry.PrototypeId, false);
-                Close();
-            };
-            rowBox.AddChild(playBtn);
-
-            row.AddChild(rowBox);
-            list.AddChild(row);
-        }
-
-        Contents.AddChild(new ScrollContainer
-        {
-            HorizontalExpand = true,
-            VerticalExpand = true,
-            Children = { list },
-        });
     }
 }

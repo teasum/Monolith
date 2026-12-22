@@ -18,7 +18,6 @@ public sealed partial class ServerForgeMinigameSystem
         SubscribeLocalEvent<ActiveForgeMinigameComponent, PlayerDetachedEvent>(OnMinigamePlayerDetached);
         SubscribeLocalEvent<ActiveForgeMinigameComponent, EntityUnpausedEvent>(OnMinigameUnpaused);
         SubscribeLocalEvent<ActiveForgeMinigameComponent, ComponentShutdown>(OnMinigameShutdown);
-        SubscribeLocalEvent<ActiveForgeMinigameComponent, EntityTerminatingEvent>(OnMinigameTerminating);
     }
 
     private bool CheckInterrupt(
@@ -137,7 +136,7 @@ public sealed partial class ServerForgeMinigameSystem
 
     private void OnMinigamePartDamage(Entity<BodyPartComponent> part, ref PartDamageAppliedEvent args)
     {
-        if (!args.InterruptsDoAfters)
+        if (_sessionsById.Count == 0 || !args.InterruptsDoAfters)
             return;
 
         if (!TryComp<ActiveForgeMinigameComponent>(args.Body, out var active) || active.Session is not { Settled: false } session)
@@ -162,6 +161,8 @@ public sealed partial class ServerForgeMinigameSystem
 
     private void OnMinigamePlayerDetached(Entity<ActiveForgeMinigameComponent> ent, ref PlayerDetachedEvent args)
     {
+        _lastRestartableByPlayer.Remove(args.Player);
+
         if (ent.Comp.Session is not { Settled: false } session)
             return;
 
@@ -179,15 +180,6 @@ public sealed partial class ServerForgeMinigameSystem
     }
 
     private void OnMinigameShutdown(Entity<ActiveForgeMinigameComponent> ent, ref ComponentShutdown args)
-    {
-        if (ent.Comp.Session is not { Settled: false } session)
-            return;
-
-        if (TerminatingOrDeleted(ent.Owner))
-            FinishSession(session, ForgeMinigameOutcome.Cancelled, ForgeMinigameCancelReason.EntityDeleted, 0f, 0);
-    }
-
-    private void OnMinigameTerminating(Entity<ActiveForgeMinigameComponent> ent, ref EntityTerminatingEvent args)
     {
         if (ent.Comp.Session is not { Settled: false } session)
             return;

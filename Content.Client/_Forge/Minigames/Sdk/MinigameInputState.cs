@@ -14,7 +14,6 @@ public enum MinigameKey : byte
     Primary,
     Secondary,
     Tertiary,
-    Pause,
     Cancel,
 }
 
@@ -25,7 +24,7 @@ public enum MinigameKey : byte
 /// </summary>
 public sealed class MinigameInputState
 {
-    private const int KeyCount = 9;
+    private const int KeyCount = 8;
     private readonly bool[] _down = new bool[KeyCount];
     private readonly bool[] _pressed = new bool[KeyCount];
     private readonly bool[] _released = new bool[KeyCount];

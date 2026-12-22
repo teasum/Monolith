@@ -51,6 +51,14 @@ public sealed class BalanceGaugeProof : ForgeMinigameProof
     }
 }
 
+public readonly record struct BalanceWaveParams(
+    float PhaseA,
+    float PhaseB,
+    float FreqA,
+    float FreqB,
+    float Speed,
+    float HalfHeight);
+
 public static class BalanceMath
 {
     public const int MaxProofSamples = 512;
@@ -61,11 +69,10 @@ public static class BalanceMath
         return Math.Clamp(config.TargetZoneHeight / MathF.Sqrt(diff), 0.12f, 0.55f);
     }
 
-    public static float GetZoneCenter(
+    public static BalanceWaveParams CreateWaveParams(
         int seed,
         BalanceGaugeMinigameConfig config,
-        float difficultyMultiplier,
-        float elapsedSeconds)
+        float difficultyMultiplier)
     {
         var rng = new MinigameRng(seed ^ 0x41B91C);
         var phaseA = rng.NextFloat(0f, MathF.PI * 2f);
@@ -73,15 +80,35 @@ public static class BalanceMath
         var freqA = rng.NextFloat(0.75f, 1.35f);
         var freqB = rng.NextFloat(1.45f, 2.15f);
 
-        var diff = MathF.Max(0.4f, config.Difficulty * difficultyMultiplier);
-        var speed = config.TargetDriftSpeed * MathF.Sqrt(diff);
-        var half = EffectiveZoneHeight(config, difficultyMultiplier) * 0.5f;
+        var sqrtDiff = MathF.Sqrt(MathF.Max(0.4f, config.Difficulty * difficultyMultiplier));
+        var speed = config.TargetDriftSpeed * sqrtDiff;
+        var half = Math.Clamp(config.TargetZoneHeight / sqrtDiff, 0.12f, 0.55f) * 0.5f;
+        return new BalanceWaveParams(phaseA, phaseB, freqA, freqB, speed, half);
+    }
 
-        var wave = 0.65f * MathF.Sin(elapsedSeconds * speed * freqA + phaseA)
-            + 0.35f * MathF.Sin(elapsedSeconds * speed * freqB + phaseB);
+    public static float GetZoneCenter(in BalanceWaveParams wave, float elapsedSeconds)
+    {
+        var oscillation = 0.65f * MathF.Sin(elapsedSeconds * wave.Speed * wave.FreqA + wave.PhaseA)
+            + 0.35f * MathF.Sin(elapsedSeconds * wave.Speed * wave.FreqB + wave.PhaseB);
 
-        var center = 0.5f + wave * (0.42f - half * 0.65f);
-        return Math.Clamp(center, half + 0.02f, 1f - half - 0.02f);
+        var center = 0.5f + oscillation * (0.42f - wave.HalfHeight * 0.65f);
+        return Math.Clamp(center, wave.HalfHeight + 0.02f, 1f - wave.HalfHeight - 0.02f);
+    }
+
+    public static bool IsInsideZone(in BalanceWaveParams wave, float elapsedSeconds, float markerPos)
+    {
+        var center = GetZoneCenter(in wave, elapsedSeconds);
+        return markerPos >= center - wave.HalfHeight && markerPos <= center + wave.HalfHeight;
+    }
+
+    public static float GetZoneCenter(
+        int seed,
+        BalanceGaugeMinigameConfig config,
+        float difficultyMultiplier,
+        float elapsedSeconds)
+    {
+        var wave = CreateWaveParams(seed, config, difficultyMultiplier);
+        return GetZoneCenter(in wave, elapsedSeconds);
     }
 
     public static bool IsInsideZone(
@@ -91,8 +118,17 @@ public static class BalanceMath
         float elapsedSeconds,
         float markerPos)
     {
-        var center = GetZoneCenter(seed, config, difficultyMultiplier, elapsedSeconds);
-        var half = EffectiveZoneHeight(config, difficultyMultiplier) * 0.5f;
-        return markerPos >= center - half && markerPos <= center + half;
+        var wave = CreateWaveParams(seed, config, difficultyMultiplier);
+        return IsInsideZone(in wave, elapsedSeconds, markerPos);
+    }
+
+    public static float ComputeQuality(float insideRatio)
+    {
+        return MinigameMath.Clamp01(0.45f + 0.55f * insideRatio);
+    }
+
+    public static int ComputeScore(float quality)
+    {
+        return (int) MathF.Round(quality * 1000f);
     }
 }

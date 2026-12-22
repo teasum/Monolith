@@ -32,12 +32,4 @@ public sealed class ForgeMinigameServerRegistry
 
         return DefaultForgeMinigameServerHandler.Instance;
     }
-
-    public IForgeMinigameServerHandler Resolve(Type configType)
-    {
-        if (_handlers.TryGetValue(configType, out var exact))
-            return exact;
-
-        return DefaultForgeMinigameServerHandler.Instance;
-    }
 }

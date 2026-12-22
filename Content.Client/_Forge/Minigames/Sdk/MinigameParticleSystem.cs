@@ -23,6 +23,7 @@ public sealed class MinigameParticleSystem
 
     private readonly Particle[] _particles = new Particle[Capacity];
     private int _cursor;
+    private int _activeCount;
     private MinigameRng _rng = new(0x31F0A7);
 
     private float _shakeIntensity;
@@ -45,6 +46,9 @@ public sealed class MinigameParticleSystem
         {
             var angle = _rng.NextFloat(0f, MathF.Tau);
             var speed = _rng.NextFloat(speedMin, speedMax);
+            if (!_particles[_cursor].Active)
+                _activeCount++;
+
             _particles[_cursor] = new Particle
             {
                 Active = true,
@@ -69,6 +73,7 @@ public sealed class MinigameParticleSystem
     public void Clear()
     {
         Array.Clear(_particles);
+        _activeCount = 0;
         _shakeIntensity = 0f;
         _shakeTimer = 0f;
         ShakeOffset = Vector2.Zero;
@@ -76,20 +81,24 @@ public sealed class MinigameParticleSystem
 
     public void Update(float dt)
     {
-        for (var i = 0; i < Capacity; i++)
+        if (_activeCount > 0)
         {
-            if (!_particles[i].Active)
-                continue;
-
-            _particles[i].Age += dt;
-            if (_particles[i].Age >= _particles[i].Lifetime)
+            for (var i = 0; i < Capacity; i++)
             {
-                _particles[i].Active = false;
-                continue;
-            }
+                if (!_particles[i].Active)
+                    continue;
 
-            _particles[i].Position += _particles[i].Velocity * dt;
-            _particles[i].Velocity *= MathF.Max(0f, 1f - dt * 2.2f);
+                _particles[i].Age += dt;
+                if (_particles[i].Age >= _particles[i].Lifetime)
+                {
+                    _particles[i].Active = false;
+                    _activeCount--;
+                    continue;
+                }
+
+                _particles[i].Position += _particles[i].Velocity * dt;
+                _particles[i].Velocity *= MathF.Max(0f, 1f - dt * 2.2f);
+            }
         }
 
         if (_shakeTimer > 0f)
@@ -109,6 +118,9 @@ public sealed class MinigameParticleSystem
 
     public void Draw(MinigameDrawContext draw)
     {
+        if (_activeCount == 0)
+            return;
+
         for (var i = 0; i < Capacity; i++)
         {
             if (!_particles[i].Active)

@@ -15,14 +15,18 @@ public abstract class ForgeMinigameSceneView : ForgeMinigameClientView
     public const float DefaultFixedStep = 1f / 60f;
 
     private float _fixedAccum;
+    private MinigameParticleSystem? _particles;
+    private MinigameStateMachine? _stateMachine;
+    private MinigameWorld? _world;
+    private MinigameDragController? _drag;
 
     public ForgeMinigameCanvas Canvas { get; }
     public MinigameRng Rng { get; protected set; }
     public MinigameInputState Input => Canvas.Input;
-    public MinigameParticleSystem Particles { get; } = new();
-    public MinigameStateMachine StateMachine { get; } = new();
-    public MinigameWorld World { get; } = new();
-    public MinigameDragController Drag { get; } = new();
+    public MinigameParticleSystem Particles => _particles ??= new MinigameParticleSystem();
+    public MinigameStateMachine StateMachine => _stateMachine ??= new MinigameStateMachine();
+    public MinigameWorld World => _world ??= new MinigameWorld();
+    public MinigameDragController Drag => _drag ??= new MinigameDragController();
 
     protected virtual Vector2 DefaultVirtualSize => new(360f, 240f);
     protected virtual bool UseFixedTimestep => false;
@@ -36,7 +40,7 @@ public abstract class ForgeMinigameSceneView : ForgeMinigameClientView
         Canvas = new ForgeMinigameCanvas
         {
             VirtualSize = new Vector2(360f, 240f),
-            ShakeProvider = () => Particles.ShakeOffset,
+            ShakeProvider = () => _particles?.ShakeOffset ?? Vector2.Zero,
         };
         Canvas.OnUpdate += HandleCanvasUpdate;
         Canvas.OnDraw += HandleCanvasDraw;
@@ -48,10 +52,10 @@ public abstract class ForgeMinigameSceneView : ForgeMinigameClientView
         Rng = new MinigameRng(context.Seed);
         Canvas.VirtualSize = DefaultVirtualSize;
         Canvas.CaptureKeyboard = context.CaptureKeyboard;
-        Particles.Clear();
-        StateMachine.Clear();
-        World.Clear();
-        Drag.Clear();
+        _particles?.Clear();
+        _stateMachine?.Clear();
+        _world?.Clear();
+        _drag?.Clear();
         _fixedAccum = 0f;
         OnSceneStart();
     }
@@ -66,10 +70,10 @@ public abstract class ForgeMinigameSceneView : ForgeMinigameClientView
         Canvas.OnUpdate -= HandleCanvasUpdate;
         Canvas.OnDraw -= HandleCanvasDraw;
         Canvas.OnFocusLost -= HandleFocusLost;
-        StateMachine.Clear();
-        World.Clear();
-        Drag.Clear();
-        Particles.Clear();
+        _stateMachine?.Clear();
+        _world?.Clear();
+        _drag?.Clear();
+        _particles?.Clear();
     }
 
     private void HandleCanvasUpdate(float dt)
@@ -83,18 +87,12 @@ public abstract class ForgeMinigameSceneView : ForgeMinigameClientView
             return;
         }
 
-        if (Input.WasPressed(MinigameKey.Pause) && Context.Prototype.AllowPause)
-        {
-            Context.TogglePause();
-            return;
-        }
-
         if (Context.IsPaused)
             return;
 
-        Particles.Update(dt);
+        _particles?.Update(dt);
         OnSceneUpdate(dt);
-        StateMachine.Update(dt);
+        _stateMachine?.Update(dt);
 
         if (UseFixedTimestep)
         {
@@ -106,7 +104,7 @@ public abstract class ForgeMinigameSceneView : ForgeMinigameClientView
                 _fixedAccum -= step;
                 maxSteps--;
                 OnSceneFixedUpdate(step);
-                StateMachine.FixedUpdate(step);
+                _stateMachine?.FixedUpdate(step);
             }
         }
     }
@@ -114,8 +112,8 @@ public abstract class ForgeMinigameSceneView : ForgeMinigameClientView
     private void HandleCanvasDraw(MinigameDrawContext draw)
     {
         OnSceneDraw(draw);
-        StateMachine.Draw(draw);
-        Particles.Draw(draw);
+        _stateMachine?.Draw(draw);
+        _particles?.Draw(draw);
     }
 
     private void HandleFocusLost()

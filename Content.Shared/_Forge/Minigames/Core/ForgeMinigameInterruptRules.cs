@@ -46,16 +46,7 @@ public sealed partial class ForgeMinigameInterruptRules
     {
         return new ForgeMinigameInterruptRules
         {
-            BreakOnMove = true,
-            BreakOnWeightlessMove = true,
-            MovementThreshold = 0.35f,
             NeedHand = true,
-            BreakOnDropItem = true,
-            BreakOnHandChange = true,
-            BreakOnDamage = false,
-            DamageThreshold = 1,
-            RequireCanInteract = true,
-            CancelOnIncapacitated = true,
         };
     }
 
@@ -65,32 +56,14 @@ public sealed partial class ForgeMinigameInterruptRules
         {
             BreakOnMove = false,
             BreakOnWeightlessMove = false,
-            MovementThreshold = 0.35f,
             NeedHand = false,
             BreakOnDropItem = false,
             BreakOnHandChange = false,
-            BreakOnDamage = false,
-            DamageThreshold = 1,
-            RequireCanInteract = true,
-            CancelOnIncapacitated = true,
         };
     }
 
     public ForgeMinigameInterruptRules Clone()
     {
-        return new ForgeMinigameInterruptRules
-        {
-            BreakOnMove = BreakOnMove,
-            BreakOnWeightlessMove = BreakOnWeightlessMove,
-            MovementThreshold = MovementThreshold,
-            DistanceThreshold = DistanceThreshold,
-            NeedHand = NeedHand,
-            BreakOnDropItem = BreakOnDropItem,
-            BreakOnHandChange = BreakOnHandChange,
-            BreakOnDamage = BreakOnDamage,
-            DamageThreshold = DamageThreshold,
-            RequireCanInteract = RequireCanInteract,
-            CancelOnIncapacitated = CancelOnIncapacitated,
-        };
+        return (ForgeMinigameInterruptRules) MemberwiseClone();
     }
 }

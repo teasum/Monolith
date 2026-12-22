@@ -121,7 +121,7 @@ public sealed class ForgeMinigameIntegrationTest
                 Assert.That(cliMinigames.ActiveSessionId, Is.EqualTo(sessionId));
                 cliMinigames.SubmitProgress(sessionId, 0, 3, 1f);
                 // Submit a score exceeding MaxScore to verify fallback clamping.
-                cliMinigames.SubmitFinish(sessionId, ForgeMinigameOutcome.Succeeded, 0.8f, 9999, 0.5f);
+                cliMinigames.SubmitFinish(sessionId, ForgeMinigameOutcome.Succeeded, 0.8f, 9999);
             });
 
             await pair.RunTicksSync(5);
@@ -413,7 +413,7 @@ public sealed class ForgeMinigameIntegrationTest
             await client.WaitAssertion(() =>
             {
                 // ServerAuthoritative sessions must reject forged client finish submissions.
-                cliMinigames.SubmitFinish(sessionId, ForgeMinigameOutcome.Succeeded, 1f, 999, 1f);
+                cliMinigames.SubmitFinish(sessionId, ForgeMinigameOutcome.Succeeded, 1f, 999);
             });
 
             await pair.RunTicksSync(3);
@@ -502,7 +502,7 @@ public sealed class ForgeMinigameIntegrationTest
                 }
 
                 var proof = new AstroDodgeProof(new List<AstroDodgeInputFrame>(), sim.Tick);
-                cliMinigames.SubmitFinish(arcadeSessionId, ForgeMinigameOutcome.Failed, 0f, sim.Score, sim.Tick / 60f, proof);
+                cliMinigames.SubmitFinish(arcadeSessionId, ForgeMinigameOutcome.Failed, 0f, sim.Score, proof);
             });
 
             await pair.RunTicksSync(5);
@@ -512,6 +512,41 @@ public sealed class ForgeMinigameIntegrationTest
                 var hostComp = entMan.GetComponent<ForgeMinigameHostComponent>(arcade);
                 Assert.That(hostComp.HighScores.ContainsKey("ForgeMinigameAstroDodge"), Is.True);
                 Assert.That(hostComp.HighScores["ForgeMinigameAstroDodge"][0].Score, Is.GreaterThan(0));
+            });
+
+            // Restarting directly from the post-game results screen must launch a fresh session.
+            await client.WaitPost(() =>
+            {
+                client.EntMan.EntityNetManager!.SendSystemNetworkMessage(new ForgeMinigameRestartNetworkEvent(arcadeSessionId));
+            });
+
+            await pair.RunTicksSync(5);
+
+            NetEntity arcadeNet = default;
+            await server.WaitAssertion(() =>
+            {
+                Assert.That(srvMinigames.TryGetActiveSession(player, out var restarted), Is.True);
+                Assert.That(restarted!.Id, Is.Not.EqualTo(arcadeSessionId));
+                Assert.That(restarted.HighScore, Is.GreaterThan(0));
+                Assert.That(srvMinigames.CancelSession(player), Is.True);
+
+                // Moving far away must prevent remote catalog launch on the arcade cabinet.
+                arcadeNet = entMan.GetNetEntity(arcade);
+                server.System<SharedTransformSystem>().SetCoordinates(player, map.GridCoords.Offset(new System.Numerics.Vector2(12f, 0f)));
+            });
+
+            await client.WaitPost(() =>
+            {
+                client.EntMan.EntityNetManager!.SendSystemNetworkMessage(
+                    new ForgeMinigameHostLaunchNetworkEvent(arcadeNet, "ForgeMinigameAstroDodge"));
+            });
+
+            await pair.RunTicksSync(5);
+
+            await server.WaitAssertion(() =>
+            {
+                Assert.That(srvMinigames.HasActiveMinigame(player), Is.False);
+                server.System<SharedTransformSystem>().SetCoordinates(player, map.GridCoords);
 
                 // Training bandage triggers ForgeMinigameBandage on UseInHand.
                 Assert.That(hands.TryPickupAnyHand(player, bandage), Is.True);

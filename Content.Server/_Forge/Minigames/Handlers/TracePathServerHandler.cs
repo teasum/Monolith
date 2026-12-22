@@ -24,7 +24,7 @@ public sealed class TracePathServerHandler : ForgeMinigameServerHandler<TracePat
 
         var corridor = TracePathMath.EffectiveCorridorRadius(config, session.DifficultyMultiplier);
         var checkpoints = TracePathMath.BuildCheckpoints(path, config.Checkpoints);
-        var checkpointRadius = corridor * 1.45f;
+        var checkpointRadius = corridor * TracePathMath.CheckpointRadiusMultiplier;
         var nextCheckpoint = 0;
 
         var totalDistError = 0f;
@@ -35,7 +35,7 @@ public sealed class TracePathServerHandler : ForgeMinigameServerHandler<TracePat
         for (var i = 0; i < proof.Samples.Count; i++)
         {
             var sample = proof.Samples[i];
-            if (!MinigameMath.IsFinite(sample.X) || !MinigameMath.IsFinite(sample.Y) || !MinigameMath.IsFinite(sample.TimeSeconds))
+            if (!float.IsFinite(sample.X) || !float.IsFinite(sample.Y) || !float.IsFinite(sample.TimeSeconds))
                 return ForgeMinigameValidationResult.Reject("Non-finite trace sample.");
 
             if (sample.TimeSeconds < 0f || sample.TimeSeconds < lastTime - 0.001f)
@@ -69,15 +69,10 @@ public sealed class TracePathServerHandler : ForgeMinigameServerHandler<TracePat
         var checkpointsRatio = checkpoints.Count > 0 ? nextCheckpoint / (float) checkpoints.Count : 1f;
         var allCheckpoints = nextCheckpoint >= checkpoints.Count;
 
-        var minCoverage = Math.Clamp(config.MinCoverage, 0.2f, 0.98f);
+        var minCoverage = TracePathMath.EffectiveMinCoverage(config);
         var succeeded = allCheckpoints && coverage >= minCoverage;
-
-        var errorFactor = MinigameMath.Clamp01(1f - avgError / (corridor * 1.6f));
-        var quality = succeeded
-            ? MinigameMath.Clamp01(0.5f * coverage + 0.5f * errorFactor)
-            : 0f;
-
-        var score = (int) MathF.Round(quality * 1000f * checkpointsRatio);
+        var quality = succeeded ? TracePathMath.ComputeQuality(coverage, avgError, corridor) : 0f;
+        var score = TracePathMath.ComputeScore(quality, checkpointsRatio);
         var metrics = new Dictionary<string, float>
         {
             ["coverage"] = coverage,

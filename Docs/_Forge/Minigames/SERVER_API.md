@@ -37,7 +37,7 @@
 ### Повтор (`Repeat`) и перезапуск (`Restart`)
 
 - **`resultEvent.Repeat = true`** (только при `Outcome == Succeeded`): сразу после `ForgeMinigameEndNetworkEvent` запускается новая сессия с новым `Seed`, сохраняя `Display`, `TimeLimit`, `Interrupts`, `ConfigOverride`, `InitialPayload`, `AllowSpectators`, `DifficultyMultiplier` и обновлённый `HighScore = max(session.HighScore, score)`.
-- **`Restart` с клиента** (требует `prototype.AllowRestart == true`): закрывает старую сессию, переносит актуальный рекорд с `ForgeMinigameHostComponent`, запускает новую сессию и **автоматически переподключает всех зрителей**.
+- **`Restart` с клиента** (требует `prototype.AllowRestart == true`): работает как во время активной игры/паузы, так и с экрана итогов (`Succeeded` / `Failed` / `TimedOut`); закрывает старую сессию, переносит актуальный рекорд с `ForgeMinigameHostComponent`, запускает новую сессию и **автоматически переподключает всех зрителей**.
 
 ### Rate-limit прогресса
 
@@ -108,7 +108,7 @@
   - `ForgeMinigameValidationResult.Reject(reason)` — завершает сессию с `Outcome = Rejected`, `CancelReason = ValidationFailed` и логирует причину в `IAdminLogManager` + `Log.Debug`.
 - `DefaultForgeMinigameServerHandler.ValidateBasic(config, request)`:
   - требует `ClaimedOutcome` ∈ `{ Succeeded, Failed }`;
-  - требует конечное значение `ClaimedQuality` (`MinigameMath.IsFinite`), клампит в `[0..1]`;
+  - требует конечное значение `ClaimedQuality` (`float.IsFinite`), клампит в `[0..1]`;
   - клампит `ClaimedScore` в `[0..max(0, config.MaxScore)]`.
 - `IForgeMinigameAuthoritativeInstance`:
   - `IsFinished`, `Outcome`, `Quality`, `Score`, `SummaryText`;
@@ -135,7 +135,7 @@
   - `MobStateChangedEvent` (`Critical` / `Dead`);
   - `PlayerDetachedEvent` (`Disconnected`);
   - `EntityUnpausedEvent` (сдвиг `StartedAt` / `PausedAt`);
-  - `ComponentShutdown` / `EntityTerminatingEvent` (`EntityDeleted`).
+  - `ComponentShutdown` (`EntityDeleted`).
 
 ---
 
@@ -151,7 +151,7 @@ RobustToolbox `NetSerializer` **не поддерживает обобщённы
 
 | Направление | Событие | Назначение |
 |---|---|---|
-| S → C | `ForgeMinigameStartNetworkEvent` | Старт сессии (`SessionId`, `Seed`, `Authority`, `Display`, `ConfigOverride`, `InitialPayload`, `InitialSnapshot`, `IsSpectator`, `HostNetEntity`, `HighScore`) |
+| S → C | `ForgeMinigameStartNetworkEvent` | Старт сессии (`SessionId`, `Seed`, `Authority`, `Display`, `ConfigOverride`, `InitialPayload`, `InitialSnapshot`, `IsSpectator`, `HighScore`) |
 | S → C | `ForgeMinigameStateNetworkEvent` | Снимок состояния (`SessionId`, `Snapshot`) для игрока и зрителей |
 | S → C | `ForgeMinigameEndNetworkEvent` | Итог (`Outcome`, `CancelReason`, `Quality`, `Score`, `IsNewHighScore`, `SummaryText`) |
 | S → C | `ForgeMinigameCatalogOpenNetworkEvent` | Открытие каталога игр (`HostNetEntity`, `Title`, `Games`) |

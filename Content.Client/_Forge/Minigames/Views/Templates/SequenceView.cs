@@ -17,10 +17,13 @@ public sealed class SequenceView : ForgeMinigameClientView<SequenceMinigameConfi
     private readonly BoxContainer _sequenceRow;
     private readonly BoxContainer _buttonsRow;
     private readonly Label _statusLabel;
+    private readonly List<(StyleBoxFlat Style, Label Label)> _cells = new();
 
     private int[] _localSequence = Array.Empty<int>();
     private int _localIndex;
     private int _localMistakes;
+    private int _maxMistakes;
+    private float _revealDuration;
     private float _memoryElapsed;
     private bool _memoryHidden;
     private bool _finished;
@@ -70,20 +73,24 @@ public sealed class SequenceView : ForgeMinigameClientView<SequenceMinigameConfi
         _steps.Clear();
         _localIndex = 0;
         _localMistakes = 0;
+        _maxMistakes = SequenceMath.EffectiveMaxMistakes(Config);
         _memoryElapsed = 0f;
         _memoryHidden = false;
         _finished = false;
         _serverSnapshot = null;
 
+        RebuildButtons(SequenceMath.EffectiveSymbolCount(Config), Config.LabelStyle);
+
         if (context.Authority == ForgeMinigameAuthorityMode.ClientSimulatedValidated)
         {
             _localSequence = SequenceMath.GenerateSequence(context.Seed, Config, context.DifficultyMultiplier);
-            RebuildButtons(SequenceMath.EffectiveSymbolCount(Config), Config.LabelStyle);
-            RefreshSequenceDisplay(_localSequence, _localIndex, false, _localMistakes, Math.Clamp(Config.MaxMistakes, 0, 10));
+            _revealDuration = SequenceMath.MemoryRevealDuration(Config, _localSequence.Length);
+            RefreshSequenceDisplay(_localSequence, _localIndex, false, _localMistakes, _maxMistakes);
         }
         else
         {
-            RebuildButtons(SequenceMath.EffectiveSymbolCount(Config), Config.LabelStyle);
+            _cells.Clear();
+            _sequenceRow.RemoveAllChildren();
             _statusLabel.Text = Loc.GetString("forge-minigame-sequence-waiting");
         }
     }
@@ -96,10 +103,10 @@ public sealed class SequenceView : ForgeMinigameClientView<SequenceMinigameConfi
         if (Config.Mode == SequenceMode.MemoryRecall && !_memoryHidden)
         {
             _memoryElapsed += dt;
-            if (_memoryElapsed >= MathF.Max(1.0f, Config.FlashDuration * _localSequence.Length))
+            if (_memoryElapsed >= _revealDuration)
             {
                 _memoryHidden = true;
-                RefreshSequenceDisplay(_localSequence, _localIndex, true, _localMistakes, Math.Clamp(Config.MaxMistakes, 0, 10));
+                RefreshSequenceDisplay(_localSequence, _localIndex, true, _localMistakes, _maxMistakes);
             }
         }
     }
@@ -150,7 +157,6 @@ public sealed class SequenceView : ForgeMinigameClientView<SequenceMinigameConfi
             _memoryHidden = true;
         }
 
-        var maxMistakes = Math.Clamp(Config.MaxMistakes, 0, 10);
         _steps.Add(new SequenceStepSample(symbol, Context.ElapsedSeconds));
 
         if (_localIndex < _localSequence.Length && symbol == _localSequence[_localIndex])
@@ -164,65 +170,77 @@ public sealed class SequenceView : ForgeMinigameClientView<SequenceMinigameConfi
         {
             _localMistakes++;
             Context.PlaySound("/Audio/Machines/buzz-two.ogg", -6f);
-            if (_localMistakes > maxMistakes)
+            if (_localMistakes > _maxMistakes)
             {
                 _finished = true;
-                Context.Complete(ForgeMinigameOutcome.Failed, 0f, _localIndex * 100, new SequenceProof(_steps));
+                Context.Complete(
+                    ForgeMinigameOutcome.Failed,
+                    0f,
+                    SequenceMath.ComputeScore(_localIndex, _localMistakes, succeeded: false),
+                    new SequenceProof(_steps));
                 return;
             }
         }
 
-        RefreshSequenceDisplay(_localSequence, _localIndex, _memoryHidden, _localMistakes, maxMistakes);
+        RefreshSequenceDisplay(_localSequence, _localIndex, _memoryHidden, _localMistakes, _maxMistakes);
 
         if (_localIndex >= _localSequence.Length)
         {
             _finished = true;
-            var quality = MinigameMath.Clamp01(1f - _localMistakes * 0.25f);
-            var score = _localIndex * 100 + (_localMistakes == 0 ? 150 : 0);
+            var quality = SequenceMath.ComputeQuality(_localMistakes);
+            var score = SequenceMath.ComputeScore(_localIndex, _localMistakes, succeeded: true);
             Context.Complete(ForgeMinigameOutcome.Succeeded, quality, score, new SequenceProof(_steps));
+        }
+    }
+
+    private void EnsureCellCount(int total)
+    {
+        if (_cells.Count == total)
+            return;
+
+        _cells.Clear();
+        _sequenceRow.RemoveAllChildren();
+        for (var i = 0; i < total; i++)
+        {
+            var style = new StyleBoxFlat { BorderThickness = new Thickness(1) };
+            var label = new Label
+            {
+                HorizontalAlignment = Control.HAlignment.Center,
+                VerticalAlignment = Control.VAlignment.Center,
+            };
+            var cell = new PanelContainer
+            {
+                MinSize = new Vector2(36f, 36f),
+                PanelOverride = style,
+                Children = { label },
+            };
+            _sequenceRow.AddChild(cell);
+            _cells.Add((style, label));
         }
     }
 
     private void RefreshSequenceDisplay(int[] seq, int currentIndex, bool hide, int mistakes, int maxMistakes)
     {
-        _sequenceRow.RemoveAllChildren();
         var total = seq.Length > 0 ? seq.Length : SequenceMath.EffectiveLength(Config, Context.DifficultyMultiplier);
         if (_serverSnapshot != null && _serverSnapshot.HideSymbols)
             total = Math.Max(total, _serverSnapshot.CurrentIndex + 1);
+
+        EnsureCellCount(total);
 
         for (var i = 0; i < total; i++)
         {
             var done = i < currentIndex;
             var active = i == currentIndex;
-            var bg = done
+            var (style, label) = _cells[i];
+            style.BackgroundColor = done
                 ? Color.FromHex("#2E8B57")
                 : active
                     ? Color.FromHex("#3B5580")
                     : Color.FromHex("#1D2430");
-            var label = done || !hide
+            style.BorderColor = active ? Color.FromHex("#F6C945") : Color.FromHex("#4B5B76");
+            label.Text = done || !hide
                 ? (i < seq.Length ? SequenceMath.GetSymbolLabel(Config.LabelStyle, seq[i]) : "✓")
                 : "?";
-
-            var cell = new PanelContainer
-            {
-                MinSize = new Vector2(36f, 36f),
-                PanelOverride = new StyleBoxFlat
-                {
-                    BackgroundColor = bg,
-                    BorderColor = active ? Color.FromHex("#F6C945") : Color.FromHex("#4B5B76"),
-                    BorderThickness = new Thickness(1),
-                },
-                Children =
-                {
-                    new Label
-                    {
-                        Text = label,
-                        HorizontalAlignment = Control.HAlignment.Center,
-                        VerticalAlignment = Control.VAlignment.Center,
-                    },
-                },
-            };
-            _sequenceRow.AddChild(cell);
         }
 
         _statusLabel.Text = Loc.GetString(

@@ -6,10 +6,13 @@ namespace Content.Client._Forge.Minigames.Views.Templates;
 public sealed class BalanceGaugeView : ForgeMinigameSceneView<BalanceGaugeMinigameConfig>
 {
     private readonly List<BalanceSample> _samples = new();
+    private BalanceWaveParams _wave;
+    private string _promptText = string.Empty;
     private float _markerPos;
     private float _markerVel;
     private float _charge;
     private float _sampleTimer;
+    private int _lastHudScore = -1;
     private bool _finished;
 
     protected override Vector2 DefaultVirtualSize => new(320f, 140f);
@@ -18,13 +21,16 @@ public sealed class BalanceGaugeView : ForgeMinigameSceneView<BalanceGaugeMiniga
     protected override void OnSceneStart()
     {
         _samples.Clear();
+        _wave = BalanceMath.CreateWaveParams(Context.Seed, Config, Context.DifficultyMultiplier);
+        _promptText = Loc.GetString("forge-minigame-balance-prompt");
         _markerPos = 0.5f;
         _markerVel = 0f;
         _charge = Math.Clamp(Config.StartCharge, 0f, Config.TargetCharge);
         _sampleTimer = 0f;
+        _lastHudScore = -1;
         _finished = false;
         _samples.Add(new BalanceSample(0f, _markerPos, false));
-        Context.SetHudStatus(Loc.GetString("forge-minigame-balance-prompt"));
+        Context.SetHudStatus(_promptText);
     }
 
     protected override void OnSceneUpdate(float dt)
@@ -50,7 +56,7 @@ public sealed class BalanceGaugeView : ForgeMinigameSceneView<BalanceGaugeMiniga
                 _markerVel = 0f;
         }
 
-        var inside = BalanceMath.IsInsideZone(Context.Seed, Config, Context.DifficultyMultiplier, Context.ElapsedSeconds, _markerPos);
+        var inside = BalanceMath.IsInsideZone(in _wave, Context.ElapsedSeconds, _markerPos);
         if (inside)
             _charge = MathF.Min(Config.TargetCharge, _charge + Config.ChargeRate * dt);
         else
@@ -63,7 +69,12 @@ public sealed class BalanceGaugeView : ForgeMinigameSceneView<BalanceGaugeMiniga
             _samples.Add(new BalanceSample(Context.ElapsedSeconds, _markerPos, holding));
         }
 
-        Context.SetHudScore((int) MathF.Round(_charge / MathF.Max(0.01f, Config.TargetCharge) * 100f));
+        var hudScore = (int) MathF.Round(_charge / MathF.Max(0.01f, Config.TargetCharge) * 100f);
+        if (hudScore != _lastHudScore)
+        {
+            _lastHudScore = hudScore;
+            Context.SetHudScore(hudScore);
+        }
 
         if (_charge >= Config.TargetCharge)
         {
@@ -90,8 +101,8 @@ public sealed class BalanceGaugeView : ForgeMinigameSceneView<BalanceGaugeMiniga
         const float TrackW = 256f;
         const float TrackH = 26f;
 
-        var center = BalanceMath.GetZoneCenter(Context.Seed, Config, Context.DifficultyMultiplier, Context.ElapsedSeconds);
-        var half = BalanceMath.EffectiveZoneHeight(Config, Context.DifficultyMultiplier) * 0.5f;
+        var center = BalanceMath.GetZoneCenter(in _wave, Context.ElapsedSeconds);
+        var half = _wave.HalfHeight;
         var inside = _markerPos >= center - half && _markerPos <= center + half;
 
         draw.Rect(TrackX, TrackY, TrackW, TrackH, Color.FromHex("#202A3A"));
@@ -117,7 +128,7 @@ public sealed class BalanceGaugeView : ForgeMinigameSceneView<BalanceGaugeMiniga
             Color.FromHex("#52637D"));
 
         draw.Text(
-            Loc.GetString("forge-minigame-balance-prompt"),
+            _promptText,
             new Vector2(160f, 110f),
             11f,
             Color.FromHex("#BFCFE6"),

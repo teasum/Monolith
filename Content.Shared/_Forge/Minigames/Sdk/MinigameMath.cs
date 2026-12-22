@@ -9,11 +9,7 @@ public static class MinigameMath
 {
     public static float Clamp01(float value)
     {
-        if (value <= 0f)
-            return 0f;
-        if (value >= 1f)
-            return 1f;
-        return value;
+        return Math.Clamp(value, 0f, 1f);
     }
 
     public static float Lerp(float a, float b, float t)
@@ -106,15 +102,15 @@ public static class MinigameMath
         if (polyline.Count == 1)
             return Vector2.Distance(point, polyline[0]);
 
-        var best = float.MaxValue;
+        var bestSq = float.MaxValue;
         for (var i = 0; i < polyline.Count - 1; i++)
         {
-            var d = DistanceToSegment(point, polyline[i], polyline[i + 1]);
-            if (d < best)
-                best = d;
+            var dSq = Vector2.DistanceSquared(point, ClosestPointOnSegment(point, polyline[i], polyline[i + 1]));
+            if (dSq < bestSq)
+                bestSq = dSq;
         }
 
-        return best;
+        return MathF.Sqrt(bestSq);
     }
 
     public static bool PointInRect(Vector2 point, Vector2 rectPos, Vector2 rectSize)
@@ -125,13 +121,8 @@ public static class MinigameMath
             && point.Y <= rectPos.Y + rectSize.Y;
     }
 
-    public static bool IsFinite(float value)
-    {
-        return !float.IsNaN(value) && !float.IsInfinity(value);
-    }
-
     public static bool IsFinite(Vector2 value)
     {
-        return IsFinite(value.X) && IsFinite(value.Y);
+        return float.IsFinite(value.X) && float.IsFinite(value.Y);
     }
 }

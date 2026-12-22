@@ -12,8 +12,8 @@ public sealed class TimingBarServerHandler : ForgeMinigameServerHandler<TimingBa
         if (request.Proof is not TimingBarProof proof)
             return ForgeMinigameValidationResult.Reject("Missing TimingBarProof.");
 
-        var stages = Math.Clamp(config.Stages, 1, 12);
-        var maxMisses = Math.Clamp(config.MaxMisses, 0, 10);
+        var stages = TimingBarMath.EffectiveStages(config);
+        var maxMisses = TimingBarMath.EffectiveMaxMisses(config);
         var maxEntries = stages + maxMisses + 1;
 
         if (proof.Hits.Count > maxEntries)
@@ -31,7 +31,7 @@ public sealed class TimingBarServerHandler : ForgeMinigameServerHandler<TimingBa
             if (hit.Stage < 0 || hit.Stage >= stages)
                 return ForgeMinigameValidationResult.Reject("Hit stage index out of range.");
 
-            if (!MinigameMath.IsFinite(hit.StageElapsedSeconds) || hit.StageElapsedSeconds < 0f)
+            if (!float.IsFinite(hit.StageElapsedSeconds) || hit.StageElapsedSeconds < 0f)
                 return ForgeMinigameValidationResult.Reject("Invalid hit timestamp.");
 
             if (hit.Stage == cleared && hit.StageElapsedSeconds < lastTime - 0.001f)
@@ -72,22 +72,8 @@ public sealed class TimingBarServerHandler : ForgeMinigameServerHandler<TimingBa
             }
         }
 
-        if (failedByMisses)
-        {
-            var failMetrics = new Dictionary<string, float>
-            {
-                ["cleared"] = cleared,
-                ["misses"] = misses,
-                ["perfects"] = perfects,
-            };
-            return ForgeMinigameValidationResult.Accept(ForgeMinigameOutcome.Failed, 0f, totalScore, null, failMetrics);
-        }
-
-        var succeeded = cleared >= stages;
-        var quality = succeeded
-            ? MinigameMath.Clamp01(0.55f + 0.45f * (perfects / (float) stages) - 0.12f * misses)
-            : 0f;
-
+        var succeeded = !failedByMisses && cleared >= stages;
+        var quality = succeeded ? TimingBarMath.ComputeQuality(stages, perfects, misses) : 0f;
         var metrics = new Dictionary<string, float>
         {
             ["cleared"] = cleared,

@@ -42,17 +42,18 @@ public sealed partial class ClientForgeMinigameSystem : EntitySystem
         SubscribeNetworkEvent<ForgeMinigameCatalogOpenNetworkEvent>(OnCatalogOpenNetwork);
     }
 
-    public override void Update(float frameTime)
+    public override void FrameUpdate(float frameTime)
     {
-        base.Update(frameTime);
+        base.FrameUpdate(frameTime);
 
         if (ActiveContext is not { IsEnded: false } ctx)
             return;
 
         if (!ctx.IsPaused)
         {
-            ctx.ElapsedSeconds += MathF.Min(frameTime, ForgeMinigameCanvas.MaxFrameDelta);
-            ActiveView?.OnFrameUpdate(MathF.Min(frameTime, ForgeMinigameCanvas.MaxFrameDelta));
+            var dt = MathF.Min(frameTime, ForgeMinigameCanvas.MaxFrameDelta);
+            ctx.ElapsedSeconds += dt;
+            ActiveView?.OnFrameUpdate(dt);
         }
 
         if (_hostWindow != null && ctx.TimeLimitSeconds > 0f)
@@ -82,10 +83,9 @@ public sealed partial class ClientForgeMinigameSystem : EntitySystem
         ForgeMinigameOutcome outcome,
         float quality,
         int score,
-        float elapsedSeconds,
         ForgeMinigameProof? proof = null)
     {
-        RaiseNetworkEvent(new ForgeMinigameFinishNetworkEvent(sessionId, outcome, quality, score, elapsedSeconds, proof));
+        RaiseNetworkEvent(new ForgeMinigameFinishNetworkEvent(sessionId, outcome, quality, score, proof));
     }
 
     public void CancelActive()
@@ -109,7 +109,7 @@ public sealed partial class ClientForgeMinigameSystem : EntitySystem
 
     public void RequestRestart()
     {
-        if (ActiveSessionId is not { } id)
+        if (ActiveSessionId is not { } id || ActiveContext is not { IsSpectator: false } ctx || !ctx.Prototype.AllowRestart)
             return;
 
         RaiseNetworkEvent(new ForgeMinigameRestartNetworkEvent(id));
@@ -181,21 +181,13 @@ public sealed partial class ClientForgeMinigameSystem : EntitySystem
 
         ActiveView?.OnEnded(ev);
 
-        if (_hostWindow == null)
+        if (_hostWindow == null || ActiveContext?.Display == ForgeMinigameDisplayMode.CompactOverlay)
         {
             DisposeActive();
             return;
         }
 
-        if (ActiveContext?.Display == ForgeMinigameDisplayMode.CompactOverlay)
-        {
-            _hostWindow.ShowResult(ev);
-            DisposeActive();
-        }
-        else
-        {
-            _hostWindow.ShowResult(ev);
-        }
+        _hostWindow.ShowResult(ev);
     }
 
     private void OnCatalogOpenNetwork(ForgeMinigameCatalogOpenNetworkEvent ev)

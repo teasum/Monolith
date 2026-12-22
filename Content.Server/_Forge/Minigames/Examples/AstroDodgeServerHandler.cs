@@ -19,17 +19,8 @@ public sealed class AstroDodgeServerHandler : ForgeMinigameServerHandler<AstroDo
         if (!AstroDodgeSim.Replay(session.Seed, config, session.DifficultyMultiplier, proof, out var sim, out var error))
             return ForgeMinigameValidationResult.Reject(error ?? "AstroDodge replay failed.");
 
-        var outcome = sim.Won
-            ? ForgeMinigameOutcome.Succeeded
-            : sim.Finished
-                ? ForgeMinigameOutcome.Failed
-                : ForgeMinigameOutcome.Failed;
-
-        var quality = sim.Won
-            ? 1f
-            : config.TargetScore > 0
-                ? MinigameMath.Clamp01(sim.Score / (float) config.TargetScore)
-                : MinigameMath.Clamp01(sim.Score / 500f);
+        var outcome = sim.Won ? ForgeMinigameOutcome.Succeeded : ForgeMinigameOutcome.Failed;
+        var quality = AstroDodgeSim.ComputeQuality(config, sim.Won, sim.Score);
 
         return ForgeMinigameValidationResult.Accept(
             outcome,

@@ -349,7 +349,7 @@ public sealed class DialTuneServerHandler : ForgeMinigameServerHandler<DialTuneC
         var totalError = 0f;
         for (var i = 0; i < targets.Length; i++)
         {
-            if (!MinigameMath.IsFinite(proof.Values[i]))
+            if (!float.IsFinite(proof.Values[i]))
                 return ForgeMinigameValidationResult.Reject("Non-finite dial value.");
 
             var err = MathF.Abs(proof.Values[i] - targets[i]);

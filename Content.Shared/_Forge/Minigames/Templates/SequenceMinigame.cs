@@ -123,6 +123,26 @@ public static class SequenceMath
         return Math.Clamp(config.SymbolCount, 2, 6);
     }
 
+    public static int EffectiveMaxMistakes(SequenceMinigameConfig config)
+    {
+        return Math.Clamp(config.MaxMistakes, 0, 10);
+    }
+
+    public static float MemoryRevealDuration(SequenceMinigameConfig config, int sequenceLength)
+    {
+        return MathF.Max(1.0f, MathF.Max(0.15f, config.FlashDuration) * sequenceLength);
+    }
+
+    public static float ComputeQuality(int mistakes)
+    {
+        return MinigameMath.Clamp01(1f - mistakes * 0.25f);
+    }
+
+    public static int ComputeScore(int matched, int mistakes, bool succeeded)
+    {
+        return matched * 100 + (succeeded && mistakes == 0 ? 150 : 0);
+    }
+
     public static int[] GenerateSequence(int seed, SequenceMinigameConfig config, float difficultyMultiplier)
     {
         var len = EffectiveLength(config, difficultyMultiplier);

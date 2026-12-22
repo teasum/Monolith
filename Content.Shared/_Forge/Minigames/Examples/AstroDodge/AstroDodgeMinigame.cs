@@ -274,6 +274,15 @@ public sealed class AstroDodgeSim
         });
     }
 
+    public static float ComputeQuality(AstroDodgeConfig config, bool won, int score)
+    {
+        if (won)
+            return 1f;
+
+        var denom = config.TargetScore > 0 ? (float) config.TargetScore : 500f;
+        return MinigameMath.Clamp01(score / denom);
+    }
+
     public static bool Replay(
         int seed,
         AstroDodgeConfig config,

@@ -82,13 +82,14 @@ public sealed class MinigameWorld
 
     public IEnumerable<(MinigameActor First, MinigameActor Second)> QueryOverlap(string tagA, string tagB)
     {
+        var sameTag = tagA == tagB;
         for (var i = 0; i < _actors.Count; i++)
         {
             var a = _actors[i];
             if (!a.Alive || a.Tag != tagA)
                 continue;
 
-            for (var j = 0; j < _actors.Count; j++)
+            for (var j = sameTag ? i + 1 : 0; j < _actors.Count; j++)
             {
                 if (i == j)
                     continue;

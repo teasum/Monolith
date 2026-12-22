@@ -15,6 +15,7 @@ public sealed class BalanceGaugeServerHandler : ForgeMinigameServerHandler<Balan
         if (proof.Samples.Count < 2 || proof.Samples.Count > BalanceMath.MaxProofSamples)
             return ForgeMinigameValidationResult.Reject("Invalid balance sample count.");
 
+        var wave = BalanceMath.CreateWaveParams(session.Seed, config, session.DifficultyMultiplier);
         var charge = Math.Clamp(config.StartCharge, 0f, config.TargetCharge);
         var lastTime = -1f;
         var insideTime = 0f;
@@ -25,7 +26,7 @@ public sealed class BalanceGaugeServerHandler : ForgeMinigameServerHandler<Balan
         for (var i = 0; i < proof.Samples.Count; i++)
         {
             var s = proof.Samples[i];
-            if (!MinigameMath.IsFinite(s.TimeSeconds) || !MinigameMath.IsFinite(s.MarkerPos))
+            if (!float.IsFinite(s.TimeSeconds) || !float.IsFinite(s.MarkerPos))
                 return ForgeMinigameValidationResult.Reject("Non-finite balance sample.");
 
             if (s.TimeSeconds < 0f || s.TimeSeconds < lastTime - 0.001f)
@@ -47,7 +48,7 @@ public sealed class BalanceGaugeServerHandler : ForgeMinigameServerHandler<Balan
                     var midPos = (p.MarkerPos + s.MarkerPos) * 0.5f;
                     totalTime += dt;
 
-                    if (BalanceMath.IsInsideZone(session.Seed, config, session.DifficultyMultiplier, midT, midPos))
+                    if (BalanceMath.IsInsideZone(in wave, midT, midPos))
                     {
                         insideTime += dt;
                         charge = MathF.Min(config.TargetCharge, charge + config.ChargeRate * dt);
@@ -65,8 +66,8 @@ public sealed class BalanceGaugeServerHandler : ForgeMinigameServerHandler<Balan
 
         var succeeded = charge >= config.TargetCharge * 0.94f;
         var ratio = totalTime > 1e-4f ? MinigameMath.Clamp01(insideTime / totalTime) : 0f;
-        var quality = succeeded ? MinigameMath.Clamp01(0.45f + 0.55f * ratio) : 0f;
-        var score = (int) MathF.Round(quality * 1000f);
+        var quality = succeeded ? BalanceMath.ComputeQuality(ratio) : 0f;
+        var score = BalanceMath.ComputeScore(quality);
 
         return ForgeMinigameValidationResult.Accept(
             succeeded ? ForgeMinigameOutcome.Succeeded : ForgeMinigameOutcome.Failed,

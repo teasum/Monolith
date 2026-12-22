@@ -6,6 +6,10 @@ namespace Content.Client._Forge.Minigames.Views.Templates;
 public sealed class TimingBarView : ForgeMinigameSceneView<TimingBarMinigameConfig>
 {
     private readonly List<TimingBarHitSample> _hits = new();
+    private string _promptText = string.Empty;
+    private int _stages;
+    private int _maxMisses;
+    private (float Start, float End, float PerfectStart, float PerfectEnd) _currentZone;
     private int _stage;
     private int _misses;
     private int _perfects;
@@ -21,6 +25,9 @@ public sealed class TimingBarView : ForgeMinigameSceneView<TimingBarMinigameConf
     protected override void OnSceneStart()
     {
         _hits.Clear();
+        _promptText = Loc.GetString("forge-minigame-timing-prompt");
+        _stages = TimingBarMath.EffectiveStages(Config);
+        _maxMisses = TimingBarMath.EffectiveMaxMisses(Config);
         _stage = 0;
         _misses = 0;
         _perfects = 0;
@@ -28,6 +35,7 @@ public sealed class TimingBarView : ForgeMinigameSceneView<TimingBarMinigameConf
         _stageElapsed = 0f;
         _flashTimer = 0f;
         _finished = false;
+        UpdateCurrentZone();
         UpdateStatus();
     }
 
@@ -46,8 +54,6 @@ public sealed class TimingBarView : ForgeMinigameSceneView<TimingBarMinigameConf
 
     private void RegisterHit()
     {
-        var stages = Math.Clamp(Config.Stages, 1, 12);
-        var maxMisses = Math.Clamp(Config.MaxMisses, 0, 10);
         var sample = new TimingBarHitSample(_stage, _stageElapsed);
         _hits.Add(sample);
 
@@ -64,9 +70,10 @@ public sealed class TimingBarView : ForgeMinigameSceneView<TimingBarMinigameConf
             _flashTimer = 0.25f;
             Particles.EmitBurst(hitPoint, 18, _flashColor, 30f, 95f, 0.4f, 2.5f);
             Context.PlaySound("/Audio/Effects/kaching.ogg", -8f);
-            Context.ReportProgress(_stage, stages, 1f);
+            Context.ReportProgress(_stage, _stages, 1f);
             _stage++;
             _stageElapsed = 0f;
+            UpdateCurrentZone();
         }
         else if (grade == TimingBarHitGrade.Good)
         {
@@ -75,9 +82,10 @@ public sealed class TimingBarView : ForgeMinigameSceneView<TimingBarMinigameConf
             _flashTimer = 0.2f;
             Particles.EmitBurst(hitPoint, 10, _flashColor, 20f, 70f, 0.35f, 2f);
             Context.PlaySound("/Audio/Machines/beep.ogg", -6f);
-            Context.ReportProgress(_stage, stages, 0.7f);
+            Context.ReportProgress(_stage, _stages, 0.7f);
             _stage++;
             _stageElapsed = 0f;
+            UpdateCurrentZone();
         }
         else
         {
@@ -88,7 +96,7 @@ public sealed class TimingBarView : ForgeMinigameSceneView<TimingBarMinigameConf
             Particles.EmitBurst(hitPoint, 12, _flashColor, 25f, 80f, 0.35f, 2f);
             Context.PlaySound("/Audio/Machines/buzz-two.ogg", -6f);
 
-            if (_misses > maxMisses)
+            if (_misses > _maxMisses)
             {
                 _finished = true;
                 Context.Complete(ForgeMinigameOutcome.Failed, 0f, _score, new TimingBarProof(_hits));
@@ -99,19 +107,24 @@ public sealed class TimingBarView : ForgeMinigameSceneView<TimingBarMinigameConf
         Context.SetHudScore(_score);
         UpdateStatus();
 
-        if (_stage >= stages)
+        if (_stage >= _stages)
         {
             _finished = true;
-            var quality = MinigameMath.Clamp01(0.55f + 0.45f * (_perfects / (float) stages) - 0.12f * _misses);
+            var quality = TimingBarMath.ComputeQuality(_stages, _perfects, _misses);
             Context.Complete(ForgeMinigameOutcome.Succeeded, quality, _score, new TimingBarProof(_hits));
         }
     }
 
+    private void UpdateCurrentZone()
+    {
+        var drawStage = Math.Min(_stage, _stages - 1);
+        _currentZone = TimingBarMath.GetTargetZone(Context.Seed, Config, Context.DifficultyMultiplier, drawStage);
+    }
+
     private void UpdateStatus()
     {
-        var stages = Math.Clamp(Config.Stages, 1, 12);
-        var shown = Math.Min(_stage + 1, stages);
-        Context.SetHudStatus(Loc.GetString("forge-minigame-timing-status", ("stage", shown), ("total", stages), ("misses", _misses)));
+        var shown = Math.Min(_stage + 1, _stages);
+        Context.SetHudStatus(Loc.GetString("forge-minigame-timing-status", ("stage", shown), ("total", _stages), ("misses", _misses)));
     }
 
     protected override void OnSceneDraw(MinigameDrawContext draw)
@@ -123,9 +136,8 @@ public sealed class TimingBarView : ForgeMinigameSceneView<TimingBarMinigameConf
         const float BarW = 292f;
         const float BarH = 22f;
 
-        var stages = Math.Clamp(Config.Stages, 1, 12);
-        var drawStage = Math.Min(_stage, stages - 1);
-        var (start, end, pStart, pEnd) = TimingBarMath.GetTargetZone(Context.Seed, Config, Context.DifficultyMultiplier, drawStage);
+        var drawStage = Math.Min(_stage, _stages - 1);
+        var (start, end, pStart, pEnd) = _currentZone;
         var cursor = TimingBarMath.EvaluateCursor(Config, Context.DifficultyMultiplier, drawStage, _stageElapsed);
 
         draw.Rect(BarX, BarY, BarW, BarH, Color.FromHex("#202938"));
@@ -140,15 +152,15 @@ public sealed class TimingBarView : ForgeMinigameSceneView<TimingBarMinigameConf
 
         // Stage pips.
         var pipSpacing = 18f;
-        var startX = 170f - (stages - 1) * pipSpacing * 0.5f;
-        for (var i = 0; i < stages; i++)
+        var startX = 170f - (_stages - 1) * pipSpacing * 0.5f;
+        for (var i = 0; i < _stages; i++)
         {
             var col = i < _stage ? Color.FromHex("#5CC882") : i == _stage ? Color.FromHex("#F6C945") : Color.FromHex("#364257");
             draw.Circle(new Vector2(startX + i * pipSpacing, 24f), 4.5f, col);
         }
 
         draw.Text(
-            Loc.GetString("forge-minigame-timing-prompt"),
+            _promptText,
             new Vector2(170f, 82f),
             12f,
             Color.FromHex("#C5D3E8"),

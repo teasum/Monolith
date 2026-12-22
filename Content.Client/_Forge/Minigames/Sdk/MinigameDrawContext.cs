@@ -31,7 +31,8 @@ public sealed class MinigameDrawContext
     private readonly IResourceCache _resources;
     private readonly IEntityManager _entities;
     private readonly Dictionary<(ResPath Path, int Size), Font?> _fontCache = new();
-    private readonly Dictionary<string, Texture?> _textureCache = new();
+    private readonly Dictionary<(ResPath Path, string State), Texture?> _rsiCache = new();
+    private readonly Dictionary<EntProtoId, Texture?> _entityIconCache = new();
 
     private DrawingHandleScreen _handle = default!;
     private Vector2 _origin;
@@ -162,13 +163,13 @@ public sealed class MinigameDrawContext
 
     public void DrawRsi(ResPath rsiPath, string state, Vector2 center, Vector2 size, Color? modulate = null)
     {
-        var key = $"rsi:{rsiPath}:{state}";
-        if (!_textureCache.TryGetValue(key, out var tex))
+        var key = (rsiPath, state);
+        if (!_rsiCache.TryGetValue(key, out var tex))
         {
             tex = null;
             if (_entities.TrySystem<SpriteSystem>(out var sprites))
                 tex = sprites.Frame0(new SpriteSpecifier.Rsi(rsiPath, state));
-            _textureCache[key] = tex;
+            _rsiCache[key] = tex;
         }
 
         if (tex != null)
@@ -177,13 +178,12 @@ public sealed class MinigameDrawContext
 
     public void DrawEntityIcon(EntProtoId prototypeId, Vector2 center, Vector2 size, Color? modulate = null)
     {
-        var key = $"ent:{prototypeId.Id}";
-        if (!_textureCache.TryGetValue(key, out var tex))
+        if (!_entityIconCache.TryGetValue(prototypeId, out var tex))
         {
             tex = null;
             if (_entities.TrySystem<SpriteSystem>(out var sprites))
                 tex = sprites.GetPrototypeIcon(prototypeId).Default;
-            _textureCache[key] = tex;
+            _entityIconCache[prototypeId] = tex;
         }
 
         if (tex != null)

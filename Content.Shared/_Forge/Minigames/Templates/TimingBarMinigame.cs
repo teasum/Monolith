@@ -54,6 +54,21 @@ public sealed class TimingBarProof : ForgeMinigameProof
 
 public static class TimingBarMath
 {
+    public static int EffectiveStages(TimingBarMinigameConfig config)
+    {
+        return Math.Clamp(config.Stages, 1, 12);
+    }
+
+    public static int EffectiveMaxMisses(TimingBarMinigameConfig config)
+    {
+        return Math.Clamp(config.MaxMisses, 0, 10);
+    }
+
+    public static float ComputeQuality(int stages, int perfects, int misses)
+    {
+        return MinigameMath.Clamp01(0.55f + 0.45f * (perfects / (float) stages) - 0.12f * misses);
+    }
+
     public static float EffectiveSpeed(TimingBarMinigameConfig config, float difficultyMultiplier, int stage)
     {
         var diff = MathF.Max(0.25f, config.Difficulty * difficultyMultiplier);

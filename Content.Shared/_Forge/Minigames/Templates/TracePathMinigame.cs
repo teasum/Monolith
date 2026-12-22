@@ -69,11 +69,28 @@ public sealed class TracePathProof : ForgeMinigameProof
 public static class TracePathMath
 {
     public const int MaxProofSamples = 512;
+    public const float CheckpointRadiusMultiplier = 1.45f;
 
     public static float EffectiveCorridorRadius(TracePathMinigameConfig config, float difficultyMultiplier)
     {
         var diff = MathF.Max(0.4f, config.Difficulty * difficultyMultiplier);
         return Math.Clamp(config.CorridorRadius / MathF.Sqrt(diff), 0.03f, 0.2f);
+    }
+
+    public static float EffectiveMinCoverage(TracePathMinigameConfig config)
+    {
+        return Math.Clamp(config.MinCoverage, 0.2f, 0.98f);
+    }
+
+    public static float ComputeQuality(float coverage, float avgError, float corridor)
+    {
+        var errorFactor = MinigameMath.Clamp01(1f - avgError / (corridor * 1.6f));
+        return MinigameMath.Clamp01(0.5f * coverage + 0.5f * errorFactor);
+    }
+
+    public static int ComputeScore(float quality, float checkpointsRatio)
+    {
+        return (int) MathF.Round(quality * 1000f * checkpointsRatio);
     }
 
     public static List<Vector2> BuildPath(int seed, TracePathMinigameConfig config, float difficultyMultiplier)

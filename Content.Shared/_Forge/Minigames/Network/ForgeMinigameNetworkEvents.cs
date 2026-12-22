@@ -27,67 +27,24 @@ public abstract class ForgeMinigameProof;
 [Serializable, NetSerializable]
 public sealed class ForgeMinigameStartNetworkEvent : EntityEventArgs
 {
-    public ForgeMinigameSessionId SessionId;
-    public ProtoId<ForgeMinigamePrototype> PrototypeId;
-    public int Seed;
-    public ForgeMinigameAuthorityMode Authority;
-    public ForgeMinigameDisplayMode Display;
+    public required ForgeMinigameSessionId SessionId;
+    public required ProtoId<ForgeMinigamePrototype> PrototypeId;
+    public required int Seed;
+    public required ForgeMinigameAuthorityMode Authority;
+    public required ForgeMinigameDisplayMode Display;
     public bool CaptureKeyboard;
     public bool AllowPause;
     public bool AllowRestart;
     public float TimeLimitSeconds;
     public Vector2 PreferredSize;
-    public string Title;
+    public required string Title;
     public string? Hint;
-    public float DifficultyMultiplier;
+    public float DifficultyMultiplier = 1f;
     public ForgeMinigameConfig? ConfigOverride;
     public ForgeMinigamePayload? InitialPayload;
     public ForgeMinigameStateSnapshot? InitialSnapshot;
     public bool IsSpectator;
-    public NetEntity? HostNetEntity;
     public int HighScore;
-
-    public ForgeMinigameStartNetworkEvent(
-        ForgeMinigameSessionId sessionId,
-        ProtoId<ForgeMinigamePrototype> prototypeId,
-        int seed,
-        ForgeMinigameAuthorityMode authority,
-        ForgeMinigameDisplayMode display,
-        bool captureKeyboard,
-        bool allowPause,
-        bool allowRestart,
-        float timeLimitSeconds,
-        Vector2 preferredSize,
-        string title,
-        string? hint,
-        float difficultyMultiplier,
-        ForgeMinigameConfig? configOverride,
-        ForgeMinigamePayload? initialPayload,
-        ForgeMinigameStateSnapshot? initialSnapshot,
-        bool isSpectator,
-        NetEntity? hostNetEntity,
-        int highScore)
-    {
-        SessionId = sessionId;
-        PrototypeId = prototypeId;
-        Seed = seed;
-        Authority = authority;
-        Display = display;
-        CaptureKeyboard = captureKeyboard;
-        AllowPause = allowPause;
-        AllowRestart = allowRestart;
-        TimeLimitSeconds = timeLimitSeconds;
-        PreferredSize = preferredSize;
-        Title = title;
-        Hint = hint;
-        DifficultyMultiplier = difficultyMultiplier;
-        ConfigOverride = configOverride;
-        InitialPayload = initialPayload;
-        InitialSnapshot = initialSnapshot;
-        IsSpectator = isSpectator;
-        HostNetEntity = hostNetEntity;
-        HighScore = highScore;
-    }
 }
 
 [Serializable, NetSerializable]
@@ -223,7 +180,6 @@ public sealed class ForgeMinigameFinishNetworkEvent : EntityEventArgs
     public ForgeMinigameOutcome ClaimedOutcome;
     public float ClaimedQuality;
     public int ClaimedScore;
-    public float ElapsedSeconds;
     public ForgeMinigameProof? Proof;
 
     public ForgeMinigameFinishNetworkEvent(
@@ -231,14 +187,12 @@ public sealed class ForgeMinigameFinishNetworkEvent : EntityEventArgs
         ForgeMinigameOutcome claimedOutcome,
         float claimedQuality,
         int claimedScore,
-        float elapsedSeconds,
         ForgeMinigameProof? proof = null)
     {
         SessionId = sessionId;
         ClaimedOutcome = claimedOutcome;
         ClaimedQuality = claimedQuality;
         ClaimedScore = claimedScore;
-        ElapsedSeconds = elapsedSeconds;
         Proof = proof;
     }
 }

@@ -37,7 +37,7 @@
 
 ### `ForgeMinigameSceneView` (`Content.Client/_Forge/Minigames/Views/ForgeMinigameSceneView.cs`)
 
-Наследует `ForgeMinigameClientView` и владеет готовым набором 2D-движка:
+Наследует `ForgeMinigameClientView` и владеет готовым набором 2D-движка (подсистемы `Particles`, `StateMachine`, `World`, `Drag` инициализируются лениво при первом обращении, чтобы простые QTE-сцены не тратили память и кадры):
 - `Canvas` (`ForgeMinigameCanvas`)
 - `Rng` (`MinigameRng`, автоматически засеивается `context.Seed` в `OnStart`)
 - `Input` (`MinigameInputState`, ссылка на `Canvas.Input`)
@@ -127,7 +127,8 @@
 | `Down` | `ArcadeDown`, `MoveDown` | **Да** |
 | `Left` | `ArcadeLeft`, `MoveLeft` | **Да** |
 | `Right` | `ArcadeRight`, `MoveRight` | **Да** |
-| `Pause` | *(сейчас не привязан к клавише в `TryMapFunction`)* | Пауза вызывается кнопкой окна, `Context.TogglePause()` или потерей фокуса |
+
+Пауза вызывается кнопкой окна, `Context.TogglePause()` или потерей фокуса.
 
 Методы клавиатуры: `IsDown(key)`, `WasPressed(key)`, `WasReleased(key)`.
 
@@ -163,7 +164,7 @@
 | Тип | Ключевые возможности |
 |---|---|
 | `MinigameRng` | SplitMix32: `State`, `NextUInt()`, `NextFloat()` / `(min, max)`, `NextInt(min, max)`, `Chance(p)`, `Pick(span/list)` |
-| `MinigameMath` | `Clamp01`, `Lerp`, `MoveTowards` (`float`/`Vector2`), `SmoothStep`, `EaseOutCubic`, `EaseOutBack`, `RectIntersects`, `CircleIntersects`, `CircleRectIntersects`, `ClosestPointOnSegment`, `DistanceToSegment`, `DistanceToPolyline`, `PointInRect`, `IsFinite` (`float`/`Vector2`) |
+| `MinigameMath` | `Clamp01`, `Lerp`, `MoveTowards` (`float`/`Vector2`), `SmoothStep`, `EaseOutCubic`, `EaseOutBack`, `RectIntersects`, `CircleIntersects`, `CircleRectIntersects`, `ClosestPointOnSegment`, `DistanceToSegment`, `DistanceToPolyline`, `PointInRect`, `IsFinite(Vector2)` |
 | `MinigameGrid<T>` | `Width`, `Height`, индексаторы `[x, y]` и `[Vector2i]`, `InBounds`, `TryGet`, `Clear`, `Fill`, `Neighbors4`, `Neighbors8`, `FloodFill(startX, startY, predicate)`, `CellToPosition`, `TryPositionToCell` |
 | `MinigameCooldown` | `Duration`, `Remaining`, `Ready`, `Progress`, `Tick(dt)`, `TryConsume()`, `TickAndConsume(dt)`, `Reset(newDuration?)`, `Clear()` |
 | `MinigameTween` | `From`, `To`, `Duration`, `Elapsed`, `Easing`, `Finished`, `NormalizedTime`, `Value`, `Update(dt)`, `Restart(...)` |
@@ -174,7 +175,7 @@
 
 Управляются `ForgeMinigameUIController` (`Content.Client/_Forge/Minigames/UI/ForgeMinigameUIController.cs`) и `ForgeMinigameHosts.cs`:
 
-- **`CompactOverlay` (`CompactOverlayHost`)**: компактная панель над нижним хотбаром (запас `-108px`, размер клампится в `280–520 × 120–340`), не перекрывает персонажа. При завершении сессии статус обновляется и окно закрывается автоматически (`DisposeActive()`).
+- **`CompactOverlay` (`CompactOverlayHost`)**: компактная панель над нижним хотбаром (запас `-108px`, размер клампится в `280–520 × 120–340`), не перекрывает персонажа. При завершении сессии закрывается автоматически (`DisposeActive()`).
 - **`ActionWindow` (`ForgeMinigameWindowHost`)**: центрированное `DefaultWindow` без шапки счёта/рекорда. При завершении показывает оверлей-баннер с итогом и кнопкой закрытия.
 - **`StandaloneWindow` (`ForgeMinigameWindowHost`)**: полное аркадное окно с заголовком `(Наблюдатель)` для зрителей, счётчиками очков и рекорда, кнопками «Пауза»/«Заново» (если разрешены прототипом) и баннером паузы/итога.
 - **`ForgeMinigameCatalogWindow`**: окно выбора игры для `ForgeMinigameHost` с 2+ играми (лучший результат, кнопки «Играть» и «Смотреть»).

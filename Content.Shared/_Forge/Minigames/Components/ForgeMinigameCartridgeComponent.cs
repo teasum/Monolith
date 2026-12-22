@@ -24,12 +24,10 @@ public sealed class ForgeMinigameCartridgeUiState : BoundUserInterfaceState
 {
     public string Title;
     public int HighScore;
-    public bool IsRunning;
 
-    public ForgeMinigameCartridgeUiState(string title, int highScore, bool isRunning)
+    public ForgeMinigameCartridgeUiState(string title, int highScore)
     {
         Title = title;
         HighScore = highScore;
-        IsRunning = isRunning;
     }
 }

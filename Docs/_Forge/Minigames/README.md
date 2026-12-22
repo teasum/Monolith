@@ -158,7 +158,7 @@ sequenceDiagram
 - `DefaultForgeMinigameServerHandler.cs` — базовый fallback-валидатор (`ValidateBasic`).
 - `ForgeMinigameServerRegistry.cs` — рефлексивный поиск обработчиков по `ConfigType`.
 - `ServerForgeMinigameSystem.cs` — публичный API, тик сессий, сетевые обработчики, завершение/повтор/рестарт и отправка событий.
-- `ServerForgeMinigameSystem.Interrupts.cs` — покадровая и событийная проверка прерываний (`DamageChangedEvent`, Wolfmed `PartDamageAppliedEvent`, `MobStateChangedEvent`, `PlayerDetachedEvent`, `EntityUnpausedEvent`, `ComponentShutdown`, `EntityTerminatingEvent`).
+- `ServerForgeMinigameSystem.Interrupts.cs` — покадровая и событийная проверка прерываний (`DamageChangedEvent`, Wolfmed `PartDamageAppliedEvent`, `MobStateChangedEvent`, `PlayerDetachedEvent`, `EntityUnpausedEvent`, `ComponentShutdown`).
 - `Handlers/TimingBarServerHandler.cs`, `SequenceServerHandler.cs`, `TracePathServerHandler.cs`, `BalanceGaugeServerHandler.cs` — серверная валидация встроенных шаблонов (в `SequenceServerHandler.cs` также находится `SequenceAuthoritativeInstance`).
 - `Host/ForgeMinigameHostSystem.cs` — запуск с хоста, каталог игр, отмена при потере питания, блокировка одного игрока и запись рекордов.
 - `Host/ForgeMinigameCartridgeSystem.cs` — интеграция с `CartridgeLoaderSystem`.
@@ -182,7 +182,8 @@ sequenceDiagram
 - `Views/ForgeMinigameClientRegistry.cs` — рефлексивное обнаружение клиентских view.
 - `Views/Templates/TimingBarView.cs`, `SequenceView.cs`, `TracePathView.cs`, `BalanceGaugeView.cs` — встроенные представления шаблонов.
 - `Views/Examples/AstroDodgeSceneView.cs` — эталонная 2D-аркада с фиксированным шагом 60 Hz и записью RLE-ввода.
-- `UI/ForgeMinigameHosts.cs` — `CompactOverlayHost`, `ForgeMinigameWindowHost`, `ForgeMinigameCatalogWindow`.
+- `UI/ForgeMinigameHosts.cs` — `CompactOverlayHost`, `ForgeMinigameWindowHost`.
+- `UI/ForgeMinigameCatalogWindow.cs` — `ForgeMinigameCatalogWindow`.
 - `UI/ForgeMinigameUIController.cs` — показ/закрытие хостов и каталога (безопасно пропускает UI в headless-тестах).
 - `UI/ForgeMinigameCartridgeUi.cs` — `UIFragment` для КПК.
 

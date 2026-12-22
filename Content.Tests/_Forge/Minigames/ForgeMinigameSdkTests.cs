@@ -60,6 +60,8 @@ public sealed class ForgeMinigameSdkTests
         Assert.That(MinigameMath.CircleIntersects(new Vector2(0, 0), 5, new Vector2(10, 0), 4), Is.False);
         Assert.That(MinigameMath.CircleRectIntersects(new Vector2(5, 5), 3, new Vector2(7, 4), new Vector2(6, 6)), Is.True);
         Assert.That(MinigameMath.DistanceToSegment(new Vector2(5, 3), new Vector2(0, 0), new Vector2(10, 0)), Is.EqualTo(3f).Within(1e-4f));
+        var poly = new[] { new Vector2(0, 0), new Vector2(10, 0), new Vector2(10, 10) };
+        Assert.That(MinigameMath.DistanceToPolyline(new Vector2(7, 4), poly), Is.EqualTo(3f).Within(1e-4f));
     }
 
     [Test]
@@ -85,8 +87,7 @@ public sealed class ForgeMinigameSdkTests
             new ForgeMinigameSessionId(1),
             ForgeMinigameOutcome.Succeeded,
             1.75f,
-            99999,
-            2.0f);
+            99999);
 
         var res = DefaultForgeMinigameServerHandler.Instance.ValidateClientFinish(MakeSession(cfg), req);
         Assert.That(res.Accepted, Is.True);
@@ -98,8 +99,7 @@ public sealed class ForgeMinigameSdkTests
             new ForgeMinigameSessionId(1),
             ForgeMinigameOutcome.Cancelled,
             0.5f,
-            10,
-            2.0f);
+            10);
         Assert.That(DefaultForgeMinigameServerHandler.Instance.ValidateClientFinish(MakeSession(cfg), bad).Accepted, Is.False);
     }
 
@@ -118,7 +118,7 @@ public sealed class ForgeMinigameSdkTests
             hits.Add(new TimingBarHitSample(stage, target));
         }
 
-        var goodReq = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 400, 3f, new TimingBarProof(hits));
+        var goodReq = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 400, new TimingBarProof(hits));
         var goodRes = handler.ValidateClientFinish(session, goodReq);
         Assert.That(goodRes.Accepted, Is.True);
         Assert.That(goodRes.Outcome, Is.EqualTo(ForgeMinigameOutcome.Succeeded));
@@ -129,7 +129,7 @@ public sealed class ForgeMinigameSdkTests
             new(0, 0.99f),
             new(0, 0.1f), // Backwards in time on same stage.
         };
-        var badReq = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 0, 1f, new TimingBarProof(badHits));
+        var badReq = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 0, new TimingBarProof(badHits));
         Assert.That(handler.ValidateClientFinish(session, badReq).Accepted, Is.False);
     }
 
@@ -142,15 +142,27 @@ public sealed class ForgeMinigameSdkTests
         var handler = new SequenceServerHandler();
 
         var steps = expected.Select((sym, i) => new SequenceStepSample(sym, 0.2f + i * 0.2f)).ToList();
-        var req = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 550, 1.5f, new SequenceProof(steps));
+        var req = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 550, new SequenceProof(steps));
         var res = handler.ValidateClientFinish(session, req);
         Assert.That(res.Accepted, Is.True);
         Assert.That(res.Outcome, Is.EqualTo(ForgeMinigameOutcome.Succeeded));
         Assert.That(res.Quality, Is.EqualTo(1f));
 
         var fastSteps = expected.Select((sym, i) => new SequenceStepSample(sym, 0.01f * i)).ToList();
-        var fastReq = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 550, 1f, new SequenceProof(fastSteps));
+        var fastReq = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 550, new SequenceProof(fastSteps));
         Assert.That(handler.ValidateClientFinish(session, fastReq).Accepted, Is.False);
+
+        // Fast spam on index 0 (mistakes) must also be rejected.
+        var wrongSym0 = (expected[0] + 1) % 4;
+        var fastMistakeCfg = new SequenceMinigameConfig { Length = 4, SymbolCount = 4, MaxMistakes = 2, MinStepSeconds = 0.08f };
+        var fastMistakeSession = MakeSession(fastMistakeCfg, seed: 314);
+        var fastMistakeSteps = new List<SequenceStepSample>
+        {
+            new(wrongSym0, 0.2f),
+            new(wrongSym0, 0.21f),
+        };
+        var fastMistakeReq = new ForgeMinigameFinishNetworkEvent(fastMistakeSession.Id, ForgeMinigameOutcome.Failed, 0f, 0, new SequenceProof(fastMistakeSteps));
+        Assert.That(handler.ValidateClientFinish(fastMistakeSession, fastMistakeReq).Accepted, Is.False);
 
         // ServerAuthoritative instance test.
         var instance = handler.CreateAuthoritativeInstance(session)!;
@@ -199,7 +211,7 @@ public sealed class ForgeMinigameSdkTests
         }
         goodSamples.Add(new TraceSample(path[^1].X, path[^1].Y, t));
 
-        var goodReq = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 1000, t, new TracePathProof(goodSamples));
+        var goodReq = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 1000, new TracePathProof(goodSamples));
         var goodRes = handler.ValidateClientFinish(session, goodReq);
         Assert.That(goodRes.Accepted, Is.True);
         Assert.That(goodRes.Outcome, Is.EqualTo(ForgeMinigameOutcome.Succeeded));
@@ -211,7 +223,7 @@ public sealed class ForgeMinigameSdkTests
             new(path[0].X, path[0].Y, 0f),
             new(path[^1].X, path[^1].Y, 0.02f),
         };
-        var teleportReq = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 1000, 0.5f, new TracePathProof(teleportSamples));
+        var teleportReq = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 1000, new TracePathProof(teleportSamples));
         Assert.That(handler.ValidateClientFinish(session, teleportReq).Accepted, Is.False);
     }
 
@@ -229,16 +241,18 @@ public sealed class ForgeMinigameSdkTests
         };
         var session = MakeSession(cfg, seed: 555);
         var handler = new BalanceGaugeServerHandler();
+        var wave = BalanceMath.CreateWaveParams(session.Seed, cfg, 1f);
 
         var samples = new List<BalanceSample>();
         for (var i = 0; i <= 50; i++)
         {
             var t = i * 0.05f;
-            var center = BalanceMath.GetZoneCenter(session.Seed, cfg, 1f, t);
+            var center = BalanceMath.GetZoneCenter(in wave, t);
+            Assert.That(center, Is.EqualTo(BalanceMath.GetZoneCenter(session.Seed, cfg, 1f, t)).Within(1e-5f));
             samples.Add(new BalanceSample(t, center, true));
         }
 
-        var req = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 1000, 2.5f, new BalanceGaugeProof(samples));
+        var req = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 1000, new BalanceGaugeProof(samples));
         var res = handler.ValidateClientFinish(session, req);
         Assert.That(res.Accepted, Is.True);
         Assert.That(res.Outcome, Is.EqualTo(ForgeMinigameOutcome.Succeeded));
@@ -261,7 +275,7 @@ public sealed class ForgeMinigameSdkTests
         var handler = new AstroDodgeServerHandler();
 
         // Client lies about score = 999999; server replay must return the exact deterministic score.
-        var req = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 999999, sim.Tick / 60f, proof);
+        var req = new ForgeMinigameFinishNetworkEvent(session.Id, ForgeMinigameOutcome.Succeeded, 1f, 999999, proof);
         var res = handler.ValidateClientFinish(session, req);
 
         Assert.That(res.Accepted, Is.True);

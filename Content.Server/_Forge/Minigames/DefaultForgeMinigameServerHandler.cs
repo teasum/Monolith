@@ -32,7 +32,7 @@ public sealed class DefaultForgeMinigameServerHandler : IForgeMinigameServerHand
         if (request.ClaimedOutcome is not (ForgeMinigameOutcome.Succeeded or ForgeMinigameOutcome.Failed))
             return ForgeMinigameValidationResult.Reject("Invalid claimed outcome.");
 
-        if (!MinigameMath.IsFinite(request.ClaimedQuality))
+        if (!float.IsFinite(request.ClaimedQuality))
             return ForgeMinigameValidationResult.Reject("Non-finite quality.");
 
         var quality = MinigameMath.Clamp01(request.ClaimedQuality);

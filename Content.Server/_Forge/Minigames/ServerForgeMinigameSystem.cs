@@ -1,5 +1,6 @@
 using Content.Server.Administration.Logs;
 using Content.Server.Popups;
+using Content.Server.Power.Components;
 using Content.Shared._Forge.CCVars;
 using Content.Shared._Forge.Minigames;
 using Content.Shared.ActionBlocker;
@@ -44,7 +45,8 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
 
     private readonly ForgeMinigameServerRegistry _registry = new();
     private readonly Dictionary<ForgeMinigameSessionId, ForgeMinigameSession> _sessionsById = new();
-    private readonly List<EntityUid> _activeScratch = new();
+    private readonly Dictionary<ICommonSession, ForgeMinigameSession> _lastRestartableByPlayer = new();
+    private readonly List<ForgeMinigameSession> _sessionScratch = new();
     private int _nextSessionId = 1;
 
     public override void Initialize()
@@ -146,7 +148,7 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
         if (modify.AutoPass)
         {
             var autoId = AllocateSessionId();
-            RaiseResultEvents(
+            var dispatchTarget = new ResultDispatchTarget(
                 autoId,
                 prototype.ID,
                 args.User,
@@ -155,13 +157,16 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
                 args.Host,
                 args.EventTarget,
                 args.Broadcast,
-                resultEvent,
+                resultEvent);
+            RaiseResultEvents(
+                in dispatchTarget,
                 ForgeMinigameOutcome.Succeeded,
                 ForgeMinigameCancelReason.None,
                 MinigameMath.Clamp01(modify.AutoPassQuality),
                 0,
                 null,
-                null);
+                null,
+                out _);
             sessionId = autoId;
             return true;
         }
@@ -239,6 +244,7 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
         var active = EnsureComp<ActiveForgeMinigameComponent>(args.User);
         active.Session = session;
         _sessionsById[id] = session;
+        _lastRestartableByPlayer.Remove(playerSession);
 
         SendStartEvent(session, session.PlayerSession, false, initialSnapshot);
         sessionId = id;
@@ -310,25 +316,23 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        if (_sessionsById.Count == 0)
+            return;
+
         var now = _timing.CurTime;
         var xformQuery = GetEntityQuery<TransformComponent>();
         var handsQuery = GetEntityQuery<HandsComponent>();
 
-        _activeScratch.Clear();
-        var query = EntityQueryEnumerator<ActiveForgeMinigameComponent>();
-        while (query.MoveNext(out var uid, out _))
+        _sessionScratch.Clear();
+        foreach (var session in _sessionsById.Values)
         {
-            _activeScratch.Add(uid);
+            _sessionScratch.Add(session);
         }
-        query.Dispose();
 
-        for (var i = 0; i < _activeScratch.Count; i++)
+        for (var i = 0; i < _sessionScratch.Count; i++)
         {
-            var uid = _activeScratch[i];
-            if (TerminatingOrDeleted(uid))
-                continue;
-
-            if (!TryComp<ActiveForgeMinigameComponent>(uid, out var active) || active.Session is not { } session || session.Settled)
+            var session = _sessionScratch[i];
+            if (session.Settled)
                 continue;
 
             if (CheckInterrupt(session, xformQuery, handsQuery, out var cancelReason))
@@ -365,7 +369,7 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
             }
         }
 
-        _activeScratch.Clear();
+        _sessionScratch.Clear();
     }
 
     #endregion
@@ -470,6 +474,8 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
 
     private void OnCancelNetwork(ForgeMinigameCancelNetworkEvent msg, EntitySessionEventArgs args)
     {
+        _lastRestartableByPlayer.Remove(args.SenderSession);
+
         if (!TryGetOwnedSession(msg.SessionId, args.SenderSession, out var session) || session == null)
             return;
 
@@ -499,7 +505,16 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
     private void OnRestartNetwork(ForgeMinigameRestartNetworkEvent msg, EntitySessionEventArgs args)
     {
         if (!TryGetOwnedSession(msg.SessionId, args.SenderSession, out var session) || session == null)
-            return;
+        {
+            if (!_lastRestartableByPlayer.TryGetValue(args.SenderSession, out var ended) || ended.Id != msg.SessionId)
+                return;
+
+            _lastRestartableByPlayer.Remove(args.SenderSession);
+            if (args.SenderSession.AttachedEntity != ended.User || !CanRestartEndedSession(ended))
+                return;
+
+            session = ended;
+        }
 
         if (!session.Prototype.AllowRestart)
             return;
@@ -567,6 +582,7 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
 
         session.Settled = true;
         _sessionsById.Remove(session.Id);
+        _lastRestartableByPlayer.Remove(session.PlayerSession);
 
         if (!TerminatingOrDeleted(session.User) && TryComp<ActiveForgeMinigameComponent>(session.User, out var active) && active.Session == session)
         {
@@ -574,7 +590,7 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
             RemCompDeferred<ActiveForgeMinigameComponent>(session.User);
         }
 
-        var isNewHighScore = RaiseResultEvents(
+        var dispatchTarget = new ResultDispatchTarget(
             session.Id,
             session.Prototype.ID,
             session.User,
@@ -583,7 +599,10 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
             session.Host,
             session.EventTarget,
             session.Broadcast,
-            session.ResultEvent,
+            session.ResultEvent);
+
+        var isNewHighScore = RaiseResultEvents(
+            in dispatchTarget,
             outcome,
             reason,
             quality,
@@ -609,36 +628,27 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
 
         if (repeat && outcome == ForgeMinigameOutcome.Succeeded && !TerminatingOrDeleted(session.User))
         {
-            var restartArgs = new ForgeMinigameStartArgs(
-                session.User,
-                session.Prototype.ID,
-                session.ResultEvent,
-                session.EventTarget,
-                session.Target,
-                session.Used,
-                session.Host)
-            {
-                Broadcast = session.Broadcast,
-                DisplayOverride = session.Display,
-                TimeLimitOverride = session.TimeLimitSeconds,
-                InterruptsOverride = session.Interrupts.Clone(),
-                ConfigOverride = session.ConfigOverride,
-                InitialPayload = session.InitialPayload,
-                AllowSpectators = session.AllowSpectators,
-                DifficultyMultiplier = session.DifficultyMultiplier,
-                HighScore = Math.Max(session.HighScore, score),
-            };
-            TryStart(restartArgs, out _);
+            TryStart(BuildRestartArgs(session, Math.Max(session.HighScore, score)), out _);
+            return;
+        }
+
+        if (session.Prototype.AllowRestart
+            && outcome is ForgeMinigameOutcome.Succeeded or ForgeMinigameOutcome.Failed or ForgeMinigameOutcome.TimedOut
+            && !TerminatingOrDeleted(session.User))
+        {
+            _lastRestartableByPlayer[session.PlayerSession] = session;
         }
     }
 
     private void RestartSession(ForgeMinigameSession session)
     {
+        var wasActive = !session.Settled;
         var specs = new List<ICommonSession>(session.Spectators);
         var highScore = session.HighScore;
 
         session.Settled = true;
         _sessionsById.Remove(session.Id);
+        _lastRestartableByPlayer.Remove(session.PlayerSession);
 
         if (session.Host is { } host && TryComp<ForgeMinigameHostComponent>(host, out var hostComp)
             && hostComp.HighScores.TryGetValue(session.Prototype.ID, out var list) && list.Count > 0)
@@ -646,7 +656,85 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
             highScore = Math.Max(highScore, list[0].Score);
         }
 
-        var restartArgs = new ForgeMinigameStartArgs(
+        var restartArgs = BuildRestartArgs(session, highScore);
+
+        if (!TerminatingOrDeleted(session.User)
+            && TryComp<ActiveForgeMinigameComponent>(session.User, out var active)
+            && active.Session == session)
+        {
+            active.Session = null;
+        }
+
+        if (!TryStart(restartArgs, out var newId) || !_sessionsById.TryGetValue(newId, out var restarted))
+        {
+            if (!TerminatingOrDeleted(session.User)
+                && TryComp<ActiveForgeMinigameComponent>(session.User, out var leftover)
+                && leftover.Session == null)
+            {
+                RemCompDeferred<ActiveForgeMinigameComponent>(session.User);
+            }
+
+            if (wasActive)
+            {
+                var endMsg = new ForgeMinigameEndNetworkEvent(
+                    session.Id,
+                    ForgeMinigameOutcome.Cancelled,
+                    ForgeMinigameCancelReason.CannotInteract,
+                    0f,
+                    0,
+                    false);
+                RaiseNetworkEvent(endMsg, session.PlayerSession);
+                foreach (var spec in specs)
+                {
+                    RaiseNetworkEvent(endMsg, spec);
+                }
+            }
+
+            return;
+        }
+
+        foreach (var spec in specs)
+        {
+            if (spec.AttachedEntity is { } specEnt && !TerminatingOrDeleted(specEnt))
+                TryJoinSpectator(restarted.Id, specEnt);
+        }
+    }
+
+    private bool CanRestartEndedSession(ForgeMinigameSession session)
+    {
+        if (TerminatingOrDeleted(session.User))
+            return false;
+
+        if (session.Used is { } used && TerminatingOrDeleted(used))
+            return false;
+
+        if (session.Target is { } target && TerminatingOrDeleted(target))
+            return false;
+
+        if (session.Host is { } host)
+        {
+            if (TerminatingOrDeleted(host))
+                return false;
+
+            if (TryComp<ForgeMinigameHostComponent>(host, out var hostComp))
+            {
+                if (hostComp.RequirePower && TryComp<ApcPowerReceiverComponent>(host, out var power) && !power.Powered)
+                    return false;
+
+                if (hostComp.OpenOnActivate && !hostComp.OpenOnUseInHand && !_interaction.InRangeUnobstructed(session.User, host))
+                    return false;
+            }
+        }
+
+        if (session.Interrupts.RequireCanInteract && !_actionBlocker.CanInteract(session.User, session.Target))
+            return false;
+
+        return true;
+    }
+
+    private static ForgeMinigameStartArgs BuildRestartArgs(ForgeMinigameSession session, int highScore)
+    {
+        return new ForgeMinigameStartArgs(
             session.User,
             session.Prototype.ID,
             session.ResultEvent,
@@ -665,66 +753,21 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
             DifficultyMultiplier = session.DifficultyMultiplier,
             HighScore = highScore,
         };
-
-        if (TryComp<ActiveForgeMinigameComponent>(session.User, out var active) && active.Session == session)
-            active.Session = null;
-
-        if (!TryStart(restartArgs, out var newId) || !_sessionsById.TryGetValue(newId, out var restarted))
-            return;
-
-        foreach (var spec in specs)
-        {
-            if (spec.AttachedEntity is { } specEnt && !TerminatingOrDeleted(specEnt))
-                TryJoinSpectator(restarted.Id, specEnt);
-        }
     }
 
-    private bool RaiseResultEvents(
-        ForgeMinigameSessionId sessionId,
-        ProtoId<ForgeMinigamePrototype> prototypeId,
-        EntityUid user,
-        EntityUid? target,
-        EntityUid? used,
-        EntityUid? host,
-        EntityUid? eventTarget,
-        bool broadcast,
-        ForgeMinigameResultEvent resultEvent,
-        ForgeMinigameOutcome outcome,
-        ForgeMinigameCancelReason reason,
-        float quality,
-        int score,
-        Dictionary<string, float>? metrics,
-        ForgeMinigamePayload? resultPayload)
-    {
-        return RaiseResultEvents(
-            sessionId,
-            prototypeId,
-            user,
-            target,
-            used,
-            host,
-            eventTarget,
-            broadcast,
-            resultEvent,
-            outcome,
-            reason,
-            quality,
-            score,
-            metrics,
-            resultPayload,
-            out _);
-    }
+    private readonly record struct ResultDispatchTarget(
+        ForgeMinigameSessionId SessionId,
+        ProtoId<ForgeMinigamePrototype> PrototypeId,
+        EntityUid User,
+        EntityUid? Target,
+        EntityUid? Used,
+        EntityUid? Host,
+        EntityUid? EventTarget,
+        bool Broadcast,
+        ForgeMinigameResultEvent ResultEvent);
 
     private bool RaiseResultEvents(
-        ForgeMinigameSessionId sessionId,
-        ProtoId<ForgeMinigamePrototype> prototypeId,
-        EntityUid user,
-        EntityUid? target,
-        EntityUid? used,
-        EntityUid? host,
-        EntityUid? eventTarget,
-        bool broadcast,
-        ForgeMinigameResultEvent resultEvent,
+        in ResultDispatchTarget target,
         ForgeMinigameOutcome outcome,
         ForgeMinigameCancelReason reason,
         float quality,
@@ -733,41 +776,45 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
         ForgeMinigamePayload? resultPayload,
         out bool repeat)
     {
+        var resultEvent = target.ResultEvent;
+        var clampedQuality = MinigameMath.Clamp01(quality);
+        var clampedScore = Math.Max(0, score);
+
         resultEvent.Handled = false;
         resultEvent.Repeat = false;
-        resultEvent.SessionId = sessionId;
-        resultEvent.PrototypeId = prototypeId;
+        resultEvent.SessionId = target.SessionId;
+        resultEvent.PrototypeId = target.PrototypeId;
         resultEvent.Outcome = outcome;
         resultEvent.CancelReason = reason;
-        resultEvent.Quality = MinigameMath.Clamp01(quality);
-        resultEvent.Score = Math.Max(0, score);
-        resultEvent.User = user;
-        resultEvent.Target = target;
-        resultEvent.Used = used;
-        resultEvent.Host = host;
+        resultEvent.Quality = clampedQuality;
+        resultEvent.Score = clampedScore;
+        resultEvent.User = target.User;
+        resultEvent.Target = target.Target;
+        resultEvent.Used = target.Used;
+        resultEvent.Host = target.Host;
         resultEvent.Metrics = metrics ?? new Dictionary<string, float>();
         resultEvent.ResultPayload = resultPayload;
 
-        if (eventTarget is { } evTarget && !TerminatingOrDeleted(evTarget))
-            RaiseLocalEvent(evTarget, (object) resultEvent, broadcast);
-        else if (broadcast)
+        if (target.EventTarget is { } evTarget && !TerminatingOrDeleted(evTarget))
+            RaiseLocalEvent(evTarget, (object) resultEvent, target.Broadcast);
+        else if (target.Broadcast)
             RaiseLocalEvent((object) resultEvent);
-        else if (!TerminatingOrDeleted(user))
-            RaiseLocalEvent(user, (object) resultEvent, false);
+        else if (!TerminatingOrDeleted(target.User))
+            RaiseLocalEvent(target.User, (object) resultEvent, false);
 
         repeat = resultEvent.Repeat;
 
         var isNewHighScore = false;
-        if (host is { } hostUid && !TerminatingOrDeleted(hostUid))
+        if (target.Host is { } hostUid && !TerminatingOrDeleted(hostUid))
         {
             var ended = new ForgeMinigameEndedEvent(
-                sessionId,
-                prototypeId,
-                user,
+                target.SessionId,
+                target.PrototypeId,
+                target.User,
                 outcome,
                 reason,
-                MinigameMath.Clamp01(quality),
-                Math.Max(0, score));
+                clampedQuality,
+                clampedScore);
             RaiseLocalEvent(hostUid, ended, false);
             isNewHighScore = ended.IsNewHighScore;
         }
@@ -781,26 +828,27 @@ public sealed partial class ServerForgeMinigameSystem : EntitySystem
         bool isSpectator,
         ForgeMinigameStateSnapshot? initialSnapshot)
     {
-        var ev = new ForgeMinigameStartNetworkEvent(
-            session.Id,
-            session.Prototype.ID,
-            session.Seed,
-            session.Authority,
-            session.Display,
-            session.Prototype.CaptureKeyboard,
-            session.Prototype.AllowPause,
-            session.Prototype.AllowRestart,
-            session.TimeLimitSeconds,
-            session.Prototype.PreferredSize,
-            Loc.GetString(session.Prototype.Title),
-            session.Prototype.Hint != null ? Loc.GetString(session.Prototype.Hint) : null,
-            session.DifficultyMultiplier,
-            session.ConfigOverride,
-            session.InitialPayload,
-            initialSnapshot,
-            isSpectator,
-            GetNetEntity(session.Host),
-            session.HighScore);
+        var ev = new ForgeMinigameStartNetworkEvent
+        {
+            SessionId = session.Id,
+            PrototypeId = session.Prototype.ID,
+            Seed = session.Seed,
+            Authority = session.Authority,
+            Display = session.Display,
+            CaptureKeyboard = session.Prototype.CaptureKeyboard,
+            AllowPause = session.Prototype.AllowPause,
+            AllowRestart = session.Prototype.AllowRestart,
+            TimeLimitSeconds = session.TimeLimitSeconds,
+            PreferredSize = session.Prototype.PreferredSize,
+            Title = Loc.GetString(session.Prototype.Title),
+            Hint = session.Prototype.Hint != null ? Loc.GetString(session.Prototype.Hint) : null,
+            DifficultyMultiplier = session.DifficultyMultiplier,
+            ConfigOverride = session.ConfigOverride,
+            InitialPayload = session.InitialPayload,
+            InitialSnapshot = initialSnapshot,
+            IsSpectator = isSpectator,
+            HighScore = session.HighScore,
+        };
 
         RaiseNetworkEvent(ev, recipient);
     }

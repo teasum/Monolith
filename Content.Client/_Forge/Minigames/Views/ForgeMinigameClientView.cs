@@ -67,7 +67,7 @@ public sealed class ForgeMinigameClientContext
         if (IsSpectator || IsEnded)
             return;
 
-        _system.SubmitFinish(SessionId, outcome, quality, score, ElapsedSeconds, proof);
+        _system.SubmitFinish(SessionId, outcome, quality, score, proof);
     }
 
     public void ReportProgress(int stageIndex, int stageCount, float stageQuality = 1f, ForgeMinigamePayload? payload = null)

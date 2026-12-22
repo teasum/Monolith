@@ -131,17 +131,22 @@ public sealed class MinigameGrid<T>
             var cur = queue.Dequeue();
             result.Add(cur);
 
-            foreach (var next in Neighbors4(cur.X, cur.Y))
+            for (var i = 0; i < FourDirs.Length; i++)
             {
-                var idx = next.Y * Width + next.X;
+                var nx = cur.X + FourDirs[i].Dx;
+                var ny = cur.Y + FourDirs[i].Dy;
+                if (!InBounds(nx, ny))
+                    continue;
+
+                var idx = ny * Width + nx;
                 if (visited[idx])
                     continue;
 
-                if (!predicate(next.X, next.Y, _cells[idx]))
+                if (!predicate(nx, ny, _cells[idx]))
                     continue;
 
                 visited[idx] = true;
-                queue.Enqueue(next);
+                queue.Enqueue(new Vector2i(nx, ny));
             }
         }
 
