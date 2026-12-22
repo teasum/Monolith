@@ -28,7 +28,6 @@ public sealed partial class ClientForgeMinigameSystem : EntitySystem
     public ForgeMinigameStateSnapshot? LastSnapshot { get; private set; }
 
     private IForgeMinigameHostWindow? _hostWindow;
-    private bool _closingInternally;
 
     public override void Initialize()
     {
@@ -149,16 +148,19 @@ public sealed partial class ClientForgeMinigameSystem : EntitySystem
         ctx.OnHudStatus = status => _hostWindow?.SetStatus(status);
         ctx.OnRequestPauseToggle = RequestPauseToggle;
 
+        var sessionId = ev.SessionId;
+        _hostWindow = uiCtrl.ShowSession(
+            ev,
+            view,
+            () => OnHostWindowClosed(sessionId),
+            RequestPauseToggle,
+            RequestRestart);
+
         view.Attach(ctx);
         if (ev.InitialSnapshot != null)
             view.OnServerSnapshot(ev.InitialSnapshot);
 
-        _hostWindow = uiCtrl.ShowSession(
-            ev,
-            view,
-            OnHostWindowClosed,
-            RequestPauseToggle,
-            RequestRestart);
+        view.RequestInitialFocus();
     }
 
     private void OnStateNetwork(ForgeMinigameStateNetworkEvent ev)
@@ -199,39 +201,30 @@ public sealed partial class ClientForgeMinigameSystem : EntitySystem
         });
     }
 
-    private void OnHostWindowClosed()
+    private void OnHostWindowClosed(ForgeMinigameSessionId closedSessionId)
     {
-        if (_closingInternally)
+        if (ActiveSessionId != closedSessionId)
             return;
 
         var hadUnfinished = ActiveContext is { IsEnded: false, IsSpectator: false };
-        var id = ActiveSessionId;
         DisposeActive(skipWindowClose: true);
 
-        if (hadUnfinished && id is { } sessionId)
-            RaiseNetworkEvent(new ForgeMinigameCancelNetworkEvent(sessionId));
+        if (hadUnfinished)
+            RaiseNetworkEvent(new ForgeMinigameCancelNetworkEvent(closedSessionId));
     }
 
     private void DisposeActive(bool skipWindowClose = false)
     {
-        _closingInternally = true;
-        try
-        {
-            ActiveView?.OnDispose();
-            ActiveView = null;
-            ActiveContext = null;
-            ActiveSessionId = null;
+        ActiveView?.OnDispose();
+        ActiveView = null;
+        ActiveContext = null;
+        ActiveSessionId = null;
 
-            if (!skipWindowClose && _hostWindow != null)
-            {
-                var uiCtrl = _uiManager.GetUIController<ForgeMinigameUIController>();
-                uiCtrl.CloseActiveHost();
-            }
-            _hostWindow = null;
-        }
-        finally
+        if (!skipWindowClose && _hostWindow != null)
         {
-            _closingInternally = false;
+            var uiCtrl = _uiManager.GetUIController<ForgeMinigameUIController>();
+            uiCtrl.CloseActiveHost();
         }
+        _hostWindow = null;
     }
 }

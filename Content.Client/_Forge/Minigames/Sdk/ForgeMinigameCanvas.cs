@@ -89,7 +89,7 @@ public sealed class ForgeMinigameCanvas : Control
         base.KeyBindDown(args);
         UpdateViewportTransform();
         if (args.PointerLocation.IsValid)
-            UpdatePointer(args.PointerLocation.Position - GlobalPixelPosition);
+            UpdatePointer(args.RelativePixelPosition);
 
         Input.HandleKeyDown(args, CaptureKeyboard);
     }
@@ -98,7 +98,16 @@ public sealed class ForgeMinigameCanvas : Control
     {
         base.KeyBindUp(args);
         UpdateViewportTransform();
+        if (args.PointerLocation.IsValid)
+            UpdatePointer(args.RelativePixelPosition);
+
         Input.HandleKeyUp(args, CaptureKeyboard);
+    }
+
+    protected override void ControlFocusExited()
+    {
+        base.ControlFocusExited();
+        Input.ReleasePointer();
     }
 
     protected override void KeyboardFocusExited()

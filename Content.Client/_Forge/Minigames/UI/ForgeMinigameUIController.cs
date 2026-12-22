@@ -27,10 +27,18 @@ public sealed class ForgeMinigameUIController : UIController, IOnStateExited<Gam
         if (!CanShowUi)
             return null;
 
-        IForgeMinigameHostWindow host;
+        IForgeMinigameHostWindow? host = null;
+        Action handleUserClosed = () =>
+        {
+            if (_activeHost == host)
+                _activeHost = null;
+
+            onClose();
+        };
+
         if (start.Display == ForgeMinigameDisplayMode.CompactOverlay)
         {
-            var overlay = new CompactOverlayHost(start.Title, start.Hint, start.PreferredSize, onClose);
+            var overlay = new CompactOverlayHost(start.Title, start.Hint, start.PreferredSize, handleUserClosed);
             overlay.AttachContent(view.RootControl);
             UIManager.WindowRoot.AddChild(overlay);
             LayoutContainer.SetAnchorPreset(overlay, LayoutContainer.LayoutPreset.CenterBottom);
@@ -41,14 +49,13 @@ public sealed class ForgeMinigameUIController : UIController, IOnStateExited<Gam
         }
         else
         {
-            var window = new ForgeMinigameWindowHost(start, onClose, onPauseToggle, onRestart);
+            var window = new ForgeMinigameWindowHost(start, handleUserClosed, onPauseToggle, onRestart);
             window.AttachContent(view.RootControl);
             window.OpenCentered();
             host = window;
         }
 
         _activeHost = host;
-        view.RequestInitialFocus();
         return host;
     }
 

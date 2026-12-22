@@ -1,5 +1,6 @@
 #nullable enable
 using System.Collections.Generic;
+using System.Numerics;
 using Content.Client._Forge.Minigames;
 using Content.IntegrationTests.Pair;
 using Content.Server._Forge.Minigames;
@@ -13,7 +14,10 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Power;
+using Robust.Client.UserInterface;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Input;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._Forge.Minigames;
@@ -566,5 +570,48 @@ public sealed class ForgeMinigameIntegrationTest
         }
 
         await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public void MinigameInputStateDoesNotSwallowUIClickWithUse()
+    {
+        var input = new MinigameInputState();
+        var useDown = new GUIBoundKeyEventArgs(
+            EngineKeyFunctions.Use,
+            BoundKeyState.Down,
+            ScreenCoordinates.Invalid,
+            true,
+            Vector2.Zero,
+            Vector2.Zero);
+
+        input.HandleKeyDown(useDown, captureKeyboard: false);
+        Assert.That(useDown.Handled, Is.False);
+        Assert.That(input.PrimaryMouseDown, Is.False);
+
+        var clickDown = new GUIBoundKeyEventArgs(
+            EngineKeyFunctions.UIClick,
+            BoundKeyState.Down,
+            ScreenCoordinates.Invalid,
+            true,
+            Vector2.Zero,
+            Vector2.Zero);
+
+        input.HandleKeyDown(clickDown, captureKeyboard: false);
+        Assert.That(clickDown.Handled, Is.True);
+        Assert.That(input.PrimaryMouseJustPressed, Is.True);
+        Assert.That(input.PrimaryMouseDown, Is.True);
+
+        var clickUp = new GUIBoundKeyEventArgs(
+            EngineKeyFunctions.UIClick,
+            BoundKeyState.Up,
+            ScreenCoordinates.Invalid,
+            true,
+            Vector2.Zero,
+            Vector2.Zero);
+
+        input.HandleKeyUp(clickUp, captureKeyboard: false);
+        Assert.That(clickUp.Handled, Is.True);
+        Assert.That(input.PrimaryMouseDown, Is.False);
+        Assert.That(input.PrimaryMouseJustReleased, Is.True);
     }
 }

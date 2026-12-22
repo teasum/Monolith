@@ -63,10 +63,10 @@ public sealed class TracePathView : ForgeMinigameSceneView<TracePathMinigameConf
         if (Input.PrimaryMouseJustPressed)
         {
             _drawing = true;
+            _sampleCooldown = 0.03f;
             RecordSample(normPos);
         }
-
-        if (_drawing && Input.PrimaryMouseDown)
+        else if (_drawing && Input.PrimaryMouseDown)
         {
             _sampleCooldown -= dt;
             if (_sampleCooldown <= 0f)
@@ -76,8 +76,12 @@ public sealed class TracePathView : ForgeMinigameSceneView<TracePathMinigameConf
             }
         }
 
-        if (_drawing && !Input.PrimaryMouseDown && _nextCheckpoint >= _checkpoints.Count)
-            FinishTrace();
+        if (_drawing && !Input.PrimaryMouseDown)
+        {
+            _drawing = false;
+            if (_nextCheckpoint >= _checkpoints.Count)
+                FinishTrace();
+        }
     }
 
     private void RecordSample(Vector2 normPos)
@@ -174,17 +178,30 @@ public sealed class TracePathView : ForgeMinigameSceneView<TracePathMinigameConf
         }
 
         // Player trace / bandage ribbon.
+        var ribbonColor = Config.Theme == TracePathTheme.MedicalArm
+            ? Color.FromHex("#EAEFF5")
+            : Color.FromHex("#5CC882");
         if (_drawnVirtual.Count >= 2)
         {
-            var ribbonColor = Config.Theme == TracePathTheme.MedicalArm
-                ? Color.FromHex("#EAEFF5")
-                : Color.FromHex("#5CC882");
             for (var i = 0; i < _drawnVirtual.Count - 1; i++)
             {
                 draw.Line(_drawnVirtual[i], _drawnVirtual[i + 1], ribbonColor);
                 if (Config.Theme == TracePathTheme.MedicalArm)
                     draw.Circle(_drawnVirtual[i], 5.5f, ribbonColor.WithAlpha(0.75f));
             }
+        }
+
+        // Live dragged pointer handle so the player gets immediate visual feedback while tracing.
+        if (_drawing && Input.PrimaryMouseDown && !_finished)
+        {
+            var clampedVirt = new Vector2(
+                Math.Clamp(Input.PointerPosition.X, 18f, 322f),
+                Math.Clamp(Input.PointerPosition.Y, 14f, 156f));
+            if (_drawnVirtual.Count > 0)
+                draw.Line(_drawnVirtual[^1], clampedVirt, ribbonColor);
+
+            draw.Circle(clampedVirt, 6.5f, Color.FromHex("#F6C945"));
+            draw.Circle(clampedVirt, 3f, Color.White);
         }
 
         draw.Text(

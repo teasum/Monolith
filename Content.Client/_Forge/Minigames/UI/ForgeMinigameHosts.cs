@@ -82,6 +82,7 @@ public sealed class CompactOverlayHost : PanelContainer, IForgeMinigameHostWindo
         Action onClose)
     {
         _onClose = onClose;
+        MouseFilter = MouseFilterMode.Stop;
 
         PanelOverride = ForgeMinigameHostHelpers.CreateFlatStyle(
             Color.FromHex("#141923E6"),
@@ -126,7 +127,7 @@ public sealed class CompactOverlayHost : PanelContainer, IForgeMinigameHostWindo
             Text = "×",
             MinSize = new Vector2(24f, 22f),
         };
-        closeBtn.OnPressed += _ => CloseHost();
+        closeBtn.OnPressed += _ => HandleUserClose();
         header.AddChild(closeBtn);
         root.AddChild(header);
 
@@ -189,6 +190,15 @@ public sealed class CompactOverlayHost : PanelContainer, IForgeMinigameHostWindo
 
         _closed = true;
         Orphan();
+    }
+
+    private void HandleUserClose()
+    {
+        if (_closed)
+            return;
+
+        _closed = true;
+        Orphan();
         _onClose();
     }
 }
@@ -215,7 +225,7 @@ public sealed class ForgeMinigameWindowHost : DefaultWindow, IForgeMinigameHostW
     private readonly Action _onRestart;
     private readonly bool _allowRestart;
     private readonly bool _isSpectator;
-    private bool _suppressCloseCallback;
+    private bool _closed;
 
     public Control RootControl => this;
 
@@ -362,7 +372,7 @@ public sealed class ForgeMinigameWindowHost : DefaultWindow, IForgeMinigameHostW
         {
             Text = Loc.GetString("forge-minigame-btn-close"),
         };
-        _overlayCloseBtn.OnPressed += _ => CloseHost();
+        _overlayCloseBtn.OnPressed += _ => HandleUserClose();
         overlayButtons.AddChild(_overlayCloseBtn);
 
         overlayBox.AddChild(overlayButtons);
@@ -426,20 +436,31 @@ public sealed class ForgeMinigameWindowHost : DefaultWindow, IForgeMinigameHostW
 
     public void CloseHost()
     {
-        if (Disposed)
+        if (_closed)
             return;
 
-        _suppressCloseCallback = true;
-        Close();
+        _closed = true;
+        if (!Disposed)
+            Close();
+    }
+
+    private void HandleUserClose()
+    {
+        if (_closed)
+            return;
+
+        _closed = true;
+        if (!Disposed)
+            Close();
         _onClose();
     }
 
     private void HandleWindowClosed()
     {
-        if (_suppressCloseCallback)
+        if (_closed)
             return;
 
-        _suppressCloseCallback = true;
+        _closed = true;
         _onClose();
     }
 }

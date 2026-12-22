@@ -196,6 +196,13 @@ public sealed class ForgeMinigameSdkTests
         };
         var session = MakeSession(cfg, seed: 2026);
         var path = TracePathMath.BuildPath(session.Seed, cfg, 1f);
+        var checkpoints = TracePathMath.BuildCheckpoints(path, cfg.Checkpoints);
+        Assert.That(checkpoints.Count, Is.EqualTo(path.Count));
+        for (var i = 0; i < path.Count; i++)
+        {
+            Assert.That(checkpoints[i], Is.EqualTo(path[i]));
+        }
+
         var handler = new TracePathServerHandler();
 
         var goodSamples = new List<TraceSample>();

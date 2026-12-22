@@ -16,7 +16,7 @@
   config: !type:TracePathMinigameConfig
     pattern: BandageWrap
     theme: MedicalArm
-    loops: 3
+    loops: 2
     corridorRadius: 0.11
     checkpoints: 5
     minCoverage: 0.65
@@ -112,3 +112,21 @@
     targetScore: 0
     asteroidInterval: 0.72
     orbInterval: 2.4
+
+- type: forgeMinigame
+  id: ForgePong
+  title: forge-minigame-pong-title
+  hint: forge-minigame-pong-hint
+  authority: ClientSimulatedValidated
+  display: StandaloneWindow
+  captureKeyboard: true
+  allowPause: true
+  allowRestart: true
+  minDurationSeconds: 0
+  maxDurationSeconds: 0
+  preferredSize: 360, 240
+  tags:
+  - Arcade
+  config: !type:CustomMinigameConfig
+    viewId: pong
+    maxScore: 1000

@@ -119,8 +119,8 @@
 
 | `MinigameKey` | SS14 `BoundKeyFunction` | Нужен `captureKeyboard: true`? |
 |---|---|---|
-| `Primary` | `Arcade1`, `TextSubmit`, `Use` | Нет (всегда активен и помечает событие handled) |
-| `Secondary` | `Arcade2`, `UseSecondary` | Нет |
+| `Primary` | `Arcade1`, `TextSubmit` | Нет (всегда активен и помечает событие handled; ЛКМ обрабатывается отдельно через `UIClick` → `PrimaryMouse*`) |
+| `Secondary` | `Arcade2` | Нет (ПКМ обрабатывается отдельно через `UIRightClick` → `SecondaryMouse*`) |
 | `Tertiary` | `Arcade3` | Нет |
 | `Cancel` | `EscapeMenu` | Нет (в `SceneView` сразу вызывает `Context.Cancel()`) |
 | `Up` | `ArcadeUp`, `MoveUp` | **Да** |

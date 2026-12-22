@@ -67,6 +67,7 @@ public sealed class MinigameInputState
             if (!PrimaryMouseDown)
                 PrimaryMouseJustPressed = true;
             PrimaryMouseDown = true;
+            args.Handle();
             return;
         }
 
@@ -75,6 +76,7 @@ public sealed class MinigameInputState
             if (!SecondaryMouseDown)
                 SecondaryMouseJustPressed = true;
             SecondaryMouseDown = true;
+            args.Handle();
             return;
         }
 
@@ -96,12 +98,14 @@ public sealed class MinigameInputState
             if (PrimaryMouseDown)
                 PrimaryMouseJustReleased = true;
             PrimaryMouseDown = false;
+            args.Handle();
             return;
         }
 
         if (args.Function == EngineKeyFunctions.UIRightClick)
         {
             SecondaryMouseDown = false;
+            args.Handle();
             return;
         }
 
@@ -126,6 +130,16 @@ public sealed class MinigameInputState
         PointerDelta = Vector2.Zero;
     }
 
+    public void ReleasePointer()
+    {
+        if (PrimaryMouseDown)
+            PrimaryMouseJustReleased = true;
+        PrimaryMouseDown = false;
+        PrimaryMouseJustPressed = false;
+        SecondaryMouseDown = false;
+        SecondaryMouseJustPressed = false;
+    }
+
     public void ReleaseAll()
     {
         Array.Clear(_down);
@@ -140,13 +154,15 @@ public sealed class MinigameInputState
 
     private static bool TryMapFunction(BoundKeyFunction func, bool captureKeyboard, out MinigameKey mapped)
     {
-        if (func == ContentKeyFunctions.Arcade1 || func == EngineKeyFunctions.TextSubmit || func == EngineKeyFunctions.Use)
+        // Note: Do NOT map EngineKeyFunctions.Use / UseSecondary here. They share MouseLeft/MouseRight
+        // with UIClick/UIRightClick at equal priority, so handling Use would swallow UIClick before it fires.
+        if (func == ContentKeyFunctions.Arcade1 || func == EngineKeyFunctions.TextSubmit)
         {
             mapped = MinigameKey.Primary;
             return true;
         }
 
-        if (func == ContentKeyFunctions.Arcade2 || func == EngineKeyFunctions.UseSecondary)
+        if (func == ContentKeyFunctions.Arcade2)
         {
             mapped = MinigameKey.Secondary;
             return true;

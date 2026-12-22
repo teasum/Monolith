@@ -162,6 +162,16 @@ public static class TracePathMath
             return checkpoints;
 
         var total = Math.Clamp(count, 2, 16);
+        if (path.Count == total)
+        {
+            for (var i = 0; i < path.Count; i++)
+            {
+                checkpoints.Add(path[i]);
+            }
+
+            return checkpoints;
+        }
+
         var totalLength = PolylineLength(path);
         if (totalLength <= 1e-6f)
             return checkpoints;
