@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Server._Crescent.ShipShields;
+using Content.Server._Forge.PlanetExpeditions; // Forge-Change
 using Content.Server._NF.Shuttles.Components;
 using Content.Server._WF.FtlEffects;
 using Content.Server._WF.Planets.Bounds;
@@ -45,6 +46,7 @@ public sealed partial class WFPlanetHopSystem : EntitySystem
     [Dependency] private WFPlanetBoundsSystem _bounds = default!;
     [Dependency] private FtlDepartureSystem _departure = default!;
     [Dependency] private ShipShieldsSystem _shields = default!;
+    [Dependency] private Content.Server.GameTicking.ServerGameTicker _ticker = default!; // Forge-Change
 
     /// <summary>Warm-up of a hop, in seconds.</summary>
     public const float StartupTime = 5f;
@@ -139,6 +141,14 @@ public sealed partial class WFPlanetHopSystem : EntitySystem
             reason = Loc.GetString("wf-orbit-refused");
             return false;
         }
+
+        // Forge-Change-Start: a world waiting to be deleted takes no new arrivals
+        if (arriving && HasComp<ForgeClosedWorldComponent>(targetMap))
+        {
+            reason = Loc.GetString("forge-expedition-world-closed");
+            return false;
+        }
+        // Forge-Change-End
 
         _group.Clear();
         _shuttle.GetAllDockedShuttles(hull.Owner, _group);

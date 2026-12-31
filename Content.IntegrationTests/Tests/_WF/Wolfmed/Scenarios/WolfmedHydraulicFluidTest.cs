@@ -53,8 +53,10 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedFluidPackSystem))]
-public sealed class WolfmedHydraulicFluidTest : GameTest
+public sealed class WolfmedHydraulicFluidTest : WolfmedGameTest
 {
+    private static readonly ProtoId<AutodocReagentsPrototype> WFWolfmedAutodocReagentsProto = "WFWolfmedAutodocReagents";
+
     [TestPrototypes]
     private const string Prototypes = @"
 - type: entity
@@ -62,7 +64,7 @@ public sealed class WolfmedHydraulicFluidTest : GameTest
   parent: WFMachineAutodoc
   suffix: hydraulic test
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0
@@ -127,7 +129,7 @@ public sealed class WolfmedHydraulicFluidTest : GameTest
                         .ContainsKey("WFWolfmedHydraulicFluidPack"), Is.True, $"{inventory} does not stock the pack.");
                 }
 
-                var list = protos.Index<AutodocReagentsPrototype>("WFWolfmedAutodocReagents").Reagents;
+                var list = protos.Index<AutodocReagentsPrototype>(WFWolfmedAutodocReagentsProto).Reagents;
                 Assert.That(list.Any(e => e.Reagent == Fluid && e.Role == AutodocReagentRole.Fluid && e.Machine), Is.True,
                     "the pod does not list hydraulic fluid as a machine fluid.");
                 Assert.That(list.Any(e => e.Reagent == "Oil"), Is.False, "the pod lists oil.");
@@ -296,7 +298,7 @@ public sealed class WolfmedHydraulicFluidTest : GameTest
         });
 
         // The pod refuses the oil pack with its reagent-ignored line and uses a hydraulic pack.
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid human = default;
         Entity<AutodocComponent> pod = default, humanPod = default;
         var level = 0f;
@@ -428,7 +430,7 @@ public sealed class WolfmedHydraulicFluidTest : GameTest
     public async Task DryChassisShutsDownTest()
     {
         await OverrideCVar(Side.Server, WolfmedCVars.Consciousness, true);
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid ipc = default;
 
         await Server.WaitAssertion(() =>

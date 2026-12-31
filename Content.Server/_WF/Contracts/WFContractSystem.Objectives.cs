@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Server._Forge.Genetics; // Forge-Change: genetics contracts
 using Content.Server._WF.Encounters;
 using Content.Server._WF.Encounters.Systems;
 using Content.Server.Anomaly.Components;
@@ -28,6 +29,7 @@ public sealed partial class WFContractSystem
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private WFEncounterSchedulerSystem _scheduler = default!;
     [Dependency] private SharedAnomalySystem _anomalies = default!;
+    [Dependency] private GeneOrderSystem _geneOrders = default!; // Forge-Change: genetics contracts
 
     /// <summary>How close a player must be to a wreck to keep it in the world once its contract ends.</summary>
     private const float WreckKeepRange = 300f;
@@ -87,6 +89,14 @@ public sealed partial class WFContractSystem
                 foreach (var line in lines)
                 {
                     var goods = supply.Goods[line];
+                    /// Forge-Change-Start: genetics contracts
+                    if (goods.Gene is { } kind)
+                    {
+                        contract.Gene = _geneOrders.RollOrder(kind);
+                        if (contract.Gene == null)
+                            return false;
+                    }
+                    /// Forge-Change-End
                     var count = _random.Next(goods.Count.X, Math.Max(goods.Count.X, goods.Count.Y) + 1);
                     contract.Goods.Add((line, count));
                     value += UnitValue(goods) * count;
@@ -200,6 +210,12 @@ public sealed partial class WFContractSystem
         return 0;
     }
 
+    /// Forge-Change-Start: genetics contracts
+    /// <summary>What one of a contract's lines is called: the ordered gene, or the goods' own name.</summary>
+    private string LineName(WFContract contract, WFContractGoods goods) =>
+        goods.Gene != null && contract.Gene is { } gene ? _geneOrders.Title(gene) : GoodsName(goods);
+    /// Forge-Change-End
+
     /// <summary>What a supply line is called on the manifest.</summary>
     public string GoodsName(WFContractGoods goods)
     {
@@ -254,7 +270,12 @@ public sealed partial class WFContractSystem
         {
             for (var i = 0; i < contract.Goods.Count; i++)
             {
-                var count = Matches(supply.Goods[contract.Goods[i].Line], uid);
+                var goods = supply.Goods[contract.Goods[i].Line]; // Forge-Change: genetics contracts
+                // Forge-Change: a gene line takes only the ordered gene
+                if (goods.Gene != null && (contract.Gene is not { } gene || !_geneOrders.Fits(gene, uid)))
+                    continue;
+
+                var count = Matches(goods, uid); // Forge-Change
                 if (count <= 0)
                     continue;
 
@@ -274,19 +295,15 @@ public sealed partial class WFContractSystem
         {
             case WFContractCourier courier:
             {
-                // Parcels share a tile; each freight crate takes the next clear one.
-                for (var i = 0; i < contract.Count; i++)
+                // Forge-Change: a station without a terminal on its map gets one by the docks
+                if (contract.Origin is { } origin && _dockPickup.EnsureConsole(origin))
                 {
-                    if ((contract.Origin is { } origin ? Anchor(origin) : BoardDrop(board)) is not { } coords)
-                        return false;
-
-                    var package = Spawn(courier.Package, coords);
-                    Track(contract, package);
-                    _meta.SetEntityName(package, Loc.GetString("wf-contract-package-name", ("name", Name(package)),
-                        ("destination", StationName(contract.Destination))));
+                    contract.PendingPickup = true;
+                    contract.UsedPickupConsole = true;
+                    return true;
                 }
 
-                return true;
+                return TrySpawnCourierCargo(contract, courier, () => contract.Origin is { } start ? Anchor(start) : ConsoleDrop(board));
             }
             case WFContractSupply supply:
             {
@@ -394,6 +411,38 @@ public sealed partial class WFContractSystem
         contract.Items.Add(item);
     }
 
+    /// <summary>Spawns all packages of a courier contract atomically; deletes any partial spawns if the floor runs out of space.</summary>
+    private bool TrySpawnCourierCargo(WFContract contract, WFContractCourier courier, Func<EntityCoordinates?> getCoords)
+    {
+        // Parcels share a tile; each freight crate takes the next clear one.
+        // Spawn untracked first so rolling back a full floor never triggers OnItemShutdown.
+        var spawned = new List<EntityUid>(contract.Count);
+        for (var i = 0; i < contract.Count; i++)
+        {
+            if (getCoords() is not { } coords)
+            {
+                foreach (var item in spawned)
+                {
+                    QueueDel(item);
+                }
+
+                return false;
+            }
+
+            spawned.Add(Spawn(courier.Package, coords));
+        }
+
+        var destination = StationName(contract.Destination);
+        foreach (var package in spawned)
+        {
+            Track(contract, package);
+            _meta.SetEntityName(package, Loc.GetString("wf-contract-package-name", ("name", Name(package)),
+                ("destination", destination)));
+        }
+
+        return true;
+    }
+
     /// <summary>Loads a contract's wreck in open space near its contractor, named for the contract.</summary>
     private Entity<MapGridComponent>? LoadWreck(WFContract contract, float min, float max, float clearance)
     {
@@ -478,6 +527,13 @@ public sealed partial class WFContractSystem
         switch (proto.Objective)
         {
             case WFContractCourier:
+                if (contract.PendingPickup)
+                {
+                    if (contract.Origin is not { } origin || TerminatingOrDeleted(origin) || !HasPickupConsole(origin))
+                        FallbackPickupFromLostConsole(contract);
+                    break;
+                }
+
                 foreach (var item in contract.Items)
                 {
                     if (TerminatingOrDeleted(item) || !TryComp<WFContractItemComponent>(item, out var comp) || comp.Delivered
@@ -536,7 +592,7 @@ public sealed partial class WFContractSystem
                     Void(contract, "wf-contract-reason-target-gone");
                 else if (EscortedShip(contract, escort) is not { } ship || TerminatingOrDeleted(ship.Grid))
                     Fail(contract, "wf-contract-reason-escort-lost");
-                else if (ship.Flown)
+                else if (_encounters.HasFlownOrders(ship)) // Forge-Change: was ship.Flown, never set once raiders were beaten
                     Complete(contract);
                 break;
         }
@@ -583,6 +639,7 @@ public sealed partial class WFContractSystem
             QueueDel(item);
         }
 
+        contract.PendingPickup = false;
         contract.Items.Clear();
         contract.Anomalies.Clear();
         ClearMarkers(contract);
@@ -622,7 +679,7 @@ public sealed partial class WFContractSystem
             for (var i = 0; i < contract.Goods.Count; i++)
             {
                 var (line, count) = contract.Goods[i];
-                args.PushMarkup(Loc.GetString("wf-contract-crate-line", ("name", GoodsName(supply.Goods[line])),
+                args.PushMarkup(Loc.GetString("wf-contract-crate-line", ("name", LineName(contract, supply.Goods[line])), // Forge-Change
                     ("have", Math.Min(have[i], count)), ("count", count), ("done", have[i] >= count)));
             }
         }
@@ -646,7 +703,7 @@ public sealed partial class WFContractSystem
         var missing = contract.Goods
             .Select((line, i) => (line, have: have[i]))
             .Where(entry => entry.have < entry.line.Count)
-            .Select(entry => Loc.GetString("wf-contract-crate-missing-line", ("name", GoodsName(supply.Goods[entry.line.Line])),
+            .Select(entry => Loc.GetString("wf-contract-crate-missing-line", ("name", LineName(contract, supply.Goods[entry.line.Line])), // Forge-Change
                 ("count", entry.line.Count - entry.have)));
         _popup.PopupEntity(Loc.GetString("wf-contract-crate-short", ("missing", string.Join(", ", missing))), ent);
     }

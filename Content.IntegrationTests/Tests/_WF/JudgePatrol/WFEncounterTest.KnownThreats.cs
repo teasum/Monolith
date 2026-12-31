@@ -22,15 +22,26 @@ public sealed partial class WFEncounterTest
 {
     [TestPrototypes]
     private const string KnownThreatPrototypes = @"
+# Stands in for the judges' flag: the JudgePatrol content is not in this fork.
+- type: company
+  id: WFTestJudges
+  name: Test Judges
+  color: ""#37946e""
+  disabled: true
+
+- type: wfStanding
+  id: WFTestJudges
+  atWar: [ WFAshfallReavers ]
+
 - type: wfEncounter
   id: WFTestEncounterKnownThreatGuard
-  name: wf-encounter-name-judge-patrol
+  name: wf-encounter-name-patrol
   start: Manual
   ships:
   - key: guard
     vessel: WFDredger
     captain: false
-    company: WFJudges
+    company: WFTestJudges
     zoneTargets: AtWar
     knownThreatsOnly: true
     warnRange: 1000
@@ -44,7 +55,7 @@ public sealed partial class WFEncounterTest
   - key: guard
     vessel: WFDredger
     captain: false
-    company: WFJudges
+    company: WFTestJudges
     zoneTargets: AtWar
     warnRange: 1000
     attackRange: 600

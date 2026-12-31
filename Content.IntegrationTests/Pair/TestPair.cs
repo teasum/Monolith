@@ -1,5 +1,7 @@
 ﻿#nullable enable
 using System.Collections.Generic;
+using System.Globalization; // Forge-Change
+using System.Reflection; // Forge-Change
 using System.Threading; // WOLFGATE: AsyncLocal for the returned-pair guard
 using Content.Client.IoC;
 using Content.Client.Parallax.Managers;
@@ -13,6 +15,7 @@ using Content.Shared.Players;
 using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
+using Robust.Shared.Localization; // Forge-Change
 using Robust.Shared.Log;
 using Robust.Shared.Network;
 using Robust.UnitTesting;
@@ -83,11 +86,14 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair, IAsyncDis
 
     protected override async Task ApplySettings(IIntegrationInstance instance, PairSettings n)
     {
+        var wolfgate = TestContext.CurrentContext.Test.ClassName?.Contains(".Tests._WF.") == true; // Forge-Change
         var next = (PoolSettings)n;
         await base.ApplySettings(instance, next);
         var cfg = instance.CfgMan;
         await instance.WaitPost(() =>
         {
+            ApplyTestCulture(instance.Resolve<ILocalizationManager>(), wolfgate); // Forge-Change
+
             if (cfg.IsCVarRegistered(CCVars.GameDummyTicker.Name))
                 cfg.SetCVar(CCVars.GameDummyTicker, next.DummyTicker);
 
@@ -101,6 +107,37 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair, IAsyncDis
                 cfg.SetCVar(CCVars.AdminLogsEnabled, next.AdminLogsEnabled);
         });
     }
+
+    // Forge-Change-Start: Wolfgate tests assert English text, everything else runs in the game's own Russian
+    private static readonly CultureInfo GameCulture = new("ru-RU");
+    private static readonly CultureInfo WolfgateCulture = new("en-US");
+
+    private static void ApplyTestCulture(ILocalizationManager loc, bool wolfgate)
+    {
+        var culture = wolfgate ? WolfgateCulture : GameCulture;
+        if (!loc.HasCulture(culture) || loc.DefaultCulture?.Name == culture.Name)
+            return;
+
+        loc.SetCulture(culture);
+        // Wolfgate en-US tests must not fall back to ru-RU, or ss14-ru ent-* overrides replace YAML English names.
+        if (wolfgate)
+            loc.SetFallbackCulture();
+        else
+            loc.SetFallbackCulture(WolfgateCulture);
+
+        // Prototype names are cached in the culture they were first read in, and the engine has no public flush.
+        for (var type = loc.GetType(); type != null; type = type.BaseType)
+        {
+            if (type.GetMethod("FlushEntityCache", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly) is not { } flush)
+                continue;
+
+            flush.Invoke(loc, null);
+            return;
+        }
+
+        throw new MissingMethodException(loc.GetType().Name, "FlushEntityCache");
+    }
+    // Forge-Change-End
 
     protected override RobustIntegrationTest.ClientIntegrationOptions ClientOptions()
     {

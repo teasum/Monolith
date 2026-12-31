@@ -63,6 +63,7 @@ public sealed partial class WFLatticeSystem
         SubscribeLocalEvent<WFLatticeAnchorComponent, ComponentShutdown>(OnAnchorShutdown);
         SubscribeLocalEvent<WFLatticeAnchorComponent, AnchorStateChangedEvent>(OnAnchorUnbolted);
         SubscribeLocalEvent<WFLatticeAnchorComponent, DamageChangedEvent>(OnAnchorDamaged);
+        SubscribeLocalEvent<WFLatticeStationPartComponent, DamageChangedEvent>(OnPartDamaged);
         SubscribeLocalEvent<WFLatticeAnchorShieldComponent, MapInitEvent>(OnShieldMapInit);
         SubscribeLocalEvent<WFShipShieldAttackedEvent>(OnShieldAttacked);
         SubscribeLocalEvent<WFDefconGatherEvent>(OnDefconGather);
@@ -207,7 +208,8 @@ public sealed partial class WFLatticeSystem
     /// <summary>A primary core knocked loose, as when the deck under it is blown out, is lost too.</summary>
     private void OnAnchorUnbolted(Entity<WFLatticeAnchorComponent> ent, ref AnchorStateChangedEvent args)
     {
-        if (args.Anchored || TerminatingOrDeleted(ent.Owner) || Transform(ent.Owner).MapUid is not { } map || TerminatingOrDeleted(map))
+        // Forge-Change: a grid merge re-anchors (RT 298), not a real unanchor
+        if (args.Anchored || args.Reanchoring || TerminatingOrDeleted(ent.Owner) || Transform(ent.Owner).MapUid is not { } map || TerminatingOrDeleted(map))
             return;
 
         Breach(ent);
@@ -276,7 +278,16 @@ public sealed partial class WFLatticeSystem
             return;
 
         var attacker = args.Origin is { } origin && TryComp<TransformComponent>(origin, out var from) ? from.GridUid : null;
+        // The direct-hit alarm goes first, so the weaker under-fire advisory can't take its cooldown.
+        Provoke(grid, args.Origin);
         Strike(grid, attacker, 1f);
+    }
+
+    /// <summary>A hit on anything else on the station is answered at once too.</summary>
+    private void OnPartDamaged(Entity<WFLatticeStationPartComponent> ent, ref DamageChangedEvent args)
+    {
+        if (args.DamageIncreased && Transform(ent.Owner).GridUid is { } grid)
+            Provoke(grid, args.Origin);
     }
 
     /// <summary>A hit on the shield counts towards the limit.</summary>

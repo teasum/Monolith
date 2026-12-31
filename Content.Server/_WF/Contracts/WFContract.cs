@@ -34,6 +34,11 @@ public sealed class WFContract
     /// <summary>Supply lines: index into the objective's goods, and how many.</summary>
     public List<(int Line, int Count)> Goods = new();
 
+    /// Forge-Change-Start: genetics contracts
+    /// <summary>The gene a <see cref="WFContractGoods.Gene"/> line asks for.</summary>
+    public Content.Server._Forge.Genetics.GeneOrder? Gene;
+    /// Forge-Change-End
+
     /// <summary>The encounter a bounty is on.</summary>
     public ProtoId<Shared._WF.Encounters.WFEncounterPrototype>? Encounter;
 
@@ -53,6 +58,12 @@ public sealed class WFContract
 
     /// <summary>Packages, crate or recovered item in play.</summary>
     public List<EntityUid> Items = new();
+
+    /// <summary>True while a remote courier contract's cargo is waiting at a pickup console on its origin station.</summary>
+    public bool PendingPickup;
+
+    /// <summary>True if the contract started with pickup console delivery rather than immediate Anchor spawn.</summary>
+    public bool UsedPickupConsole;
 
     public int Delivered;
     public EntityUid? EncounterEntity;

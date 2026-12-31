@@ -52,7 +52,13 @@ public sealed partial class SpeechVoice : IEquatable<SpeechVoice>
 
     /// <summary>Whether the character speaks with this voice. Off, they use the message sound instead.</summary>
     [DataField]
-    public bool Enabled = true;
+    public bool Enabled; // Forge-Change: off, TTS is the default way to speak
+
+    // Forge-Change-Start: TTS as a third way to speak
+    /// <summary>Whether the character speaks through TTS. Only with <see cref="Enabled"/> off.</summary>
+    [DataField]
+    public bool Tts = true;
+    // Forge-Change-End
 
     /// <summary>Voice pitch as a multiple of the base pitch. Formants rise with it, more slowly.</summary>
     [DataField]
@@ -143,6 +149,11 @@ public sealed partial class SpeechVoice : IEquatable<SpeechVoice>
         if (!Enum.IsDefined(Filter))
             voice.Filter = SpeechVoiceFilter.None;
 
+        // Forge-Change-Start: only one of the two speaks
+        if (voice.Tts)
+            voice.Enabled = false;
+        // Forge-Change-End
+
         return voice;
     }
 
@@ -159,6 +170,7 @@ public sealed partial class SpeechVoice : IEquatable<SpeechVoice>
             return false;
 
         return Enabled == other.Enabled
+               && Tts == other.Tts // Forge-Change
                && Filter == other.Filter
                && MathHelper.CloseTo(Pitch, other.Pitch)
                && MathHelper.CloseTo(PitchVariance, other.PitchVariance)

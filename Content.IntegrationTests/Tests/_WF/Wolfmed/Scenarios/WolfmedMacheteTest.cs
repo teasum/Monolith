@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._WF.Wolfmed.Consciousness;
 using Content.Shared._Onyx.Wounds;
 using Content.Shared._WF.Wolfmed.Body;
@@ -21,7 +22,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
 /// the heart survives three hits on both bodies and goes between the seventh and twelfth.
 /// </summary>
 [TestFixture]
-public sealed class WolfmedMacheteTest : GameTest
+public sealed class WolfmedMacheteTest : WolfmedGameTest
 {
     private WoundDamageRoutingSystem Routing => SEntMan.System<WoundDamageRoutingSystem>();
     private static DamageSpecifier Spec(string type, float amount) => WolfmedScenario.Spec(type, amount);
@@ -30,7 +31,8 @@ public sealed class WolfmedMacheteTest : GameTest
     [TestCase("RMCMobSkrell", 32f)]
     public async Task MacheteHitsToTheChestTest(string proto, float slash)
     {
-        var map = await Pair.CreateTestMap();
+        await OverrideCVar(Side.Server, Content.Shared._Forge.CCVars.ForgeCCVars.TraumaOut, 0f); // Forge-Change: tests organ-reach survival, not Forge traumatic shock
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid a = default, attacker = default;
         await Server.WaitPost(() =>

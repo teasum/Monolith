@@ -13,6 +13,8 @@
   - MineralScannerEmpty
   - OreProcessorIndustrialMachineCircuitboard
   - OreMagnetMachineCircuitboard
+  - OrePipeStorageMachineCircuitboard # Forge-Change: lost in the Wolfgate merge
+  - OreHoldModuleMachineCircuitboard # Forge-Change: lost in the Wolfgate merge
   - ClothingMaskWeldingGas
   - ClothingShoesBootsJump
   - MechEquipmentDrill # Goobstation
@@ -145,9 +147,7 @@
 - type: technology
   id: AtmosphericTech
   name: research-technology-atmospheric-tech
-  icon:
-    sprite: _Impstation/Structures/Piping/Atmospherics/thermomachine.rsi # WOLFGATE(Resprites): Imp Sprite Ports
-    state: freezerOff
+  entityIcon: GasThermoMachineFreezer # Forge-Change: the console only draws entityIcon
   discipline: Industrial
   tier: 1
   cost: 8500
@@ -228,6 +228,10 @@
   - RCD
   - RPD
   - RCDAmmo
+  - HandheldForgeAtmosMonitoring # Forge-Change: lost in the Wolfgate merge
+  - HandheldForgePowerMonitoring # Forge-Change: lost in the Wolfgate merge
+  - ForgeBlueprintAdvancedTools # Forge-Change: lost in the Wolfgate merge
+  - ForgeBlueprintAdvancedShipRepairTools # Forge-Change: lost in the Wolfgate merge
   - ShipRepairDevice
   - ShipRepairDeviceAmmo
   - NFBlueprintRCDAmmo
@@ -247,6 +251,7 @@
   - OreBagOfHolding
   - MiningDrillDiamond
   - ShipDrillMachineCircuitboard
+  - ShipDrillDiamondMachineCircuitboard # Forge-Change: lost in the Wolfgate merge
   - WFWeaponTurretMiningBeamCircuitboard # WOLFGATE(AsteroidMining): mining laser board
   - AdvancedMineralScannerEmpty
   - NFBlueprintOreBagOfHolding # Frontier

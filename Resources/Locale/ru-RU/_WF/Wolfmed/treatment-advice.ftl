@@ -82,7 +82,8 @@ wolfmed-treatment-step-systemic-bleeding-wound-mechanical-1 = Вскройте �
 wolfmed-treatment-step-systemic-bleeding-wound-mechanical-2 = После этого проверьте все части корпуса на наличие незаваренных пробоин.
 
 wolfmed-treatment-short-internal-bleeding-wound = Внутреннее кровотечение в части тела. Повязки не достают — нужна операция.
-wolfmed-treatment-step-internal-bleeding-wound-1 = Запомните повреждённую часть тела: снаружи кровотечение не видно, его показывает только сканер.
+# Forge-Change: surgical medicines
+wolfmed-treatment-step-internal-bleeding-wound-1 = Запомните повреждённую часть тела: снаружи кровотечение не видно, его показывает только сканер. Коагулин сдержит его по пути на стол.
 wolfmed-treatment-step-internal-bleeding-wound-2 = Сделайте разрез на этой части тела.
 wolfmed-treatment-step-internal-bleeding-wound-3 = Проведите операцию по остановке внутреннего кровотечения.
 wolfmed-treatment-step-internal-bleeding-wound-4 = Проверьте вкладку «Органы»: обычно причиной становится разрушенный орган или сильный ушиб.
@@ -227,7 +228,8 @@ wolfmed-treatment-step-wolfmed-crush-injury-wound-1 = Применяйте ге�
 wolfmed-treatment-step-wolfmed-crush-injury-wound-2 = Повторно просканируйте на внутреннее кровотечение, перелом и вывих сустава: один сильный удар способен вызвать всё сразу.
 
 wolfmed-treatment-short-wolfmed-concussion-wound = Сотрясение мозга. Вызывает падения, затуманенное зрение и невнятную речь, пока не пройдёт.
-wolfmed-treatment-step-wolfmed-concussion-wound-1 = Специального лечения нет — сотрясение проходит само.
+# Forge-Change: surgical medicines
+wolfmed-treatment-step-wolfmed-concussion-wound-1 = Церебрин ускоряет восстановление. Без него сотрясение проходит само.
 wolfmed-treatment-step-wolfmed-concussion-wound-2 = Оно проходит в четыре раза быстрее, если пациент спит или пристёгнут к медицинской кровати. Уложите его туда.
 wolfmed-treatment-step-wolfmed-concussion-wound-3 = Заодно проверьте голову на наличие перелома.
 wolfmed-treatment-avoid-wolfmed-concussion-wound-1 = Обезболивающие лишь заглушают боль, но не ускоряют восстановление после сотрясения.
@@ -242,7 +244,8 @@ wolfmed-treatment-avoid-wolfmed-dislocation-wound-1 = Ни один предме
 wolfmed-treatment-short-wolfmed-organ-contusion-wound = Ушиб внутреннего органа под гематомой. Рана и орган лечатся отдельно.
 wolfmed-treatment-step-wolfmed-organ-contusion-wound-1 = Приложите гематогенный пакет к груди, чтобы снять внешний ушиб.
 wolfmed-treatment-step-wolfmed-organ-contusion-wound-2 = Проверьте состояние органа на вкладке «Органы».
-wolfmed-treatment-step-wolfmed-organ-contusion-wound-3 = Восстановите орган отдельной операцией — гематогенный пакет не достаёт под рёбра.
+# Forge-Change: surgical medicines
+wolfmed-treatment-step-wolfmed-organ-contusion-wound-3 = Восстановите орган отдельной операцией — гематогенный пакет не достаёт под рёбра. Органостат восстановит его до половины без операции.
 
 wolfmed-treatment-short-wolfmed-charring-wound = Обугленные отмершие ткани после критического ожога. Конечность не работает и может начать гнить.
 wolfmed-treatment-step-wolfmed-charring-wound-1 = Сделайте разрез на поражённой части тела.
@@ -267,11 +270,11 @@ wolfmed-treatment-step-wolfmed-internal-burn-wound-1 = Обесточьте ис
 wolfmed-treatment-step-wolfmed-internal-burn-wound-2 = Нанесите мазь или регенерирующую сетку на повреждённую область.
 wolfmed-treatment-step-wolfmed-internal-burn-wound-3 = Проверьте сердце на вкладке «Органы» и при необходимости проведите операцию по его лечению.
 
-wolfmed-treatment-short-wolfmed-necrosis-wound = Отмершие ткани. Это необратимо: конечность плохо работает и продолжает распространять инфекцию к груди, пока остаётся на теле.
-wolfmed-treatment-step-wolfmed-necrosis-wound-1 = Вылечить некроз невозможно: ни реагенты, ни мази, ни операции не оживят мёртвую ткань.
-wolfmed-treatment-step-wolfmed-necrosis-wound-2 = Ампутируйте поражённую часть тела и установите протез.
-wolfmed-treatment-step-wolfmed-necrosis-wound-3 = Введите спейсациллин от распространяющейся инфекции — если она дойдёт до груди или головы, начнётся сепсис.
-wolfmed-treatment-avoid-wolfmed-necrosis-wound-1 = Если оставить мёртвую конечность, инфекция не прекратится: она и есть её источник.
+wolfmed-treatment-short-wolfmed-necrosis-wound = Отмершие ткани. Они не заживают, часть тела работает плохо и, пока остаётся на месте, продолжает заражать тело по направлению к груди.
+wolfmed-treatment-step-wolfmed-necrosis-wound-1 = Ни реагенты, ни мази не оживят мёртвую ткань. Её нужно вырезать.
+wolfmed-treatment-step-wolfmed-necrosis-wound-2 = Конечность: ампутируйте её и установите замену.
+wolfmed-treatment-step-wolfmed-necrosis-wound-3 = Грудь или голова: вскройте и проведите операцию по удалению отмершей плоти. Нужен кожный трансплантат.
+wolfmed-treatment-avoid-wolfmed-necrosis-wound-1 = Пока мёртвая ткань на месте, инфекция не прекратится: она и есть её источник.
 
 wolfmed-treatment-short-wolfmed-dent-wound = Вмятина от сильного удара по корпусу. Сначала косметическая, но глубокая вмятина замедляет конечность.
 wolfmed-treatment-step-wolfmed-dent-wound-1 = Выберите повреждённую деталь на схеме.
@@ -370,10 +373,10 @@ wolfmed-treatment-step-cond-infection-septic-2 = Найдите источник
 wolfmed-treatment-step-cond-infection-septic-3 = Некротизированную конечность необходимо ампутировать — ничто другое не остановит источник сепсиса.
 wolfmed-treatment-avoid-cond-infection-septic-1 = Доза свыше 25 единиц спейсациллина токсична сама по себе — введите лекарство и остановитесь.
 
-wolfmed-treatment-short-cond-necrosis = Ткани в этом месте мертвы. Это необратимо и продолжает заражать организм по направлению к груди.
-wolfmed-treatment-step-cond-necrosis-1 = Ампутируйте поражённую часть тела и установите протез.
-wolfmed-treatment-step-cond-necrosis-2 = Введите спейсациллин от распространяющейся инфекции и сепсиса, если она дошла до груди.
-wolfmed-treatment-avoid-cond-necrosis-1 = Никакие реагенты, мази или операции не вернут мёртвые ткани к жизни.
+wolfmed-treatment-short-cond-necrosis = Ткани в этом месте мертвы. Они не заживают и продолжают заражать тело по направлению к груди.
+wolfmed-treatment-step-cond-necrosis-1 = Конечность: ампутируйте её и установите замену.
+wolfmed-treatment-step-cond-necrosis-2 = Грудь или голова: вскройте и проведите операцию по удалению отмершей плоти. Нужен кожный трансплантат.
+wolfmed-treatment-avoid-cond-necrosis-1 = Ни реагенты, ни мази не вернут мёртвые ткани к жизни.
 
 wolfmed-treatment-short-cond-necrosis-risk = Кровообращение здесь нарушено. Часть тела отомрёт, если ничего не предпринять.
 wolfmed-treatment-step-cond-necrosis-risk-1 = Жгут нельзя держать дольше десяти минут — зашейте рану под ним или ослабьте жгут, допустив кровотечение.
@@ -441,3 +444,6 @@ wolfmed-treatment-step-cond-brain-death-2 = Примените дефибрил�
 wolfmed-treatment-step-cond-brain-death-3 = Затем вскройте череп и проведите операцию на мозге — ничто другое не восстановит его активность.
 wolfmed-treatment-avoid-cond-brain-death-1 = Гниение необратимо — охладите тело, прежде чем искать хирурга.
 wolfmed-treatment-avoid-cond-brain-death-2 = После операции травма мозга сохраняется около десяти минут — размытое зрение и дрожь в руках в это время нормальны.
+
+wolfmed-treatment-step-wolfmed-necrosis-wound-4 = Дайте спейсациллин от распространяющейся инфекции. Если она дойдёт до груди или головы, начнётся сепсис.
+wolfmed-treatment-step-cond-necrosis-3 = Дайте спейсациллин от распространяющейся инфекции, а если она дошла до груди — и от сепсиса.

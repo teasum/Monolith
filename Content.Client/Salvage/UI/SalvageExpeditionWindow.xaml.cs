@@ -43,6 +43,14 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
         _timing = IoCManager.Resolve<IGameTiming>();
         _prototype = IoCManager.Resolve<IPrototypeManager>();
         _salvage = IoCManager.Resolve<IEntityManager>().EntitySysManager.GetEntitySystem<SharedSalvageSystem>();
+
+        // Forge-Change-Start: subscribe once; per state update it piled up one finish message each time
+        Finish.OnPressed += _ =>
+        {
+            Finish.Disabled = true;
+            FinishMission?.Invoke();
+        };
+        // Forge-Change-End
     }
 
     public void UpdateState(SalvageExpeditionConsoleState state)
@@ -70,8 +78,8 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
             var missionParams = state.Missions[i];
             var config = missionParams.MissionType;
             var mission = _salvage.GetMission(missionParams.MissionType, missionParams.Difficulty, missionParams.Seed);
-            if (missionParams.WfExtraMinutes > 0)
-                mission.Duration += TimeSpan.FromMinutes(missionParams.WfExtraMinutes);
+            if (missionParams.WfSite != null) // Forge-Change: flat hour on every world
+                mission.Duration = Content.Shared._Forge.PlanetExpeditions.ForgePlanetExpeditions.MissionDuration;
 
             // Mission title
             var missionStripe = new StripeBack()
@@ -366,12 +374,6 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
         }
 
         // Frontier
-        Finish.OnPressed += _ =>
-        {
-            Finish.Disabled = true;
-            FinishMission?.Invoke();
-        };
-
         Finish.Disabled = !state.CanFinish;
         // Frontier
     }

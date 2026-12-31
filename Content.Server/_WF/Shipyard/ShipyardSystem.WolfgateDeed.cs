@@ -113,7 +113,7 @@ public sealed partial class ShipyardSystem
             ownerName: ownerName,
             entityUid: GetNetEntity(shuttleUid),
             purchasedWithVoucher: false,
-            purchasePrice: (uint)(vessel?.Price ?? 0)));
+            purchasePrice: (uint)(_demand.GetPaidPrice(shuttleUid) ?? vessel?.Price ?? 0)));
 
         if (ownerEntity != null)
         {
@@ -143,7 +143,10 @@ public sealed partial class ShipyardSystem
             && keyStorage.Key != null
             && _records.TryGetRecord<GeneralStationRecord>(keyStorage.Key.Value, out var record))
         {
-            _records.AddRecordEntry(shuttleStation, record);
+            /// Forge-Change-Start: a host who spawned on this station already has a record there, don't list them twice
+            if (_records.GetRecordByName(shuttleStation, record.Name) == null)
+                _records.AddRecordEntry(shuttleStation, record);
+            /// Forge-Change-End
             copied = true;
         }
 

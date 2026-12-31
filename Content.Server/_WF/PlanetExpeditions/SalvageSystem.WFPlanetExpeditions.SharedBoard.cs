@@ -54,6 +54,7 @@ public sealed partial class SalvageSystem
         _wfBoardNextOffer = TimeSpan.Zero;
         _wfBoardNextIndex = 1;
         _wfBoardSpawnCount = 0;
+        ForgeClearLingeringWorlds(); // Forge-Change
     }
 
     /// <summary>
@@ -142,7 +143,12 @@ public sealed partial class SalvageSystem
         foreach (var (index, mission) in _wfBoard)
             data.Missions[index] = mission;
 
-        data.NextOffer = _wfBoardNextOffer;
+        // Forge-Change-Start: a board that still has free offers keeps its old time; a past NextOffer would rebuild
+        // every console every tick
+        data.NextOffer = _wfBoardNextOffer > _timing.CurTime
+            ? _wfBoardNextOffer
+            : _timing.CurTime + TimeSpan.FromSeconds(_cooldown);
+        // Forge-Change-End
         EnsureComp<WFPlanetExpeditionComponent>(station).Offers.Clear();
     }
 
@@ -214,15 +220,25 @@ public sealed partial class SalvageSystem
             body = existing.Owner;
             worldName = Name(body);
 
-            if (existing.Comp.Network is { } builtNet && TryGetEntity(builtNet, out var built))
+            if (existing.Comp.Network is { } builtNet
+                && TryGetEntity(builtNet, out var built)
+                && TryComp<WFPlanetNetworkComponent>(built, out var builtComp)
+                && !TerminatingOrDeleted(builtComp.GroundMap))
             {
                 network = built.Value;
             }
-            else if (!_wfNetworks.TryBuildNetwork(existing, out network))
+            else
             {
-                PlayDenySound(console, component);
-                _popupSystem.PopupEntity(Loc.GetString("wf-expedition-planet-failed"), console, PopupType.MediumCaution);
-                return true;
+                // If the world's ground map was deleted while its network remained, clean up the broken network first.
+                if (existing.Comp.Network is { } brokenNet && TryGetEntity(brokenNet, out var broken) && !TerminatingOrDeleted(broken))
+                    _wfNetworks.DeleteNetwork(broken.Value);
+
+                if (!_wfNetworks.TryBuildNetwork(existing, out network))
+                {
+                    PlayDenySound(console, component);
+                    _popupSystem.PopupEntity(Loc.GetString("wf-expedition-planet-failed"), console, PopupType.MediumCaution);
+                    return true;
+                }
             }
         }
         else
@@ -231,6 +247,15 @@ public sealed partial class SalvageSystem
             {
                 PlayDenySound(console, component);
                 _popupSystem.PopupEntity(Loc.GetString("wf-expedition-no-sector-map"), console, PopupType.MediumCaution);
+                return true;
+            }
+
+            // If this sector already has a configured star system and the target planet is missing (e.g. deleted by an admin),
+            // do not spawn fresh planets on every claim.
+            if (TryComp<StarSystemMapComponent>(sectorMap, out var starSystem) && starSystem.System != null)
+            {
+                PlayDenySound(console, component);
+                _popupSystem.PopupEntity(Loc.GetString("wf-expedition-planet-failed"), console, PopupType.MediumCaution);
                 return true;
             }
 
@@ -261,6 +286,7 @@ public sealed partial class SalvageSystem
         _wfBoard[offer.Index] = offer;
 
         var mission = GetMission(offer.MissionType, offer.Difficulty, offer.Seed);
+        WfLengthen(mission, offer); // Forge-Change
         var active = new WFPlanetExpeditionActive
         {
             Ground = ground,
@@ -293,7 +319,8 @@ public sealed partial class SalvageSystem
     // Forge-Change-Start
     /// <summary>
     /// The sector's own world with this surface, preferring one on the station's map. Worlds spawned for an earlier
-    /// claim are skipped, so their teardown never takes a crew's mission with it.
+    /// claim, running or finished but not yet deleted, are skipped, so their teardown never takes a crew's mission
+    /// with it.
     /// </summary>
     private bool WfTryFindSectorWorld(EntityUid station, string surfaceId, out Entity<WFSectorPlanetComponent> world)
     {
@@ -339,7 +366,7 @@ public sealed partial class SalvageSystem
                 return true;
         }
 
-        return false;
+        return ForgeWorldDoomed(body);
     }
     // Forge-Change-End
 

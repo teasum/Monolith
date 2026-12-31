@@ -91,7 +91,7 @@ wf-contract-action-abandon-confirm = {$deposit ->
    *[other] Press again to abandon and lose the {$deposit} deposit
 }
 
-wf-contract-standing-help = Standing is kept between shifts. It rises with each contract you finish, and falls when one fails, is abandoned, works against a contractor's interests, or when you fire on a target someone else holds. Each shift it drifts a little back toward neutral. Tier 2 needs Applicant, tier 3 and up need more; Distrusted gets tier 1 only, and Hostile contractors won't deal with you.
+wf-contract-standing-help = Standing is kept between shifts. It rises with each contract you finish, and falls when one fails, is abandoned, works against a contractor's interests, or when you fire on a target someone else holds. A bad standing drifts a little back toward neutral each shift, an earned one stays. Tier 2 needs Applicant, tier 3 and up need more; Distrusted gets tier 1 only, and Hostile contractors won't deal with you.
 wf-contract-standing-absent = {$description} (not in the sector this shift)
 wf-contract-standing-progress = {$points} / {$next} to the next rank
 wf-contract-standing-max = {$points}: top rank
@@ -287,3 +287,20 @@ wf-contract-follow-up = A new lead: "{$title}" is on the board for your crew for
 wf-contract-inspect-verb = Inspect cargo
 wf-contract-inspect-done = You go through the crate against its manifest and log what's really inside.
 wf-contract-reason-device-lost = the objective aboard the derelict was destroyed.
+
+## Cargo pickup terminal
+
+wf-contract-pickup-title = Contract cargo pickup
+wf-contract-pickup-station = Station: {$station}
+wf-contract-pickup-ready-count = Ready for pickup: {$count}
+wf-contract-pickup-empty = No contract cargo for your crew is waiting at this station.
+wf-contract-pickup-destination = Deliver to {$destination}
+wf-contract-pickup-cargo = {$package} × {$count}
+wf-contract-pickup-claim = Claim cargo ({$count})
+wf-contract-pickup-claimed = Contract cargo dispensed.
+wf-contract-pickup-error-unavailable = This pickup terminal is not linked to a station.
+wf-contract-pickup-error-gone = That cargo is no longer waiting for your crew here.
+wf-contract-pickup-error-space = Not enough clear floor space around the pickup terminal or pad.
+wf-contract-pickup-fallback = "{$title}": the pickup terminal on {$origin} is no longer available; the cargo has been left at the station drop point instead.
+wf-contract-reason-pickup-unavailable = the pickup station could no longer dispense the cargo.
+wf-contract-objective-courier-pickup = Claim cargo at the pickup terminal on {$origin}

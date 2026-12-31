@@ -169,7 +169,11 @@ public sealed partial class ShipyardSystem
     /// </summary>
     public int GetShipResaleValue(EntityUid console, EntityUid shuttle)
     {
-        return CalculateShipResaleValue(new Entity<ShipyardConsoleComponent?>(console, null), GetShipAppraisal(shuttle));
+        /// Forge-Change-Start: by the purchase price when it is on record
+        return TryComp<ShipyardConsoleComponent>(console, out var comp)
+            ? CalculateShipSaleValue((console, comp), shuttle)
+            : 0;
+        /// Forge-Change-End
     }
 
     #endregion
@@ -217,6 +221,9 @@ public sealed partial class ShipyardSystem
     public bool TrySaveShip(EntityUid grid, [NotNullWhen(true)] out string? data)
     {
         data = null;
+
+        RemoveShipPdas(grid); // Forge-Change: PDAs are not saved with a ship
+        _hangarShipWeapons.MarkDisplacedWeapons(grid); // Forge-Change: another ship's guns stay locked in the copy
 
         using var writer = new StringWriter();
 
@@ -267,6 +274,7 @@ public sealed partial class ShipyardSystem
 
             _shuttleIndex += grid.Value.Comp.LocalAABB.Width + ShuttleSpawnBuffer;
             shuttleGrid = grid.Value.Owner;
+            RemoveShipPdas(shuttleGrid.Value); // Forge-Change: ships saved before PDAs were stripped
             return true;
         }
         catch (Exception e)

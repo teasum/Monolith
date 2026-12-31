@@ -44,7 +44,6 @@ public sealed partial class AutoSalarySystem : EntitySystem
                 comp = EnsureComp<AutoSalaryComponent>(uid);
                 comp.LastSalaryAt = _timing.CurTime;
                 comp.JobPrototype = jobId;
-                Dirty(uid, comp);
                 continue;
             }
 
@@ -52,7 +51,6 @@ public sealed partial class AutoSalarySystem : EntitySystem
             {
                 comp.LastSalaryAt = _timing.CurTime;
                 comp.JobPrototype = jobId;
-                Dirty(uid, comp);
                 continue;
             }
 
@@ -63,7 +61,6 @@ public sealed partial class AutoSalarySystem : EntitySystem
                 TryPaySalary(uid, wage, account);
 
             comp.LastSalaryAt = _timing.CurTime;
-            Dirty(uid, comp);
         }
     }
 
@@ -95,7 +92,7 @@ public sealed partial class AutoSalarySystem : EntitySystem
     private void TryPaySalary(EntityUid body, int salary, SectorBankAccount? account)
     {
         if (account is { } sector
-            && !_bank.TrySectorWithdraw(sector, salary, LedgerEntryType.StationWithdrawalPayroll))
+            && !_bank.TrySectorWithdraw(sector, salary, LedgerEntryType.StationWithdrawalPayroll, ignoreWarFreeze: true))
             return;
 
         if (_bank.TryBankDeposit(body, salary))

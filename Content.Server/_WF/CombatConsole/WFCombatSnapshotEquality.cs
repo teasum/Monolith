@@ -10,7 +10,22 @@ internal static class WFCombatSnapshotEquality
 {
     public static bool Same(FireControlConsoleBoundInterfaceState first, FireControlConsoleBoundInterfaceState second) =>
         first.Connected == second.Connected && Same(first.FireControllables, second.FireControllables) &&
-        Same(first.NavState, second.NavState) && Same(first.Combat, second.Combat);
+        Same(first.NavState, second.NavState) && Same(first.Combat, second.Combat) &&
+        // Forge-Change-Start: the Forge firing cap and weapon presets are published too.
+        first.MaxActiveWeapons == second.MaxActiveWeapons && Same(first.WeaponPresets, second.WeaponPresets);
+
+    private static bool Same(GunneryWeaponPresetState[] first, GunneryWeaponPresetState[] second)
+    {
+        if (first.Length != second.Length)
+            return false;
+        for (var i = 0; i < first.Length; i++)
+        {
+            if (first[i].Name != second[i].Name || !first[i].Weapons.SequenceEqual(second[i].Weapons))
+                return false;
+        }
+        return true;
+    }
+    // Forge-Change-End
 
     private static bool Same(FireControllableEntry[] first, FireControllableEntry[] second)
     {
@@ -63,7 +78,7 @@ internal static class WFCombatSnapshotEquality
                 if (a.Name != b.Name || !a.Coordinates.Equals(b.Coordinates) || !a.Angle.Equals(b.Angle) ||
                     a.Entity != b.Entity || a.GridDockedWith != b.GridDockedWith || a.LabelName != b.LabelName ||
                     a.RadarColor != b.RadarColor || a.HighlightedRadarColor != b.HighlightedRadarColor ||
-                    a.ReceiveOnly != b.ReceiveOnly || a.DockType != b.DockType)
+                    a.ReceiveOnly != b.ReceiveOnly || a.DockType != b.DockType || a.WfClampedBy != b.WfClampedBy)
                     return false;
             }
         }

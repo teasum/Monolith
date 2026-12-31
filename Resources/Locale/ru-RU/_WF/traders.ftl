@@ -160,6 +160,10 @@ trader-used-empty = Ничего на лотах сейчас нет. Верни
 trader-used-buy = Купить
 trader-used-row-detail = { $design } - один владелец: { $seller }
 trader-used-no-ship = Я не вижу корабля по этому ID.
+# Forge-Change
+trader-used-unsavable-aboard = Не могу принять корабль: на борту есть то, что пропадёт при сохранении ({ $things }). Уберите это и приходите снова.
+trader-used-unknown-design = Неизвестный проект
+trader-used-unknown-seller = Неизвестный владелец
 trader-used-quote = Я могу дать вам { $amount } за { $ship }.
 trader-used-sale-refused = Не могу принять его так, боюсь.
 trader-used-sale-refused-reason = Не могу принять его так, боюсь. { $reason }
@@ -193,9 +197,11 @@ trader-shipyard-response-civilian = Полный список гражданск
 trader-shipyard-prompt-expedition = Есть ли что-нибудь, предназначенное для экспедиций?
 trader-shipyard-response-expedition = Длинные корпуса, вот они.
 trader-shipyard-prompt-sr = Я слышал о колониальных кораблях - есть в наличии?
+# Forge-Change-Start: credits are called thalers
 trader-shipyard-response-sr = Список сотрудников. Кредиты говорят сами за себя.
+# Forge-Change-End
 trader-shipyard-prompt-who = Что вы делаете?
-trader-shipyard-response-who = Агент Судоверфи, прямые продажи с завода. Каждый корпус в моих списках приходит с линии без изменений, передаётся вам сразу. Я не покупаю обратно - если вы закончили с одним, Бенни в конце коридора занимается обменами.
+trader-shipyard-response-who = Агент Судоверфи, прямые продажи с завода. Каждый корпус в моих списках приходит с линии без изменений, передаётся вам сразу. Я не покупаю обратно - если вы закончили с одним, Соколовы занимаются обменами.
 
 ## Benny Sokolov - used ship salesman (used_ship_salesman.yml)
 trader-used-greeting = Подходите - посмотреть лоты или подписать документы на продажу?

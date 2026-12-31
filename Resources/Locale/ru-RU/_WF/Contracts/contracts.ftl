@@ -6,10 +6,10 @@ wf-contract-program-name = Контракты
 wf-contract-station-unknown = неизвестная станция
 wf-contract-designation-unknown = (не подтверждено)
 wf-contract-thalers = {$amount} {$amount ->
-        [one] талер
-        [few] талера
-       *[other] талеров
-        [default] талер
+        [one] кредит
+        [few] кредиты
+       *[other] кредитов
+        [default] кредит
     }
 
 wf-contract-rank-hostile = Враждебность
@@ -57,9 +57,9 @@ wf-contract-board-slots = {$crew ->
 } Отслеживайте их в приложении «Контракты» на вашем КПК.
 wf-contract-board-no-character = Контракты оформляются на персонажа. Призраки могут только просматривать доску.
 wf-contract-board-owed = Причитающиеся вам {$pay} {$pay ->
-        [one] талер
-        [few] талера
-       *[other] талеров
+        [one] кредит
+        [few] кредиты
+       *[other] кредитов
     } будут выплачены, как только ваш счёт сможет их принять.
 
 wf-contract-empty-offers = В этой категории сейчас нет заказов. Наниматели обновляют список каждые несколько минут.
@@ -94,7 +94,7 @@ wf-contract-action-abandon-confirm = {$deposit ->
    *[other] Нажмите ещё раз для отказа с потерей залога ({$deposit})
 }
 
-wf-contract-standing-help = Репутация сохраняется между сменами. Она растёт с каждым выполненным контрактом и падает при провале, отказе, работе против интересов нанимателя или атаке цели по чужому контракту. Каждую смену она немного смещается обратно к нейтральной. Для 2-го уровня нужен ранг «Соискатель», для 3-го и выше — ещё больше; при «Недоверии» доступен только 1-й уровень, а наниматели со статусом «Враждебность» не станут иметь с вами дел.
+wf-contract-standing-help = Репутация сохраняется между сменами. Она растёт с каждым выполненным контрактом и падает при провале, отказе, работе против интересов нанимателя или атаке цели по чужому контракту. Плохая репутация каждую смену немного смещается обратно к нейтральной, заработанная остаётся. Для 2-го уровня нужен ранг «Соискатель», для 3-го и выше — ещё больше; при «Недоверии» доступен только 1-й уровень, а наниматели со статусом «Враждебность» не станут иметь с вами дел.
 wf-contract-standing-absent = {$description} (отсутствует в секторе в эту смену)
 wf-contract-standing-progress = {$points} / {$next} до следующего ранга
 wf-contract-standing-max = {$points}: максимальный ранг
@@ -118,9 +118,9 @@ wf-contract-locked-company = {$contractor} работает только со с
 wf-contract-locked-hostile = {$contractor} не станет иметь с вами дел. Ваша репутация у них — «Враждебность».
 wf-contract-error-gone = Кто-то другой уже забрал этот контракт.
 wf-contract-error-deposit = На вашем счёте недостаточно средств для залога в {$deposit} {$deposit ->
-        [one] талер
-        [few] талера
-       *[other] талеров
+        [one] кредит
+        [few] кредиты
+       *[other] кредитов
     }.
 wf-contract-error-start = Контракт сорвался ещё до начала. Ваш залог возвращён.
 
@@ -130,31 +130,31 @@ wf-contract-message-wrap = [color=#9fd3e0][bold]Контракты:[/bold] {$mes
 wf-contract-accepted = Принят контракт «{$title}». У вас есть {$deadline} мин. Отслеживайте его в приложении «Контракты» на вашем КПК.
 wf-contract-abandoned = Вы отказались от контракта «{$title}». Залог удержан.
 wf-contract-completed = Контракт «{$title}» выполнен. На ваш счёт зачислено {$pay} {$pay ->
-        [one] талер
-        [few] талера
-       *[other] талеров
+        [one] кредит
+        [few] кредиты
+       *[other] кредитов
     }{$crew ->
         [1] .
        *[other] — ваша доля от общей выплаты экипажу.
     }
 wf-contract-completed-owed = Контракт «{$title}» выполнен. Причитающиеся вам {$pay} {$pay ->
-        [one] талер будет выплачен
-        [few] талера будут выплачены
-       *[other] талеров будут выплачены
+        [one] кредит будет выплачен
+        [few] кредиты будут выплачены
+       *[other] кредитов будут выплачены
     }, как только ваш счёт сможет принять перевод.
 wf-contract-failed = Контракт «{$title}» провален: {$reason} Залог удержан.
 wf-contract-void = Контракт «{$title}» отозван: {$reason} {$deposit ->
     [0] {""}
    *[other] Ваш залог в {$deposit} {$deposit ->
-        [one] талер возвращён
-        [few] талера возвращены
-       *[other] талеров возвращены
+        [one] кредит возвращён
+        [few] кредиты возвращены
+       *[other] кредитов возвращены
     }.
 }
 wf-contract-owed-paid = Задолженность по завершённым контрактам в размере {$pay} {$pay ->
-        [one] талера зачислена
-        [few] талеров зачислены
-       *[other] талеров зачислены
+        [one] кредит зачислена
+        [few] кредиты зачислены
+       *[other] кредитов зачислены
     } на ваш счёт.
 wf-contract-package-delivered = «{$title}»: доставлено {$done} из {$count}.
 wf-contract-anomaly-surveyed = «{$title}»: просканировано аномалий — {$done} из {$count}.
@@ -242,7 +242,7 @@ wf-contract-details-crew = Требуется
 wf-contract-details-crew-bonus = Бонус за экипаж
 wf-contract-details-share = Доля экипажа
 wf-contract-crew-bonus = +{$percent}% за каждого члена экипажа сверх {$past}, но не более +{$most}%
-wf-contract-share = {$pool} талеров на экипаж из {$size} чел., по {$each} каждому
+wf-contract-share = {$pool} кредитов на экипаж из {$size} чел., по {$each} каждому
 
 wf-contract-goods-entry = {$count} {$name}
 
@@ -254,17 +254,17 @@ cmd-contractpost-hint = ID прототипа wfContract
 cmd-contractpost-invalid = Ожидался один ID прототипа wfContract.
 cmd-contractpost-failed = Не удалось разместить {$template}: отсутствует доска, станция нанимателя не в раунде или нет подходящего пункта назначения.
 cmd-contractpost-done = Размещён заказ №{$id} «{$title}» с наградой {$reward} {$reward ->
-        [one] талер
-        [few] талера
-       *[other] талеров
+        [one] кредит
+        [few] кредиты
+       *[other] кредитов
     }.
 cmd-contractlist-desc = Выводит список всех предложений и активных контрактов на доске.
 cmd-contractlist-help = Использование: contractlist
 cmd-contractlist-none = На доске контрактов пусто.
 cmd-contractlist-entry = №{$id} [{$status}] {$title}: {$reward} {$reward ->
-        [one] талер
-        [few] талера
-       *[other] талеров
+        [one] кредит
+        [few] кредиты
+       *[other] кредитов
     }, исполнитель: {$holder}
 
 ## Guidebook
@@ -297,3 +297,20 @@ wf-contract-follow-up = Новая зацепка: заказ «{$title}» за�
 wf-contract-inspect-verb = Осмотреть груз
 wf-contract-inspect-done = Вы сверяете содержимое ящика с накладной и фиксируете, что там находится на самом деле.
 wf-contract-reason-device-lost = цель на борту заброшенного судна была уничтожена.
+
+## Cargo pickup terminal
+
+wf-contract-pickup-title = Выдача контрактного груза
+wf-contract-pickup-station = Станция: {$station}
+wf-contract-pickup-ready-count = Ожидает выдачи: {$count}
+wf-contract-pickup-empty = На этой станции нет грузов вашего экипажа к выдаче.
+wf-contract-pickup-destination = Доставить на {$destination}
+wf-contract-pickup-cargo = {$package} × {$count}
+wf-contract-pickup-claim = Забрать груз ({$count} шт.)
+wf-contract-pickup-claimed = Контрактный груз выдан.
+wf-contract-pickup-error-unavailable = Этот терминал выдачи не привязан к станции.
+wf-contract-pickup-error-gone = Этот груз больше не ожидает выдачи вашему экипажу здесь.
+wf-contract-pickup-error-space = Недостаточно свободного места вокруг терминала или площадки выдачи.
+wf-contract-pickup-fallback = «{$title}»: терминал выдачи на {$origin} недоступен — груз размещён на стандартной точке выдачи станции.
+wf-contract-reason-pickup-unavailable = станция отправления больше не может выдать груз.
+wf-contract-objective-courier-pickup = Забрать груз в терминале выдачи на {$origin}

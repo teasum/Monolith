@@ -1,14 +1,17 @@
 - type: latheRecipePack
   id: MonoViperGroupDynamic
   recipes:
+  - ShipVoucherVGLance # Forge-Change: unlocked by research
   - ClothingNeckViperGroupMantle
   - ClothingUniformJumpsuitViperGroupUniform
   - ClothingUniformJumpsuitViperGroupTurtleneck
+  - ClothingUniformJumpsuitViperGroupTankTop # Forge-change
   - ClothingOuterHardsuitViperGroupInitiate
   - ClothingOuterHardsuitViperGroupStandard
   - ClothingOuterHardsuitViperGroupMedic
   - ClothingOuterHardsuitViperGroupJuggernaut
   - ClothingOuterHardsuitViperGroupShield
+  - ClothingShoesBootsMagViperGroup # Forge-change
   - ShipVoucherVGWolf
   - ShipVoucherVGKeelback
   - ShipVoucherVGLancehead

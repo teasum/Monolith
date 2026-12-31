@@ -55,8 +55,10 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedExecutionSystem))]
-public sealed class WolfmedExecutionTest : GameTest
+public sealed class WolfmedExecutionTest : WolfmedGameTest
 {
+    private static readonly EntProtoId Shellshotgun12GaugeflechetteProto = "ShellShotgun12_gaugeFlechette";
+
     private const string Artery = "WFWolfmedArterialBleedWound";
     private const string Gunshot = "WFWolfmedGunshotWound";
     private const string Stump = "DismembermentWound";
@@ -68,7 +70,7 @@ public sealed class WolfmedExecutionTest : GameTest
         ("WeaponPistolMk58", WolfmedKillKind.Ballistic, WolfmedKillTier.Weak), // .45 ACP, Piercing 20; its Structural 20 is not counted
         // .357 FMJ is a cartridge that fires a hitscan: the old gun execution read it as zero. 35 x 1.2.
         ("WeaponRevolverPython", WolfmedKillKind.Ballistic, WolfmedKillTier.Medium),
-        ("WeaponRevolverMateba", WolfmedKillKind.Ballistic, WolfmedKillTier.Heavy), // the same round x 3
+        ("WeaponRevolverMateba", WolfmedKillKind.Ballistic, WolfmedKillTier.Medium), // Forge-Change: 44 dmg on Forge (Medium tier)
         ("WeaponSniperRepeater", WolfmedKillKind.Ballistic, WolfmedKillTier.Medium), // and x 1.5 from a lever action
         ("WeaponShotgunSawn", WolfmedKillKind.Ballistic, WolfmedKillTier.Heavy), // buckshot: heavy by its pellets
         ("WeaponLaserGun", WolfmedKillKind.Energy, WolfmedKillTier.Weak), // Heat 22
@@ -147,7 +149,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task MeasureTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var execution = SEntMan.System<WolfmedExecutionSystem>();
         var weapons = new Dictionary<string, EntityUid>();
         var wielders = new Dictionary<string, EntityUid>();
@@ -163,7 +165,7 @@ public sealed class WolfmedExecutionTest : GameTest
             foamClub = SEntMan.SpawnEntity("CavemanClubCursed", map.GridCoords);
             foreach (var prototype in SProtoMan.EnumeratePrototypes<EntityPrototype>())
             {
-                if (!prototype.Abstract && prototype.TryGetComponent(out ExecutionComponent? _, factory))
+                if (!prototype.Abstract && prototype.TryComp(out ExecutionComponent? _, factory))
                     carriers[prototype.ID] = SEntMan.SpawnEntity(prototype.ID, map.GridCoords);
             }
 
@@ -229,7 +231,7 @@ public sealed class WolfmedExecutionTest : GameTest
 
             // The flechette shell is what pins "a spread is heavy whatever it sums to": buckshot reaches the line anyway.
             var flechette = execution.MeasureRound((weapons["WeaponPistolViper"], pistol),
-                SProtoMan.Index<EntityPrototype>("ShellShotgun12_gaugeFlechette"));
+                SProtoMan.Index(Shellshotgun12GaugeflechetteProto));
             Assert.Multiple(() =>
             {
                 Assert.That(flechette.Pellets, Is.EqualTo(6));
@@ -242,8 +244,8 @@ public sealed class WolfmedExecutionTest : GameTest
             Assert.Multiple(() =>
             {
                 Assert.That(execution.Measure(weapons["WeaponShotgunSawn"], user).Pellets, Is.GreaterThan(1));
-                Assert.That(execution.Measure(weapons["WeaponPistolMk58"], user).Damage, Is.EqualTo(20f).Within(0.01f));
-                Assert.That(execution.Measure(weapons["WeaponRevolverPython"], user).Damage, Is.EqualTo(42f).Within(0.01f));
+                Assert.That(execution.Measure(weapons["WeaponPistolMk58"], user).Damage, Is.EqualTo(25.3f).Within(0.01f)); // Forge-Change: Forge .45 ACP damage balance
+                Assert.That(execution.Measure(weapons["WeaponRevolverPython"], user).Damage, Is.EqualTo(44f).Within(0.01f)); // Forge-Change: Forge .357 magnum damage balance
                 Assert.That(execution.Measure(weapons["UllmanWeaponPulseSniper"], user).Damage, Is.EqualTo(75f).Within(0.01f));
             });
 
@@ -341,8 +343,10 @@ public sealed class WolfmedExecutionTest : GameTest
     [Test]
     public async Task BluntTiersTest()
     {
+        // Revival pass: this pins one wound's own behaviour, not what the wound ladders fold together.
+        await OverrideCVar(Side.Server, WolfmedCVars.WoundLadders, false);
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var mobState = SEntMan.System<MobStateSystem>();
         var body = SEntMan.System<SharedBodySystem>();
@@ -441,7 +445,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task BluntDoAfterTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var execution = SEntMan.System<WolfmedExecutionSystem>();
         var mobState = SEntMan.System<MobStateSystem>();
@@ -549,7 +553,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task BluntOnYourselfTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var execution = SEntMan.System<WolfmedExecutionSystem>();
         var fractures = SEntMan.System<WoundFractureSystem>();
@@ -604,7 +608,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task SuicideCommandElsewhereTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var mobState = SEntMan.System<MobStateSystem>();
         await Server.WaitPost(() => s.SetAir(map.MapUid, true));
@@ -684,7 +688,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task GunExecutionTiersTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var mobState = SEntMan.System<MobStateSystem>();
         var body = SEntMan.System<SharedBodySystem>();
@@ -706,7 +710,7 @@ public sealed class WolfmedExecutionTest : GameTest
             });
         });
 
-        var medium = await Execute(map, s, "MobHuman", "WeaponSniperRepeater");
+        var medium = await Execute(map, s, "MobHuman", "WeaponSniperRepeater", wield: true); // Forge-Change: requires wield on Forge
         await Server.WaitAssertion(() =>
         {
             Assert.Multiple(() =>
@@ -755,11 +759,11 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task EnergyHeavyAshesTheHeadTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         await Server.WaitPost(() => s.SetAir(map.MapUid, true));
 
-        var scene = await Execute(map, s, "MobHuman", "UllmanWeaponPulseSniper");
+        var scene = await Execute(map, s, "MobHuman", "UllmanWeaponPulseSniper", wield: true); // Forge-Change: requires wield on Forge
         await Server.WaitAssertion(() =>
         {
             var stump = HeadStump(scene.Victim);
@@ -796,8 +800,10 @@ public sealed class WolfmedExecutionTest : GameTest
     [Test]
     public async Task BladeTiersTest()
     {
+        // Revival pass: this pins one wound's own behaviour, not what the wound ladders fold together.
+        await OverrideCVar(Side.Server, WolfmedCVars.WoundLadders, false);
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var mobState = SEntMan.System<MobStateSystem>();
         var body = SEntMan.System<SharedBodySystem>();
@@ -850,7 +856,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task DownedIsExecutableTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var hands = SEntMan.System<SharedHandsSystem>();
         EntityUid downed = default, standing = default, knifer = default, gunner = default, batter = default;
@@ -899,7 +905,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task SpeciesTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var execution = SEntMan.System<WolfmedExecutionSystem>();
         var mobState = SEntMan.System<MobStateSystem>();
@@ -976,7 +982,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task OnYourselfKillsTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         await Server.WaitPost(() => s.SetAir(map.MapUid, true));
 
@@ -1029,7 +1035,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task BladeOnYourselfGhostsTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var execution = SEntMan.System<WolfmedExecutionSystem>();
         var mobState = SEntMan.System<MobStateSystem>();
@@ -1103,7 +1109,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task ConfirmationTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var execution = SEntMan.System<WolfmedExecutionSystem>();
         var hands = SEntMan.System<SharedHandsSystem>();
@@ -1247,7 +1253,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task NonLethalIsRefusedTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var execution = SEntMan.System<WolfmedExecutionSystem>();
         await Server.WaitPost(() => s.SetAir(map.MapUid, true));
@@ -1294,7 +1300,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task GunOnYourselfGhostsTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var execution = SEntMan.System<WolfmedExecutionSystem>();
         await Server.WaitPost(() => s.SetAir(map.MapUid, true));
@@ -1341,7 +1347,7 @@ public sealed class WolfmedExecutionTest : GameTest
     public async Task SuicideCommandWeaponTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var suicide = SEntMan.System<SuicideSystem>();
         var bodies = SEntMan.System<SharedBodySystem>();

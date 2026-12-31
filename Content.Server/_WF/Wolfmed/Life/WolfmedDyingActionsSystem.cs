@@ -49,7 +49,7 @@ public sealed partial class WolfmedDyingActionsComponent : Component
 // Succumb and Last Words exist only while Dying: the brain organ goes to 0 in place, the body dies, and the ghost can
 // return after brain repair and a defibrillator. The ghost command reaches the same dialog in arrest, and a "left
 // alive but empty" one with no way back in any other living state.
-public sealed class WolfmedDyingActionsSystem : EntitySystem
+public sealed partial class WolfmedDyingActionsSystem : EntitySystem
 {
     public static readonly EntProtoId SuccumbAction = "WFActionWolfmedSuccumb";
     public static readonly EntProtoId LastWordsAction = "WFActionWolfmedLastWords";
@@ -67,7 +67,7 @@ public sealed class WolfmedDyingActionsSystem : EntitySystem
     [Dependency] private WolfmedExecutionSystem _execution = default!;
     [Dependency] private WolfmedLifeSystem _life = default!;
     [Dependency] private WolfmedOverheatSystem _overheat = default!; // M4
-    [Dependency] private Content.Server._Forge.Wolfmed.ForgeToxinComaSystem _forgeToxinComa = default!; // Forge-Change: a long toxic coma counts as dying
+    [Dependency] private Content.Server._Forge.Wolfmed.ForgeToxinComaSystem _forgeToxinComa = default!; // Forge-Change: a long toxic coma counts as dying
     [Dependency] private Content.Shared.Popups.SharedPopupSystem _popup = default!; // Forge-Change: say that Succumb is there
 
     /// <summary>The open dialog per body. WordsMax is set when Last Words asked: the whisper comes after a yes.</summary>

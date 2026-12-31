@@ -22,7 +22,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// <summary>Bullets land on the aimed part by a roll against gun spread and range; melee always lands where aimed.</summary>
 [TestFixture]
 [TestOf(typeof(WolfmedAimScatterSystem))]
-public sealed class WolfmedAimScatterTest : GameTest
+public sealed class WolfmedAimScatterTest : WolfmedGameTest
 {
     [Test]
     public async Task BulletsStrayMeleeDoesNotTest()
@@ -30,7 +30,7 @@ public sealed class WolfmedAimScatterTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var aim = server.System<WolfmedAimScatterSystem>();
 
         await server.WaitAssertion(() =>
@@ -76,10 +76,11 @@ public sealed class WolfmedAimScatterTest : GameTest
             gunComp.CurrentAngle = Angle.FromDegrees(30);
             var hot = aim.HitChance(headshot, shooter, gun, head, headComp);
 
+            var headFactor = server.CfgMan.GetCVar(Content.Shared._Forge.CCVars.ForgeCCVars.WolfmedAimHeadFactor); // Forge-Change
             Assert.Multiple(() =>
             {
-                Assert.That(tight, Is.EqualTo(0.75f).Within(0.001f));
-                Assert.That(hot, Is.EqualTo(0.1f).Within(0.001f));
+                Assert.That(tight, Is.EqualTo(0.75f * headFactor).Within(0.001f));
+                Assert.That(hot, Is.EqualTo(0.1f * headFactor).Within(0.001f));
             });
         });
         await server.WaitPost(() => aim.ForcedRoll = null);

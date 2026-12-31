@@ -40,8 +40,10 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </summary>
 [TestFixture]
 [TestOf(typeof(AutodocSystem))]
-public sealed class PodAtmosphereTest : GameTest
+public sealed class PodAtmosphereTest : WolfmedGameTest
 {
+    private static readonly ProtoId<DamageTypePrototype> BluntProto = "Blunt";
+
     public override PoolSettings PoolSettings => PsDisconnected;
 
     [TestPrototypes]
@@ -51,7 +53,7 @@ public sealed class PodAtmosphereTest : GameTest
   parent: WFMachineAutodoc
   suffix: test air
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0
@@ -92,7 +94,7 @@ public sealed class PodAtmosphereTest : GameTest
     /// </summary>
     private async Task<(TestMapData Map, Entity<AutodocComponent> Pod, EntityUid Body)> PodIn(GasMixture? air)
     {
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         Entity<AutodocComponent> pod = default;
         EntityUid body = default;
 
@@ -305,7 +307,7 @@ public sealed class PodAtmosphereTest : GameTest
         await Server.WaitAssertion(() =>
         {
             Assert.That(Autodoc.GetSeal(pod), Is.EqualTo(WolfmedAutodocSeal.Sealed));
-            var blunt = new DamageSpecifier(SProtoMan.Index<DamageTypePrototype>("Blunt"), FixedPoint2.New(110));
+            var blunt = new DamageSpecifier(SProtoMan.Index<DamageTypePrototype>(BluntProto), FixedPoint2.New(110));
             SEntMan.System<DamageableSystem>().TryChangeDamage(pod, blunt, ignoreResistances: true);
 
             Assert.That(SEntMan.EntityExists(pod), Is.True, "110 damage destroyed the pod; the breach is below that.");
@@ -409,7 +411,7 @@ public sealed class PodAtmosphereTest : GameTest
     [Test]
     public async Task OrganicQueueCompletesInsideTheSealedPodTest()
     {
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         Entity<AutodocComponent> pod = default;
         EntityUid body = default;
 
@@ -417,7 +419,7 @@ public sealed class PodAtmosphereTest : GameTest
         {
             SEntMan.System<AtmosphereSystem>().SetMapAtmosphere(map.MapUid, true, GasMixture.SpaceGas);
             body = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
-            var blunt = new DamageSpecifier(SProtoMan.Index<DamageTypePrototype>("Blunt"), FixedPoint2.New(60));
+            var blunt = new DamageSpecifier(SProtoMan.Index<DamageTypePrototype>(BluntProto), FixedPoint2.New(60));
             SEntMan.System<DamageableSystem>().TryChangeDamage(body, blunt, origin: null, targetPart: TargetBodyPart.LeftLeg);
 
             var uid = SEntMan.SpawnEntity("WolfmedTestAirPod", map.GridCoords);
@@ -435,7 +437,8 @@ public sealed class PodAtmosphereTest : GameTest
             Assert.That(Autodoc.TryStart(pod, null), Is.True);
         });
 
-        await RunTicksSync(240);
+        // How many passes a repeated step takes varies with the wounds, so wait for the run instead of a fixed time.
+        await SecondsUntil(120, () => pod.Comp!.State == AutodocState.Complete);
 
         await Server.WaitAssertion(() =>
         {

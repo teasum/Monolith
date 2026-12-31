@@ -296,7 +296,8 @@ public sealed partial class WFEncounterTest : InteractionTest
                 {
                     var hidden = SEntMan.TryGetComponent<Content.Shared.Shuttles.Components.IFFComponent>(ship.Grid, out var iff)
                                  && (iff.Flags & Content.Shared.Shuttles.Components.IFFFlags.HideLabel) != 0;
-                    Assert.That(hidden, Is.EqualTo(ship.Lurking), $"{id}: only a ship lying in wait flies with its IFF off");
+                    Assert.That(hidden, Is.EqualTo(ship.Lurking || ship.Stealth),
+                        $"{id}: only a ship lying in wait or a stealth ship flies with its IFF off");
 
                     // A hulk has squatters, not a crew.
                     if (ship.Derelict)
@@ -550,7 +551,9 @@ public sealed partial class WFEncounterTest : InteractionTest
             var grid = Server.System<SharedMapSystem>().CreateGridEntity(MapData.MapId);
             Server.System<SharedMapSystem>().SetTile(grid, Vector2i.Zero, new Tile(1));
             var trader = SEntMan.SpawnAtPosition("WFTraderWanderer", new EntityCoordinates(grid.Owner, new Vector2(0.5f)));
-            Assert.That(SEntMan.HasComponent<Content.Shared.Damage.Components.GodmodeComponent>(trader), Is.False, "This trader can be killed.");
+            var killable = SEntMan.GetComponent<Content.Shared._WF.Traders.TraderComponent>(trader).Killable;
+            Assert.That(SEntMan.HasComponent<Content.Shared.Damage.Components.GodmodeComponent>(trader), Is.EqualTo(!killable),
+                "Trader godmode must match its Killable setting."); // Forge-Change: WFTraderWanderer is temporarily unkillable on CA
 
             var shops = Server.System<Content.Server._WF.Traders.TraderShopSystem>();
             var shop = SEntMan.GetComponent<Content.Shared._WF.Traders.TraderShopComponent>(trader);

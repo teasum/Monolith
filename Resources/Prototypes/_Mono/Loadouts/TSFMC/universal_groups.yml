@@ -215,7 +215,6 @@
   - TsfmcCombatWebbing
   - TsfmcCombatWebbingLarge
   - ContractorClothingBeltSheathFilled
-  - SpecialSabreTsf
   # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
   - WFRMCLoadoutBeltMarine
   - WFRMCLoadoutBeltSparePouch
@@ -833,11 +832,13 @@
   - WFRMCLoadoutArmorM3Scout
   - WFRMCLoadoutArmorM70Flak
   - WFRMCLoadoutArmorM3Officer
+  - WFRMCLoadoutArmorM3CO # Forge-Change: Colonel armor in shared TsfmcOuterClothing group
   - WFRMCLoadoutCoatService
   - WFRMCLoadoutCoatTanker
   - WFRMCLoadoutCoatPilot
   - WFRMCLoadoutCoatDressEnlisted
   - WFRMCLoadoutCoatDressSenior
+  - WFRMCLoadoutCoatDressGeneral # Forge-Change: Colonel dress coat in shared TsfmcOuterClothing group
   - WFRMCLoadoutGhillie
   - WFRMCLoadoutGhillieUDEP
   - WFRMCLoadoutCoatSnow

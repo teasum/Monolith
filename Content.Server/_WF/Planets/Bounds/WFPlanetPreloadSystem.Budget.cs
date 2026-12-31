@@ -119,4 +119,27 @@ public sealed partial class WFPlanetPreloadSystem
 
         _resuming.Clear();
     }
+
+    /// <summary>Cancels every pending tick wait so abandoned generation tasks stop cleanly.</summary>
+    private void CancelWaiting()
+    {
+        // Snapshot and clear before canceling: TrySetCanceled runs continuations synchronously,
+        // which may enqueue another wait before returning.
+        for (var pass = 0; pass < 16 && (_waiting.Count > 0 || _resuming.Count > 0); pass++)
+        {
+            var batch = new List<TaskCompletionSource>(_waiting.Count + _resuming.Count);
+            batch.AddRange(_waiting);
+            batch.AddRange(_resuming);
+            _waiting.Clear();
+            _resuming.Clear();
+
+            foreach (var tcs in batch)
+            {
+                tcs.TrySetCanceled();
+            }
+        }
+
+        _waiting.Clear();
+        _resuming.Clear();
+    }
 }

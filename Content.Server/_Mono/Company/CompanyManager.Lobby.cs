@@ -138,6 +138,36 @@ public sealed partial class CompanyManager
                 return "company-invite-sent";
             }
 
+            // Forge-Change-Start: open companies are joined and left without a body
+            case CompanyLobbyAction.Join:
+            {
+                if (company != null)
+                    return "company-lobby-already-member";
+                if (!_proto.TryIndex<CompanyPrototype>(msg.Text, out var joined) || joined.Hidden ||
+                    !IsRecruitingOpen(joined.ID) ||
+                    !TryGetCharacterContext(session.UserId, out var joinSlot, out var joinName) ||
+                    !await AddMember(session.UserId, joined.ID, joinSlot, joinName))
+                {
+                    return "company-lobby-accept-failed";
+                }
+
+                await AddLog(joined.ID, CompanyLogType.Joined, $"{joinName} joined the company", session.UserId);
+                BroadcastPublicTexts();
+                return "company-lobby-joined";
+            }
+
+            case CompanyLobbyAction.Leave:
+                if (company == null)
+                    return "company-lobby-no-right";
+                if (!await LeaveMember(company.Value, session.UserId))
+                    return "company-leave-owner";
+
+                if (session.AttachedEntity is { } leaver)
+                    _entitySystems.GetEntitySystem<CompanySystem>().ClearCompanyFromMob(leaver, company.Value, session);
+                BroadcastPublicTexts();
+                return "company-lobby-left";
+            // Forge-Change-End
+
             case CompanyLobbyAction.AcceptInvite:
                 if (company != null)
                     return "company-lobby-already-member";
@@ -182,6 +212,11 @@ public sealed partial class CompanyManager
                 }
 
                 var target = new NetUserId(msg.TargetId);
+                // Forge-Change-Start: company ranks
+                if (!CanChangeRank(session, company, target, msg.TargetSlot, msg.RoleId))
+                    return "company-rank-denied";
+                // Forge-Change-End
+
                 if (!await AssignRole(company, target, msg.RoleId, session.UserId, msg.TargetSlot))
                     return "company-lobby-role-failed";
 
@@ -293,6 +328,21 @@ public sealed partial class CompanyManager
             });
         }
     }
+
+    // Forge-Change-Start: admin changes reach an open company tab without a reconnect
+    public async void RefreshLobby(NetUserId player)
+    {
+        try
+        {
+            if (_player.TryGetSessionById(player, out var session))
+                await SendLobbyState(session, string.Empty);
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Company lobby refresh failed: {e}");
+        }
+    }
+    // Forge-Change-End
 
     public async Task SendLobbyState(ICommonSession session, string notice)
     {

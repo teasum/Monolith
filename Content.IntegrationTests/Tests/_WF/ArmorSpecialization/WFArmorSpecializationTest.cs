@@ -8,6 +8,7 @@ using Content.Shared._WF.Wolfmed.Reagents;
 using Content.Shared._WF.Wolfmed.Wounds;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
+using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Inventory;
@@ -102,6 +103,9 @@ public sealed class WFArmorSpecializationTest
             Assert.That(crush.MinDamageMultiplier, Is.EqualTo(2f), "The M86's bone plating doubles the crush threshold.");
 
             var commissar = Wear(entities, coords, "ClothingOuterHardsuitOfficerCombat");
+            // Forge-Change: a suit guards the head only while its helmet is on
+            Assert.That(entities.System<InventorySystem>().TryGetSlotEntity(commissar, "outerClothing", out var tacsuit), Is.True);
+            Assert.That(entities.System<ToggleableClothingSystem>().TryRaiseHelmet(commissar, tacsuit!.Value), Is.True);
             var concussion = new WolfmedWoundRuleAttemptEvent(Part(entities, commissar, BodyPartType.Head),
                 "WFWolfmedConcussionWound", FixedPoint2.New(80));
             entities.EventBus.RaiseLocalEvent(commissar, ref concussion);
@@ -234,7 +238,7 @@ public sealed class WFArmorSpecializationTest
     }
 
     [Test]
-    public async Task LastHardShieldsAreSoft()
+    public async Task ShieldSuitsAreHard() // Forge-Change: hard shields are back
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -243,8 +247,8 @@ public sealed class WFArmorSpecializationTest
 
         await server.WaitAssertion(() =>
         {
-            foreach (var id in new[] { "ClothingOuterHardsuitViperGroupShield", "ClothingOuterHardsuitUIEnforcerMKII" })
-                Assert.That(prototypes.Index<EntityPrototype>(id).TryComp<WFSoftShieldComponent>(out _, factory), Is.True, id);
+            foreach (var id in new[] { "ClothingOuterHardsuitViperGroupShield", "ClothingOuterHardsuitUIEnforcerMKII", "ClothingOuterHardsuitAshenElite", "ClothingOuterHardsuitNfsdExperimental" }) // Forge-Change
+                Assert.That(prototypes.Index<EntityPrototype>(id).TryComp<WFSoftShieldComponent>(out _, factory), Is.False, id); // Forge-Change
         });
 
         await pair.CleanReturnAsync();

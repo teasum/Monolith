@@ -101,7 +101,8 @@ wolfmed-treatment-step-systemic-bleeding-wound-mechanical-1 = Open the chassis a
 wolfmed-treatment-step-systemic-bleeding-wound-mechanical-2 = Check every part for an unsealed breach afterwards.
 
 wolfmed-treatment-short-internal-bleeding-wound = Bleeding inside the part. No dressing reaches it; it comes out on the table.
-wolfmed-treatment-step-internal-bleeding-wound-1 = Note the part. The bleeding is invisible from outside and only the analyzer shows it.
+# Forge-Change: surgical medicines
+wolfmed-treatment-step-internal-bleeding-wound-1 = Note the part. The bleeding is invisible from outside and only the analyzer shows it. Coagulin holds it on the way to the table.
 wolfmed-treatment-step-internal-bleeding-wound-2 = Open an incision on that part.
 wolfmed-treatment-step-internal-bleeding-wound-3 = Run the Stop Internal Bleeding surgery.
 wolfmed-treatment-step-internal-bleeding-wound-4 = Check the organs tab. A destroyed organ or a crushing blow is the usual cause.
@@ -257,7 +258,8 @@ wolfmed-treatment-step-wolfmed-crush-injury-wound-1 = Apply a bruise pack to the
 wolfmed-treatment-step-wolfmed-crush-injury-wound-2 = Scan again for internal bleeding, a fracture and a dislocated joint. One heavy hit can leave all three.
 
 wolfmed-treatment-short-wolfmed-concussion-wound = A concussion. Knockdowns, blurred sight and slurred speech until it fades.
-wolfmed-treatment-step-wolfmed-concussion-wound-1 = There is no treatment. It fades on its own.
+# Forge-Change: surgical medicines
+wolfmed-treatment-step-wolfmed-concussion-wound-1 = Cerebrin speeds the recovery. Without it a concussion fades on its own.
 wolfmed-treatment-step-wolfmed-concussion-wound-2 = It fades four times faster while the patient sleeps or lies buckled in a medical bed. Put them in one.
 wolfmed-treatment-step-wolfmed-concussion-wound-3 = Check the head for a fracture while you are there.
 wolfmed-treatment-avoid-wolfmed-concussion-wound-1 = Painkillers hide what it hurts and do nothing for the concussion itself.
@@ -272,7 +274,8 @@ wolfmed-treatment-avoid-wolfmed-dislocation-wound-1 = No item sets a joint. A sp
 wolfmed-treatment-short-wolfmed-organ-contusion-wound = A bruised organ under the bruising. The wound and the organ are treated separately.
 wolfmed-treatment-step-wolfmed-organ-contusion-wound-1 = Apply a bruise pack to the chest for the wound itself.
 wolfmed-treatment-step-wolfmed-organ-contusion-wound-2 = Read the organ's condition on the organs tab.
-wolfmed-treatment-step-wolfmed-organ-contusion-wound-3 = Restore the organ with its own surgery. A bruise pack does nothing for what is under the ribs.
+# Forge-Change: surgical medicines
+wolfmed-treatment-step-wolfmed-organ-contusion-wound-3 = Restore the organ with its own surgery. A bruise pack does nothing for what is under the ribs. Organostat brings it to half without one.
 
 # W4 burns --------------------------------------------------------------------
 
@@ -301,11 +304,12 @@ wolfmed-treatment-step-wolfmed-internal-burn-wound-3 = Check the heart on the or
 
 # W5 time ---------------------------------------------------------------------
 
-wolfmed-treatment-short-wolfmed-necrosis-wound = Dead tissue. It is permanent, the limb works badly, and it keeps infecting the body toward the chest while it is attached.
-wolfmed-treatment-step-wolfmed-necrosis-wound-1 = Nothing treats it. No reagent, no topical and no surgery brings dead tissue back.
-wolfmed-treatment-step-wolfmed-necrosis-wound-2 = Amputate the part and fit a replacement.
-wolfmed-treatment-step-wolfmed-necrosis-wound-3 = Give spaceacillin for the infection it spreads. Sepsis follows once that reaches the chest or the head.
-wolfmed-treatment-avoid-wolfmed-necrosis-wound-1 = Leaving it attached keeps the infection running. It is the source.
+wolfmed-treatment-short-wolfmed-necrosis-wound = Dead tissue. It does not heal, the part works badly, and it keeps infecting the body toward the chest while it is there.
+wolfmed-treatment-step-wolfmed-necrosis-wound-1 = No reagent and no topical brings dead tissue back. It has to be cut out.
+wolfmed-treatment-step-wolfmed-necrosis-wound-2 = A limb: amputate it and fit a replacement.
+wolfmed-treatment-step-wolfmed-necrosis-wound-3 = The chest or head: open it and do the Remove Necrotic Flesh surgery. It takes a skin graft.
+wolfmed-treatment-step-wolfmed-necrosis-wound-4 = Give spaceacillin for the infection it spreads. Sepsis follows once that reaches the chest or the head.
+wolfmed-treatment-avoid-wolfmed-necrosis-wound-1 = Leaving it in keeps the infection running. It is the source.
 
 # W6 mechanical ---------------------------------------------------------------
 
@@ -409,10 +413,11 @@ wolfmed-treatment-step-cond-infection-septic-2 = Find the source. Sepsis keeps g
 wolfmed-treatment-step-cond-infection-septic-3 = A necrotic limb has to come off. Nothing else stops it feeding the sepsis.
 wolfmed-treatment-avoid-cond-infection-septic-1 = More than about 25 units of spaceacillin is poisonous in its own right. Treat and stop.
 
-wolfmed-treatment-short-cond-necrosis = The tissue here is dead. It is permanent and it keeps infecting the body toward the chest.
-wolfmed-treatment-step-cond-necrosis-1 = Amputate the part and fit a replacement.
-wolfmed-treatment-step-cond-necrosis-2 = Give spaceacillin for the infection it spreads, and for the sepsis once that reaches the chest.
-wolfmed-treatment-avoid-cond-necrosis-1 = No reagent, topical or surgery brings dead tissue back.
+wolfmed-treatment-short-cond-necrosis = The tissue here is dead. It does not heal and it keeps infecting the body toward the chest.
+wolfmed-treatment-step-cond-necrosis-1 = A limb: amputate it and fit a replacement.
+wolfmed-treatment-step-cond-necrosis-2 = The chest or head: open it and do the Remove Necrotic Flesh surgery. It takes a skin graft.
+wolfmed-treatment-step-cond-necrosis-3 = Give spaceacillin for the infection it spreads, and for the sepsis once that reaches the chest.
+wolfmed-treatment-avoid-cond-necrosis-1 = No reagent or topical brings dead tissue back.
 
 wolfmed-treatment-short-cond-necrosis-risk = Circulation here is failing. The part dies if nothing changes.
 wolfmed-treatment-step-cond-necrosis-risk-1 = A tourniquet is a ten-minute clock. Suture what is under it, or use the Loosen tourniquet verb and accept the bleeding.

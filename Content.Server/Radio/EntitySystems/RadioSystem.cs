@@ -89,6 +89,13 @@ public sealed partial class RadioSystem : EntitySystem
 
     private void OnIntrinsicReceive(EntityUid uid, IntrinsicRadioReceiverComponent component, ref RadioReceiveEvent args)
     {
+        /// Forge-Change-Start: a synthetic with ears hears its headset, so its built-in radio stays quiet on the same channel
+        if (TryComp(uid, out WearingHeadsetComponent? worn)
+            && TryComp(worn.Headset, out ActiveRadioComponent? headsetRadio)
+            && (headsetRadio.ReceiveAllChannels || headsetRadio.Channels.Contains(args.Channel.ID)))
+            return;
+        /// Forge-Change-End
+
         if (TryComp(uid, out ActorComponent? actor))
         {
             // Einstein Engines - Languages begin
@@ -108,7 +115,7 @@ public sealed partial class RadioSystem : EntitySystem
             // Use the speaker's voice (MessageSource), not the listener's own — Forge-Change
             if(!isOwnAudioRelay && radioTtsEnabled && TryComp<TTSComponent>(args.MessageSource, out var tts) && !string.IsNullOrWhiteSpace(tts.VoicePrototypeId))
             {
-                _tts.OnlyPlayerTTS(uid, args.OriginalChatMsg.Message, tts.VoicePrototypeId, actor.PlayerSession, true, args.Language, isRadio: true);
+                _tts.OnlyPlayerTTS(uid, args.OriginalChatMsg.Message, tts.VoicePrototypeId, actor.PlayerSession, true, args.Language, isRadio: true, speaker: args.MessageSource);
             }
             // Forge-Change-End
 

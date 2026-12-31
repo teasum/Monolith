@@ -392,7 +392,7 @@ public sealed partial class WFRoundSetupLobbyTest
         var state = await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.Create)
         {
             Scenario = WFRoundScenario.Ship,
-            Vessel = "Guppy",
+            Vessel = "Noble", // Forge-Change: Forge has no Guppy hull
         });
         var lobbyId = OwnLobby(state).Id;
         Assert.That(OwnLobby(state).Vessel, Is.Null, "Creation cannot select a ship or imply purchase consent.");
@@ -464,7 +464,7 @@ public sealed partial class WFRoundSetupLobbyTest
                 var host = server.EntMan.SpawnEntity(null, MapCoordinates.Nullspace);
                 server.EntMan.AddComponent<StationSectorServiceHostComponent>(host);
             }
-            vessel = server.System<WFShipScenarioSystem>().GetVessels().Single(entry => entry.Id == "Guppy");
+            vessel = server.System<WFShipScenarioSystem>().GetVessels().Single(entry => entry.Id == "Noble"); // Forge-Change: Forge has no Guppy hull
         });
         await pair.RunTicksSync(2);
         await server.WaitPost(() => preferences.SetProfile(player.UserId, slot,
@@ -615,7 +615,16 @@ public sealed partial class WFRoundSetupLobbyTest
         {
             LobbyId = id, Job = "Contractor", RoleName = "Engineer", Capacity = 2,
         });
-        await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.SelectVessel) { LobbyId = id, Vessel = "Guppy" });
+        // Forge-Change-Start: the Noble costs more than a fresh character has
+        var preferences = pair.Server.ResolveDependency<IServerPreferencesManager>();
+        var user = pair.Player!.UserId;
+        var saved = preferences.GetPreferences(user);
+        var slot = saved.SelectedCharacterIndex;
+        var original = (HumanoidCharacterProfile) saved.Characters[slot];
+        await pair.Server.WaitPost(() => preferences.SetProfile(user, slot,
+            original.WithoutAllTraitPreferences().WithBankBalance(200000)).Wait());
+        // Forge-Change-End
+        await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.SelectVessel) { LobbyId = id, Vessel = "Noble" }); // Forge-Change: Forge has no Guppy hull
         state = await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.ConfirmJoin) { LobbyId = id });
         Assert.That(OwnLobby(state).Members.Single().Ready, Is.True);
         state = await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.SelectShipStart)
@@ -659,6 +668,7 @@ public sealed partial class WFRoundSetupLobbyTest
         Assert.That(OwnLobby(state).Scenario, Is.EqualTo(WFRoundScenario.Ship));
         Assert.That(OwnLobby(state).Vessel, Is.Null);
         await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.Leave) { LobbyId = id });
+        await pair.Server.WaitPost(() => preferences.SetProfile(user, slot, original).Wait()); // Forge-Change
         await pair.Server.WaitPost(() => pair.Server.CfgMan.SetCVar(PlanetCVars.PlanetNetworks, enabled));
         await pair.CleanReturnAsync();
     }
@@ -1041,7 +1051,7 @@ public sealed partial class WFRoundSetupLobbyTest
             Assert.That(OwnLobby(state).Members.Single().RoleId, Is.EqualTo(medic.Id));
             state = await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.ChangeScenario) { LobbyId = id, Scenario = WFRoundScenario.Crashlanded });
             var crew = OwnLobby(state);
-            Assert.That(crew.Roles.Select(role => role.Job), Is.EquivalentTo(new[] { "Contractor", "StationEngineer" }));
+            Assert.That(crew.Roles.Select(role => role.Job), Is.EquivalentTo(new[] { "Contractor" })); // Forge-Change: a crash takes contractors only
             Assert.That(crew.Members.Single().Job, Is.Null);
             Assert.That(crew.Members.Single().RoleId, Is.Null);
             Assert.That(crew.Members.Single().Station, Is.Null);
@@ -1236,7 +1246,7 @@ public sealed partial class WFRoundSetupLobbyTest
                 var host = server.EntMan.SpawnEntity(null, MapCoordinates.Nullspace);
                 server.EntMan.AddComponent<StationSectorServiceHostComponent>(host);
             }
-            vessel = server.System<WFShipScenarioSystem>().GetVessels().Single(entry => entry.Id == "Guppy");
+            vessel = server.System<WFShipScenarioSystem>().GetVessels().Single(entry => entry.Id == "Noble"); // Forge-Change: Forge has no Guppy hull
         });
         await pair.RunTicksSync(2);
         await server.WaitPost(() => preferences.SetProfile(player.UserId, slot,

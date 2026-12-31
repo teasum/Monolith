@@ -25,7 +25,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </summary>
 [TestFixture]
 [TestOf(typeof(AutodocSystem))]
-public sealed class PodBloodTest : GameTest
+public sealed class PodBloodTest : WolfmedGameTest
 {
     public override PoolSettings PoolSettings => PsDisconnected;
 
@@ -36,7 +36,7 @@ public sealed class PodBloodTest : GameTest
   parent: WFMachineAutodoc
   suffix: test blood
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0
@@ -58,7 +58,7 @@ public sealed class PodBloodTest : GameTest
     /// <summary>A pod holding a human bled to <paramref name="blood"/>, their own regeneration off, and optionally a stack.</summary>
     private async Task<(Entity<AutodocComponent> Pod, EntityUid Body, EntityUid? Pack)> PodWith(float blood, int packs)
     {
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         Entity<AutodocComponent> pod = default;
         EntityUid body = default;
         EntityUid? pack = null;
@@ -150,7 +150,9 @@ public sealed class PodBloodTest : GameTest
                 Assert.That(level, Is.EqualTo(0.95f).Within(0.005f), "the pod did not stop at its target.");
                 Assert.That(spent, Is.EqualTo(given).Within(0.5f), "the packs spent do not match the blood given.");
                 Assert.That(Autodoc.BloodRunning(pod), Is.False);
-                Assert.That(Readout(pod)?.Reservoir.Any(row => row.Name.Contains("blood pack")), Is.True,
+                // The localized entity name: the fork runs ru-RU.
+                var packName = SEntMan.GetComponent<MetaDataComponent>(pack!.Value).EntityName;
+                Assert.That(Readout(pod)?.Reservoir.Any(row => row.Name.Contains(packName)), Is.True,
                     "the readout does not name what the blood slot holds.");
             });
         });

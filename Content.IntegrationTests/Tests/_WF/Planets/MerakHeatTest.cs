@@ -58,6 +58,7 @@ public sealed class MerakHeatTest
             for (var i = 0; i < Mobs.Length; i++)
             {
                 var grid = testMaps[i].Grid;
+                em.EnsureComponent<Content.Server._Mono.Cleanup.CleanupImmuneComponent>(grid.Owner); // Forge-Change: prevent grid cleanup during 10-minute heat run
                 for (var x = -1; x <= 1; x++)
                 for (var y = -1; y <= 1; y++)
                     maps.SetTile(grid.Owner, grid.Comp, new Vector2i(x, y), plating);
@@ -66,7 +67,11 @@ public sealed class MerakHeatTest
                 for (var gas = 0; gas < Atmospherics.TotalNumberOfGases; gas++)
                     mix.AdjustMoles(gas, air.GetMoles(gas));
                 atmos.SetMapAtmosphere(testMaps[i].MapUid, false, mix);
-                mobs.Add(em.SpawnEntity(Mobs[i], new EntityCoordinates(grid.Owner, 0.5f, 0.5f)));
+                var mob = em.SpawnEntity(Mobs[i], new EntityCoordinates(grid.Owner, 0.5f, 0.5f));
+                // Keep wildlife on its test grid for the full heat exposure.
+                if (em.TryGetComponent<Content.Server.NPC.HTN.HTNComponent>(mob, out var htn))
+                    htn.Enabled = false;
+                mobs.Add(mob);
             }
         });
 

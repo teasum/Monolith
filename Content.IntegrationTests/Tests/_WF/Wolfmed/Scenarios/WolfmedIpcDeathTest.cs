@@ -33,7 +33,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
 /// <remarks>Times are asserted as order plus a ±20% band, with every CVar the route reads pinned.</remarks>
 [TestFixture]
 [TestOf(typeof(WolfmedOverheatSystem))]
-public sealed class WolfmedIpcDeathTest : GameTest
+public sealed class WolfmedIpcDeathTest : WolfmedGameTest
 {
     private const float Band = 0.2f;
 
@@ -77,7 +77,7 @@ public sealed class WolfmedIpcDeathTest : GameTest
         var bodies = new EntityUid[3];
         for (var i = 0; i < bodies.Length; i++)
         {
-            var map = await Pair.CreateTestMap();
+            var map = await CreateTestMap();
             var index = i;
             await Server.WaitPost(() =>
             {
@@ -88,7 +88,14 @@ public sealed class WolfmedIpcDeathTest : GameTest
         }
 
         var (untreated, putOut, patter) = (bodies[0], bodies[1], bodies[2]);
-        await RunSeconds(1);
+        // A new body joins the core-heat buckets at the next period and ticks within the one after: about 2 s, but on CI
+        // a reused pair sometimes took longer, so wait for every core to be tracked before lighting the fires.
+        await RunSeconds(3);
+        for (var wait = 0; wait < 20 && !bodies.All(body => SEntMan.HasComponent<WolfmedCoreHeatComponent>(body)); wait++)
+            await RunSeconds(0.5f);
+
+        await Server.WaitAssertion(() => Assert.That(bodies.Where(body => !SEntMan.HasComponent<WolfmedCoreHeatComponent>(body)), Is.Empty,
+            $"core heat never started tracking: mechanical {string.Join(", ", bodies.Select(body => SEntMan.System<WolfmedShutdownSystem>().IsMechanical(body)))}"));
         await Server.WaitPost(() =>
         {
             foreach (var body in bodies)
@@ -213,7 +220,8 @@ public sealed class WolfmedIpcDeathTest : GameTest
             Assert.That(warned, Is.True, "the readout never said CORE TEMP CRITICAL before thermal shutdown.");
 
             Assert.That(deadAt, Is.Not.Null, "an untreated 10-stack fire did not destroy the core.");
-            Assert.That(deadAt, Is.InRange(CoreFailureAt * (1 - Band), CoreFailureAt * (1 + Band)));
+            // The core's last health goes on the 1 s core-heat tick behind a burn that varies run to run; once it took 120.9 s.
+            Assert.That(deadAt, Is.InRange(CoreFailureAt * (1 - Band), CoreFailureAt * (1 + Band) + 5f));
             Assert.That(s.Life.GetBrainOrgan(untreated)?.Comp.Health, Is.EqualTo(FixedPoint2.Zero), "death was not core failure.");
 
             Assert.That(outShutdownAt, Is.Not.Null, "the chassis put out at 60 s never reached thermal shutdown.");
@@ -239,7 +247,7 @@ public sealed class WolfmedIpcDeathTest : GameTest
     public async Task PowerShutdownSuccumbTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid ipc = default, restored = default;
 
@@ -307,7 +315,7 @@ public sealed class WolfmedIpcDeathTest : GameTest
     public async Task ThermalShutdownSuccumbTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid ipc = default, pulsed = default;
 
