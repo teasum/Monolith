@@ -1,21 +1,26 @@
 - type: accessLevel
   id: TechnicLogisticTierLow
   name: id-card-access-level-company-tier-low
+
 - type: accessLevel
   id: TechnicLogisticTierMedium
   name: id-card-access-level-company-tier-medium
+
 - type: accessLevel
   id: TechnicLogisticTierHigh
   name: id-card-access-level-company-tier-high
+
 - type: accessGroup
   id: TechnicLogisticTierLow
   tags:
   - TechnicLogisticTierLow
+
 - type: accessGroup
   id: TechnicLogisticTierMedium
   tags:
   - TechnicLogisticTierLow
   - TechnicLogisticTierMedium
+
 - type: accessGroup
   id: TechnicLogisticTierHigh
   tags:

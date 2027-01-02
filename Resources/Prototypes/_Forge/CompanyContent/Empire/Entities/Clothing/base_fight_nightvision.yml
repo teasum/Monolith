@@ -13,6 +13,7 @@
     phosphorColor: "#e8c733"
     lightingColor: "#ffffffca"
     amplification: 1.2
+
 - type: entity
   id: ClothingNightVision4Empire
   abstract: true

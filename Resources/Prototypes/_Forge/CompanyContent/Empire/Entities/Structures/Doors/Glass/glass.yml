@@ -5,6 +5,7 @@
   components:
   - type: Sprite
     sprite: _Forge/Structures/Doors/Airlocks/Glass/empire-base.rsi
+
 - type: entity
   parent: AirlockGlass
   id: AirlockGlassEmpire
@@ -15,6 +16,7 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsEmpire ]
+
 - type: entity
   parent: AirlockGlass
   id: AirlockGlassEmpireOfficer
@@ -25,6 +27,7 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsEmpireOfficer ]
+
 - type: entity
   parent: AirlockGlass
   id: AirlockGlassEmpireInquisitor
@@ -35,6 +38,7 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsEmpireInqusitor ]
+
 - type: entity
   parent: AirlockGlass
   id: AirlockGlassEmpireCommander
@@ -45,6 +49,7 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsEmpireCommander ]
+
 - type: entity
   parent: AirlockGlass
   id: AirlockGlassEmpireDiplomacy

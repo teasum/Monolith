@@ -9,6 +9,7 @@
     - VGTurret
   - type: TurretCommandLink
     faction: VG
+
 - type: entity
   parent: [BaseWeaponShotgunTurret, WeaponTurretVGBase]
   id: WeaponTurretVGShotgun
@@ -18,6 +19,7 @@
     deconstructionTarget: null
     graph: WeaponTurretVGShotgunPackingGraph
     node: WeaponTurretVGShotgunPacked
+
 - type: entity
   parent: [BaseWeaponSniperTurret, WeaponTurretVGBase]
   id: WeaponTurretVGSniper
@@ -27,6 +29,7 @@
     deconstructionTarget: null
     graph: WeaponTurretVGSniperPackingGraph
     node: WeaponTurretVGSniperPacked
+
 - type: entity
   parent: [BaseWeaponMachinegunTurret, WeaponTurretVGBase]
   id: WeaponTurretVGMachinegun

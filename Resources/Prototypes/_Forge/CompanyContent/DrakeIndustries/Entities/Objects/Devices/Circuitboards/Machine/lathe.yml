@@ -15,6 +15,7 @@
       Steel: 5
       Glass: 5
       Gold: 2
+
 - type: entity
   parent: BaseMachineCircuitboard
   id: DrakeScrapProcessorMachineCircuitboard
@@ -31,6 +32,7 @@
       Steel: 5
       Glass: 5
       Plasma: 2
+
 - type: entity
   parent: DrakeMachineBoard2x2Base
   id: DrakeUraniumCentrifugeMachineCircuitboard

@@ -9,6 +9,7 @@
     accent: "#d08838"
   - type: AccessReader
     access: [["RenegateOfficer"]]
+
 - type: entity
   parent: ComputerTurretCommandRenegate
   id: ComputerTurretCommandRenegateShuttle

@@ -5,6 +5,7 @@
   categories:
   - Circuitry
   - Turrets
+
 - type: latheRecipe
   id: WeaponTurretTraumaPacked
   result: WeaponTurretTraumaPacked
@@ -15,6 +16,7 @@
     Steel: 2000
     Glass: 500
     Plastic: 500
+
 - type: latheRecipe
   id: WeaponTurretTraumaShotgunPacked
   result: WeaponTurretTraumaShotgunPacked
@@ -25,6 +27,7 @@
     Steel: 2000
     Glass: 500
     Plastic: 500
+
 - type: latheRecipe
   id: WeaponTurretTraumaSniperPacked
   result: WeaponTurretTraumaSniperPacked
@@ -35,6 +38,7 @@
     Steel: 2000
     Glass: 500
     Plastic: 500
+
 - type: latheRecipe
   id: WeaponTurretTraumaMachinegunPacked
   result: WeaponTurretNTMachinegunPacked

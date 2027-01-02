@@ -1,21 +1,26 @@
 - type: accessLevel
   id: UniversalStatesOfAmericaTierLow
   name: id-card-access-level-company-tier-low
+
 - type: accessLevel
   id: UniversalStatesOfAmericaTierMedium
   name: id-card-access-level-company-tier-medium
+
 - type: accessLevel
   id: UniversalStatesOfAmericaTierHigh
   name: id-card-access-level-company-tier-high
+
 - type: accessGroup
   id: UniversalStatesOfAmericaTierLow
   tags:
   - UniversalStatesOfAmericaTierLow
+
 - type: accessGroup
   id: UniversalStatesOfAmericaTierMedium
   tags:
   - UniversalStatesOfAmericaTierLow
   - UniversalStatesOfAmericaTierMedium
+
 - type: accessGroup
   id: UniversalStatesOfAmericaTierHigh
   tags:

@@ -50,6 +50,7 @@
     Plastic: 400
     Plasma: 3000
     
+
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
   id: EnergyShield
@@ -125,6 +126,7 @@
     UraniumDepleted: 100
     UraniumFissile: 100 
     
+
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
   id: WeaponLauncherMPSSM
@@ -177,6 +179,7 @@
     UraniumDepleted: 1000
     UraniumFissile: 200 
  
+
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
   id: WeaponLauncherMk348

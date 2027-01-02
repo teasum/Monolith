@@ -85,8 +85,10 @@
       canWideSwing: true
       reflectProb: .1
       lightEnabled: false
+
 - type: Tag
   id: AstraCardinalSabre
+
 - type: entity
   parent: [ClothingBeltBase, ClothingSlotBase]
   id: AstraCardinalSheath
@@ -116,6 +118,7 @@
           tags:
           - AstraCardinalSabre
   - type: Appearance
+
 - type: entity
   id: AstraCardinalSheathFilled
   parent: AstraCardinalSheath

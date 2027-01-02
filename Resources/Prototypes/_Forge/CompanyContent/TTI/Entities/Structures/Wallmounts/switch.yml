@@ -5,6 +5,7 @@
   components:
   - type: AccessReader
     access: [["Trauma"]]
+
 - type: entity
   id: LockableButtonTraumaCommand
   suffix: TTI, Command

@@ -11,6 +11,7 @@
       state: green
     - sprite: _Forge/Structures/Decoration/banner.rsi
       state: banner_empire
+
 - type: entity
   id: ForgeSpawnPointArbiter
   parent: ForgeSpawnPointPraefect
@@ -18,6 +19,7 @@
   components:
   - type: SpawnPoint
     job_id: Arbiter
+
 - type: entity
   id: ForgeSpawnPointCardinal
   parent: ForgeSpawnPointPraefect
@@ -25,6 +27,7 @@
   components:
   - type: SpawnPoint
     job_id: Cardinal
+
 - type: entity
   id: ForgeSpawnPointInquisitor
   parent: ForgeSpawnPointPraefect
@@ -32,6 +35,7 @@
   components:
   - type: SpawnPoint
     job_id: Inquisitor
+
 - type: entity
   id: ForgeSpawnPointPraetorian
   parent: ForgeSpawnPointPraefect
@@ -39,6 +43,7 @@
   components:
   - type: SpawnPoint
     job_id: Praetorian
+
 - type: entity
   id: ForgeSpawnPointTessarian
   parent: ForgeSpawnPointPraefect
@@ -46,6 +51,7 @@
   components:
   - type: SpawnPoint
     job_id: Tessarian
+
 - type: entity
   id: ForgeSpawnPointAuxilia
   parent: ForgeSpawnPointPraefect
@@ -53,6 +59,7 @@
   components:
   - type: SpawnPoint
     job_id: Auxilia
+
 - type: entity
   id: ForgeSpawnPointNeophyte
   parent: ForgeSpawnPointPraefect

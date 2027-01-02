@@ -33,6 +33,7 @@
     Plastic: 200
     Durathread: 300
   
+
 - type: latheRecipe
   id: UllmanClothingEyesGooglesUI
   result: ClothingEyesUIGoogles

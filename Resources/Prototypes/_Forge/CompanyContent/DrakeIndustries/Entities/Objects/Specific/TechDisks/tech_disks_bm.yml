@@ -36,6 +36,7 @@
     - JetpackDrakeIndustrial
   - type: StaticPrice
     price: 1000
+
 - type: entity
   parent: [ TechDiskBase, BaseFactionGearOtherFactionT1 ]
   id: TechDiskDrakeIndustriesBroken2
@@ -62,6 +63,7 @@
     - DrakeCentrifugeIridite
   - type: StaticPrice
     price: 1000
+
 - type: entity
   parent: [ TechDiskBase, BaseFactionGearOtherFactionT1 ]
   id: TechDiskDrakeIndustriesBroken3

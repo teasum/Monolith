@@ -11,6 +11,7 @@
     sprite: _Forge/Clothing/Shoes/Boots/magboots-renegade.rsi
   - type: Magboots
     magbootsAlert: MagbootsRenegade
+
 - type: alert
   id: MagbootsRenegade
   icons:

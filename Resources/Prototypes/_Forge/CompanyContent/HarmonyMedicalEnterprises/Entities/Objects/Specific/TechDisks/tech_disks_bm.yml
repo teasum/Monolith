@@ -21,6 +21,7 @@
     - HMEBeret
     - HMELightModsuit
     - HMEHeavyModsuit
+
 - type: entity
   parent: [ TechDiskBase, BaseFactionGearOtherFactionT1 ]
   id: TechDiskHarmonyBroken2

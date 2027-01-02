@@ -7,6 +7,7 @@
     Steel: 500
     Plasteel: 200
     Diamond: 150
+
 - type: latheRecipe
   id: TTIParamedPDA_recipe
   parent: basePDArecipe
@@ -16,6 +17,7 @@
     Steel: 500
     Plasteel: 200
     Plastic: 200
+
 - type: latheRecipe
   id: TTIMedicPDA_recipe
   parent: basePDArecipe
@@ -25,6 +27,7 @@
     Steel: 500
     Plasteel: 200
     Plastic: 200
+
 - type: latheRecipe
   id: TTIDirectorIDCard_recipe
   parent: baseIDrecipe
@@ -32,6 +35,7 @@
   materials:
     Plasteel: 200
     Diamond: 100
+
 - type: latheRecipe
   id: TTIParamedicIDCard_recipe
   parent: baseIDrecipe
@@ -39,6 +43,7 @@
   materials:
     Plasteel: 100
     Plastic: 100
+
 - type: latheRecipe
   id: TTIDoctorIDCard_recipe
   parent: baseIDrecipe
@@ -46,6 +51,7 @@
   materials:
     Plasteel: 100
     Plastic: 100
+
 - type: latheRecipe
   id: ClothingHeadsetDoc_recipe
   parent: baseHeadsetrecipe
@@ -54,6 +60,7 @@
     Steel: 500
     Plastic: 1500
     Diamond: 200
+
 - type: latheRecipe
   id: ClothingHeadsetMdMedical_recipe
   parent: baseHeadsetrecipe
@@ -61,18 +68,21 @@
   materials:
     Steel: 500
     Plastic: 1000
+
 - type: latheRecipe
   id: EncryptionKeyService_recipe
   parent: baseEncryptionKeyrecipe
   result: EncryptionKeyService
   materials:
     Steel: 50
+
 - type: latheRecipe
   id: EncryptionKeyHospital_recipe
   parent: baseEncryptionKeyrecipe
   result: EncryptionKeyHospital
   materials:
     Steel: 50
+
 - type: latheRecipePack
   id: TTIIDStatic
   recipes:
@@ -82,6 +92,7 @@
   - TTIDirectorIDCard_recipe
   - TTIParamedicIDCard_recipe
   - TTIDoctorIDCard_recipe
+
 - type: latheRecipePack
   id: TTIHeadsetStatic
   recipes:

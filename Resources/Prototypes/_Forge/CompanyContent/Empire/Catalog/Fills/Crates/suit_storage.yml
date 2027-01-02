@@ -13,6 +13,7 @@
         - id: ClothingShoesBootsMagSecurity
   - type: AccessReader
     access: [["Empire"]]
+
 - type: entity
   id: SuitStorageRI14m
   parent: SuitStorageBase
@@ -28,6 +29,7 @@
         - id: ClothingShoesBootsMagSecurity
   - type: AccessReader
     access: [["Empire"]]
+
 - type: entity
   id: SuitStorageRI14i
   parent: SuitStorageBase
@@ -43,6 +45,7 @@
         - id: ClothingShoesBootsMagSecurity
   - type: AccessReader
     access: [["Empire"]]
+
 - type: entity
   id: SuitStorageRI22
   parent: SuitStorageBase
@@ -58,6 +61,7 @@
         - id: ClothingShoesBootsMagSecurity
   - type: AccessReader
     access: [["Empire"]]
+
 - type: entity
   id: SuitStorageInqusitor
   parent: SuitStorageBase
@@ -73,6 +77,7 @@
         - id: ClothingShoesBootsMagSecurity
   - type: AccessReader
     access: [["EmpireInqusitor"]]
+
 - type: entity
   id: SuitStorageCommander
   parent: SuitStorageBase

@@ -1,6 +1,8 @@
 - type: playTimeTracker
   id: NtMedic
+
 - type: playTimeTracker
   id: NtMedicPilot
+
 - type: playTimeTracker
   id: NtMedicGunner

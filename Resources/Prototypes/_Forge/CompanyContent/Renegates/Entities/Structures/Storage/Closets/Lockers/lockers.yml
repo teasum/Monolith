@@ -13,6 +13,7 @@
   - type: StorageFill
     contents:
     - id: ClothingOuterHardsuitRenegateCommander
+
 - type: entity
   id: LockerRenRnd
   parent: [ForgeLockerBaseSecure, LockerSecurity]
@@ -25,6 +26,7 @@
     stateDoorClosed: renegate_rnd_door
   - type: AccessReader
     access: [["RenegateOfficer"]]
+
 - type: entity
   id: LockerRenCom
   parent: [ForgeLockerBaseSecure, LockerSecurity]
@@ -37,6 +39,7 @@
     stateDoorClosed: renegate_idk_door
   - type: AccessReader
     access: [["RenegateOfficer"]]
+
 - type: entity
   id: LockerRenMed
   parent: [ForgeLockerBaseSecure, LockerSecurity]
@@ -49,6 +52,7 @@
     stateDoorClosed: renegate_med_door
   - type: AccessReader
     access: [["Renegate"]]
+
 - type: entity
   id: LockerRenSpec
   parent: [ForgeLockerBaseSecure, LockerSecurity]
@@ -61,6 +65,7 @@
     stateDoorClosed: renegate_salt_door
   - type: AccessReader
     access: [["Renegate"]]
+
 - type: entity
   id: LockerRen
   parent: [ForgeLockerBaseSecure, LockerSecurity]

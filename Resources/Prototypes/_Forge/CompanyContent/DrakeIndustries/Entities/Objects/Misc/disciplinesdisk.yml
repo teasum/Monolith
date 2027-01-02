@@ -19,6 +19,7 @@
   - type: StaticPrice
     price: 1000
     vendPrice: 50000
+
 - type: entity
   id: DisciplinesDiskDrakeIndustriesBrokenTest
   parent: BaseItem

@@ -28,6 +28,7 @@
   - type: Icon
     sprite: _Forge/Objects/Devices/pda.rsi
     state: pda-tti
+
 - type: entity
   parent: BaseTTIPDA
   id: TTIDocPDA
@@ -48,6 +49,7 @@
     attachedToSuit: true # Mono
   - type: PdaBorderColor
     borderColor: "#070707"
+
 - type: entity
   parent: BaseTTIPDA
   id: TTIParamedPDA
@@ -68,6 +70,7 @@
     attachedToSuit: true # Mono
   - type: PdaBorderColor
     borderColor: "#070707"
+
 - type: entity
   parent: BaseTTIPDA
   id: TTIMedicPDA

@@ -14,6 +14,7 @@
     sprite: _Forge/Clothing/Ears/Headsets/headset_renegade.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Ears/Headsets/headset_renegade.rsi
+
 - type: entity
   parent: [ClothingHeadsetAlt, BaseC3Contraband, ContrabandClothing]
   id: ClothingHeadsetRenegadeTech
@@ -30,6 +31,7 @@
     sprite: _Forge/Clothing/Ears/Headsets/headset_renegade.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Ears/Headsets/headset_renegade.rsi
+
 - type: entity
   parent: [ClothingHeadsetAlt, BaseC3Contraband, ContrabandClothing]
   id: ClothingHeadsetRenegadedCom

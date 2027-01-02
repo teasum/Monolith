@@ -5,6 +5,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: emp_neofit
   jobName: forge-job-name-neophyte
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconEmpireAuxilia
@@ -12,6 +13,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: emp_auxil
   jobName: forge-job-name-auxilia
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconEmpirePraetorian
@@ -19,6 +21,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: emp_pretor
   jobName: forge-job-name-praetorian
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconEmpireTessarian
@@ -26,6 +29,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: emp_tes
   jobName: forge-job-name-tessarian
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconEmpireInquisitor
@@ -33,6 +37,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: emp_inq
   jobName: forge-job-name-inquisitor
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconEmpirePraefect
@@ -40,6 +45,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: emp_lord
   jobName: forge-job-name-praefect
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconEmpireCardinal
@@ -47,6 +53,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: emp_astra
   jobName: forge-job-name-cardinal
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconEmpireArbiter
@@ -54,6 +61,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: emp_arbitr
   jobName: forge-job-name-arbiter
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconEmpireApotek
@@ -61,6 +69,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: emp_medic
   jobName: forge-job-name-apotek
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconEmpireTechnican
@@ -68,6 +77,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: emp_tech
   jobName: forge-job-name-technican
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconEmpireSmallInq

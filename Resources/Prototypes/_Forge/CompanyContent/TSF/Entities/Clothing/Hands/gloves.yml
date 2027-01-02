@@ -23,6 +23,7 @@
       collection: Punch
     animation: WeaponArcFist
     mustBeEquippedToUse: true
+
 - type: entity
   parent: [ ClothingHandsButcherable, BaseFactionGearTSFT0 ]
   id: ClothingHandsGlovesTSFMCSO

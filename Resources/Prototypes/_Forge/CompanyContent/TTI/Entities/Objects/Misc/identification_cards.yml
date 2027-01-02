@@ -11,6 +11,7 @@
     - state: iddoc
   - type: PresetIdCard
     job: DirectorOfCare
+
 - type: entity
   parent: IDCardStandard
   id: TTIParamedicIDCard
@@ -24,6 +25,7 @@
     - state: idparamed
   - type: PresetIdCard
     job: MdMedic
+
 - type: entity
   parent: IDCardStandard
   id: TTIDoctorIDCard

@@ -40,6 +40,7 @@
     radius: 2
     energy: 1.5
     color: "#E87B45"
+
 - type: entity
   id: ShieldGeneratorForgeRenegatePrismatic
   parent: ShieldGeneratorFSG470P
@@ -82,6 +83,7 @@
     radius: 2
     energy: 1.5
     color: "#E85BB8"
+
 - type: entity
   id: ShieldGeneratorForgeRenegateCollision
   parent: ShieldGeneratorFSG600C
@@ -124,6 +126,7 @@
     radius: 2
     energy: 1.5
     color: "#9C3D2E"
+
 - type: entity
   id: ShieldGeneratorForgeRenegateSkullDebt
   parent: ShieldGeneratorFSG420

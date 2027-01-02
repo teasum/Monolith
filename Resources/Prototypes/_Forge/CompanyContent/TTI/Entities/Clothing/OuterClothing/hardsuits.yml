@@ -44,6 +44,7 @@
     tags:
     - Hardsuit
     - WhitelistChameleon
+
 - type: entity
   parent: [ForgeClothingOuterHardsuitBase, BaseFactionGearOtherFactionT1, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitTraumaShooter

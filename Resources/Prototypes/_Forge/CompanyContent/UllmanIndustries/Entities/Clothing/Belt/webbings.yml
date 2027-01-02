@@ -13,6 +13,7 @@
     sprite: _Forge/Clothing/Belt/ui_webbing.rsi
   - type: ExplosionResistance
     damageCoefficient: 0.5
+
 - type: entity
   parent: [NFClothingBeltStorageBase, ContentsExplosionResistanceBase]
   id: ClothingBeltWebbingsBigUi

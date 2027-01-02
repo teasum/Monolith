@@ -15,6 +15,7 @@
       steps:
       - tool: Screwing
         doAfter: 14
+
 - type: constructionGraph
   id: WeaponTurretUSSPShotgunPackingGraph
   start: WeaponTurretUSSPShotgunPacked
@@ -32,6 +33,7 @@
       steps:
       - tool: Screwing
         doAfter: 14
+
 - type: constructionGraph
   id: WeaponTurretUSSPSniperPackingGraph
   start: WeaponTurretUSSPSniperPacked
@@ -49,6 +51,7 @@
       steps:
       - tool: Screwing
         doAfter: 14
+
 - type: constructionGraph
   id: WeaponTurretUSSPMachinegunPackingGraph
   start: WeaponTurretUSSPMachinegunPacked

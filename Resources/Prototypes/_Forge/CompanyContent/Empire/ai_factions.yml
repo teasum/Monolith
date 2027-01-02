@@ -10,6 +10,7 @@
   neutral:
   - SimpleNeutral
   defaultHostile: true
+
 - type: npcFaction
   id: EmpireTurret
   friendly:

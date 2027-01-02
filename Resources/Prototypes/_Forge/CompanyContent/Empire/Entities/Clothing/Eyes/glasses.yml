@@ -8,6 +8,7 @@
     sprite: _Forge/Clothing/Eyes/Glasses/blueglasses.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Eyes/Glasses/blueglasses.rsi
+
 - type: entity
   parent: ClothingEyesGlassesSecurity
   id: ClothingEyesGlassesEmpireSunorange

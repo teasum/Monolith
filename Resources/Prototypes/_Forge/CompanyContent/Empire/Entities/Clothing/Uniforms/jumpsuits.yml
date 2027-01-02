@@ -8,6 +8,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/navy_gold.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/navy_gold.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitEmpireTech
@@ -18,6 +19,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_tech.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_tech.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitEmpireSweater
@@ -28,6 +30,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_sweater.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_sweater.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitEmpireInq
@@ -38,6 +41,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/inquisitor.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/inquisitor.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitEmpireInqAlt
@@ -48,6 +52,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/inquisitor_alt.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/inquisitor_alt.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitNeophyte
@@ -58,6 +63,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_neo.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_neo.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitNeophyteAlt
@@ -68,6 +74,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_neo_alt.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_neo_alt.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitAuxilia
@@ -78,6 +85,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_aux.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_aux.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitAuxiliaAlt
@@ -88,6 +96,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_aux_alt.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_aux_alt.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitPraetorian
@@ -98,6 +107,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_pre.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_pre.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitPraetorianAlt
@@ -108,6 +118,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_pre_alt.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_pre_alt.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitTessarian
@@ -118,6 +129,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_tessarian.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_tessarian.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitTessarianAlt
@@ -128,6 +140,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_tes_alt.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_tes_alt.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitLordPreaf
@@ -138,6 +151,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_lord.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_lord.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitLordPreafAlt
@@ -148,6 +162,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_lord_alt.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_lord_alt.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitLordPreafInitialD
@@ -158,6 +173,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_lord_d.rsi
     - type: Clothing
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_lord_d.rsi
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitLordPreafFormal

@@ -5,6 +5,7 @@
   components:
   - type: AccessReader
     access: [["Renegate"]]
+
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsRenegateOfficer

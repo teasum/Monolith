@@ -14,6 +14,7 @@
       layers:
         - state: crypt_renegade
         - state: ren_label
+
 - type: entity
   parent: [EncryptionKey, BaseC3Contraband]
   id: EncryptionKeyRenegadeTech
@@ -31,6 +32,7 @@
       layers:
         - state: crypt_renegade
         - state: techren_label
+
 - type: entity
   parent: [EncryptionKey, BaseC3Contraband]
   id: EncryptionKeyRenegadeCom

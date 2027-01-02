@@ -58,6 +58,7 @@
   - type: Appearance
   - type: StaticPrice
     price: 1500
+
 - type: entity
   name: PaxChry Defensie-12 (12 gauge)
   parent: [ForgeBaseWeaponFrameShotgunWieldable, BaseFactionGearRenegateT2]

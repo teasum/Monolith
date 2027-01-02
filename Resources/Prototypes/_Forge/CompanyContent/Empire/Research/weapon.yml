@@ -15,6 +15,7 @@
   - UniversalMaterialResearchT1
   position: 8, 12
   
+
 - type: technology
   id: EmpireSubsonic
   name: research-technology-empire-subsonic
@@ -87,6 +88,7 @@
   - UniversalMaterialResearchT2
   position: 10, 13
   
+
 - type: technology
   id: EmpireHeavyWeapons
   name: research-technology-empire-heavy-weapons

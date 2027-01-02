@@ -13,6 +13,7 @@
     - id: ClothingMaskGasRenegate
   - type: AccessReader
     access: [["Renegate"]]
+
 - type: entity
   id: SuitStoragecriii200
   parent: SuitStorageBase
@@ -28,6 +29,7 @@
     - id: ClothingMaskGasRenegate
   - type: AccessReader
     access: [["RenegateOfficer"]]
+
 - type: entity
   id: SuitStorageoiii18
   parent: SuitStorageBase
@@ -43,6 +45,7 @@
     - id: ClothingMaskGasRenegate
   - type: AccessReader
     access: [["Renegate"]]
+
 - type: entity
   id: SuitStorageyiv3020
   parent: SuitStorageBase

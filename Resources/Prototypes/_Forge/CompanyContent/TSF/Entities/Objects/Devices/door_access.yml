@@ -5,6 +5,7 @@
   components:
   - type: AccessReader
     access: [["Provost"]]
+
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsProvostOfficer
@@ -12,6 +13,7 @@
   components:
   - type: AccessReader
     access: [["ProvostOfficer"]]
+
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsProvostInspector

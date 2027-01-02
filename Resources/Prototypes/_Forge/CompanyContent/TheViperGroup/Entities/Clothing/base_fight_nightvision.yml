@@ -13,6 +13,7 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 1.2
+
 - type: entity
   id: ClothingNightVision2Viper
   abstract: true
@@ -28,6 +29,7 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 1.2
+
 - type: entity
   id: ClothingNightVision4Viper
   abstract: true

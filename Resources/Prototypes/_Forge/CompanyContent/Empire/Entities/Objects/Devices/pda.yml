@@ -30,6 +30,7 @@
   - type: Icon
     sprite: _Forge/Objects/Devices/pda.rsi
     state: pda
+
 - type: entity
   parent: BaseEmpirePDA
   id: EmpirePDA
@@ -49,6 +50,7 @@
     attachedToSuit: true # Mono
   - type: PdaBorderColor
     borderColor: "#ab7a52"
+
 - type: entity
   parent: BaseEmpirePDA
   id: EmpireGoldPDA
@@ -68,6 +70,7 @@
     attachedToSuit: true # Mono
   - type: PdaBorderColor
     borderColor: "#ab7a52"
+
 - type: entity
   parent: BaseEmpirePDA
   id: EmpireInqPDA
@@ -87,6 +90,7 @@
     attachedToSuit: true # Mono
   - type: PdaBorderColor
     borderColor: "#393545"
+
 - type: entity
   parent: BaseEmpirePDA
   id: EmpireCommanderPDA

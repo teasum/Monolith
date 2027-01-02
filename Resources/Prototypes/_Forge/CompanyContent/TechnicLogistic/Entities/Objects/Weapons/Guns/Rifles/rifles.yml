@@ -66,6 +66,7 @@
     price: 500
   - type: PirateBountyItem
     id: FTechLogisticGuns
+
 - type: entity
   name: Dakota
   parent: [ForgeBaseWeaponRifleAssaultChamber30, BaseC2ContrabandUnredeemable, ForgeBaseWeaponFrameRifleAssaultNanotrasen]
@@ -139,6 +140,7 @@
   - type: Appearance
   - type: PirateBountyItem
     id: FTechLogisticGuns
+
 - type: entity
   name: dagger
   parent: [ForgeBaseWeaponRifleAssaultChamber20, BaseC2ContrabandUnredeemable, ForgeBaseWeaponFrameRifleAssaultCybersun]
@@ -219,6 +221,7 @@
     sprintModifier: 0.95
   - type: PirateBountyItem
     id: FTechLogisticGuns
+
 - type: entity
   name: Cascade
   parent: [BaseWeaponRifleAssaultChamber45, BaseC2ContrabandUnredeemable, ForgeBaseWeaponFrameRifleAssaultCybersun]
@@ -305,6 +308,7 @@
     sprintModifier: 0.90
   - type: PirateBountyItem
     id: FTechLogisticGuns
+
 - type: entity
   name: Union-M1
   parent: [ForgeBaseWeaponRifleAssaultChamber20, BaseC2ContrabandUnredeemable, ForgeBaseWeaponFrameRifleAssaultNanotrasen]
@@ -376,6 +380,7 @@
     sprintModifier: 0.90
   - type: PirateBountyItem
     id: FTechLogisticGuns
+
 - type: entity
   name: Anarchist
   parent: [BaseWeaponRifleAssaultChamber45, BaseC2ContrabandUnredeemable, ForgeBaseWeaponFrameRifleAssaultCybersun]

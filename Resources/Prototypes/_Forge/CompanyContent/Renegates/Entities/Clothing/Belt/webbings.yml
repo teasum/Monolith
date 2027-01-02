@@ -14,6 +14,7 @@
     sprite: _Forge/Clothing/Belt/renegatewebbing.rsi
   - type: ExplosionResistance
     damageCoefficient: 0.5
+
 - type: entity
   parent: [NFClothingBeltStorageBase, ContentsExplosionResistanceBase]
   id: ClothingBeltWebbingsBigRenegate

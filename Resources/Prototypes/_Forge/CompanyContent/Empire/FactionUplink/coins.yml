@@ -32,6 +32,7 @@
     price:
       ImperialMark: 1
   - type: Appearance
+
 - type: entity
   parent: ImperialMark
   id: ImperialMark1
@@ -41,6 +42,7 @@
     state: coin
   - type: Stack
     count: 1
+
 - type: entity
   parent: ImperialMark
   id: ImperialMark5
@@ -50,6 +52,7 @@
     state: coin_2
   - type: Stack
     count: 5
+
 - type: entity
   parent: ImperialMark
   id: ImperialMark25
@@ -59,6 +62,7 @@
     state: coin_3
   - type: Stack
     count: 25
+
 - type: entity
   parent: ImperialMark
   id: ImperialMark50

@@ -7,6 +7,7 @@
       - id: ShipRepairDevice
       - id: WallmountSubstationElectronics
       - id: MetalFoamGrenade
+
 - type: entity
   id: CrateEmpireMaterial
   parent: CrateEmpireStandard

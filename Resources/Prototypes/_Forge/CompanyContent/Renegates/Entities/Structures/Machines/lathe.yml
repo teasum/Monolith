@@ -28,16 +28,19 @@
     - RenegateEquipmentDynamic
     - RenegateAmmoDynamic
     - RenegateVoucherDynamic
+
 - type: entity
   id: ProtolatheRenegate
   parent: Protolathe
   name: renegate protolathe
   suffix: Ренегаты
+
 - type: entity
   id: AutolatheRenegate
   parent: Autolathe
   name: renegate autolathe
   suffix: Ренегаты
+
 - type: entity
   id: RenegateIDPrinter
   parent: BaseLatheLube

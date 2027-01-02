@@ -22,6 +22,7 @@
     - Wolfsnake
   - type: StaticPrice
     vendPrice: 325000
+
 - type: entity
   parent: BaseShipLPCRenewable
   id: ShipVoucherVGLance

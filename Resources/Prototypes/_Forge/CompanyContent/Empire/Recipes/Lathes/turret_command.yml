@@ -8,6 +8,7 @@
     Steel: 2000
     Glass: 500
     Plastic: 500
+
 - type: latheRecipe
   id: WeaponTurretEmpireShotgunPacked
   result: WeaponTurretEmpireShotgunPacked
@@ -18,6 +19,7 @@
     Steel: 2000
     Glass: 500
     Plastic: 500
+
 - type: latheRecipe
   id: WeaponTurretEmpireSniperPacked
   result: WeaponTurretEmpireSniperPacked
@@ -28,6 +30,7 @@
     Steel: 2000
     Glass: 500
     Plastic: 500
+
 - type: latheRecipe
   id: WeaponTurretEmpireMachinegunPacked
   result: WeaponTurretEmpireMachinegunPacked

@@ -15,6 +15,7 @@
     Cloth: 1000
     Durathread: 1000
     
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpsuitERTMedic
@@ -23,6 +24,7 @@
     Cloth: 1000
     Durathread: 1000
     
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpsuitERTMailCarrier
@@ -31,6 +33,7 @@
     Cloth: 1000
     Durathread: 1000
     
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpsuitERTEngineer
@@ -39,6 +42,7 @@
     Cloth: 1000
     Durathread: 1000
     
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpsuitERTChaplain
@@ -47,6 +51,7 @@
     Cloth: 1000
     Durathread: 1000
     
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpsuitERTJanitor
@@ -74,6 +79,7 @@
     Steel: 2000
     Durathread: 1000
     
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingOuterCoatHoSTrench
@@ -84,6 +90,7 @@
     Steel: 3000
     Durathread: 1000
     
+
 - type: latheRecipe
   parent: NFBaseHelmetRecipe
   id: ClothingHeadHelmetJustice
@@ -94,6 +101,7 @@
     Durathread: 500
     Steel: 2000
     
+
 - type: latheRecipe
   parent: NFBaseHelmetRecipe
   id: ClothingHeadHelmetERTJanitor
@@ -109,6 +117,7 @@
   id: ClothingHeadHelmetERTEngineer
   result: ClothingHeadHelmetERTEngineer
     
+
 - type: latheRecipe
   parent: ClothingHeadHelmetERTJanitor
   id: ClothingHeadHelmetERTMailCarrier
@@ -124,21 +133,25 @@
   id: ClothingHeadHelmetERTSecurity
   result: ClothingHeadHelmetERTSecurity
   
+
 - type: latheRecipe
   parent: ForgeUniversalSuitT1CompanyRecipe
   id: ClothingOuterHardsuitSecurityRed
   result: ClothingOuterHardsuitSecurityRed
     
+
 - type: latheRecipe
   parent: ForgeUniversalSuitT2CompanyRecipe
   id: ClothingOuterHardsuitERTSecurity
   result: ClothingOuterHardsuitERTSecurity
     
+
 - type: latheRecipe
   parent: ForgeUniversalLightSuitT3CompanyRecipe
   id: ClothingOuterHardsuitERTMedical
   result: ClothingOuterHardsuitERTMedical
     
+
 - type: latheRecipe
   parent: ForgeHeavyJuggernautT3CompanyRecipe
   id: ClothingOuterHardsuitERTChaplain
@@ -149,6 +162,7 @@
   id: ClothingOuterHardsuitCBURN
   result: ClothingOuterHardsuitCBURN
     
+
 - type: latheRecipe
   parent: MonoHardsuitT2Recipe
   id: ClothingOuterHardsuitERTEngineer
@@ -162,6 +176,7 @@
     Gold: 2000
     UraniumDepleted: 500
   
+
 - type: latheRecipe
   parent: MonoHardsuitT2Recipe
   id: ClothingOuterHardsuitERTJanitor
@@ -175,6 +190,7 @@
     Silver: 3000
     UraniumDepleted: 500
   
+
 - type: latheRecipe
   parent: MonoHardsuitT2Recipe
   id: ClothingOuterHardsuitERTMailCarrier
@@ -188,6 +204,7 @@
     Silver: 3000
     UraniumDepleted: 500
     
+
 - type: latheRecipe
   parent: BaseBackpackERTRecipe 
   id: ClothingBackpackERTSecurity
@@ -198,21 +215,25 @@
   id: ClothingBackpackERTMedical
   result: ClothingBackpackERTMedical
   
+
 - type: latheRecipe
   parent: BaseBackpackERTRecipe 
   id: ClothingBackpackERTChaplain
   result: ClothingBackpackERTChaplain
   
+
 - type: latheRecipe
   parent: BaseBackpackERTRecipe 
   id: ClothingBackpackERTMailCarrier 
   result: ClothingBackpackERTMailCarrier 
   
+
 - type: latheRecipe
   parent: BaseBackpackERTRecipe 
   id: ClothingBackpackERTEngineer
   result: ClothingBackpackERTEngineer
   
+
 - type: latheRecipe
   parent: BaseBackpackERTRecipe 
   id: ClothingBackpackERTJanitor

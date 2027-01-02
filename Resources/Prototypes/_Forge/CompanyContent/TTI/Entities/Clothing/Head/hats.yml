@@ -9,6 +9,7 @@
     sprite: _Forge/Clothing/Head/Hats/tti_beret.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Head/Hats/tti_beret.rsi
+
 - type: entity
   parent: [ClothingHeadBase, BaseFactionGearOtherFactionT1]
   id: ClothingHeadHatTraumaDirectorBeret

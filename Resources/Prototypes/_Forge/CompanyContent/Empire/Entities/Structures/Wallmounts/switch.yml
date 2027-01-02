@@ -5,6 +5,7 @@
   components:
   - type: AccessReader
     access: [["Empire"]]
+
 - type: entity
   id: LockableButtonEmpireOfficer
   suffix: Empire, Officer

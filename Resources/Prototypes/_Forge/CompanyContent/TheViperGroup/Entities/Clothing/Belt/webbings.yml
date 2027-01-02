@@ -12,6 +12,7 @@
     sprite: _Forge/Clothing/Belt/viper_group_webbing.rsi
   - type: ExplosionResistance
     damageCoefficient: 0.5
+
 - type: entity
   parent: [NFClothingBeltStorageBase, ContentsExplosionResistanceBase]
   id: ClothingBeltWebbingsBigViperGroup

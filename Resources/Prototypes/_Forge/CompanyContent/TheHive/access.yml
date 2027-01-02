@@ -1,21 +1,26 @@
 - type: accessLevel
   id: TheHiveTierLow
   name: id-card-access-level-company-tier-low
+
 - type: accessLevel
   id: TheHiveTierMedium
   name: id-card-access-level-company-tier-medium
+
 - type: accessLevel
   id: TheHiveTierHigh
   name: id-card-access-level-company-tier-high
+
 - type: accessGroup
   id: TheHiveTierLow
   tags:
   - TheHiveTierLow
+
 - type: accessGroup
   id: TheHiveTierMedium
   tags:
   - TheHiveTierLow
   - TheHiveTierMedium
+
 - type: accessGroup
   id: TheHiveTierHigh
   tags:

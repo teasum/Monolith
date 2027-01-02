@@ -49,6 +49,7 @@
   - type: ItemActionGrant
     actions:
     - ActionDoubleGravityJump
+
 - type: entity
   id: ActionDoubleGravityJump
   name: Double Jump
@@ -62,8 +63,10 @@
       sprite: Interface/Actions/jump.rsi
       state: icon
     event: !type:GravityJumpEvent {}
+
 - type: Tag
   id: SeniorOfficerSabre
+
 - type: entity
   parent: [ClothingBeltBase, ClothingSlotBase]
   id: SeniorOfficerSheath
@@ -93,6 +96,7 @@
           tags:
           - SeniorOfficerSabre
   - type: Appearance
+
 - type: entity
   id: SeniorOfficerSheathFilled
   parent: SeniorOfficerSheath

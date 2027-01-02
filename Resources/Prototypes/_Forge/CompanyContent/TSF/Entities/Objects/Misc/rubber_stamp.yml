@@ -12,6 +12,7 @@
   - type: Sprite
     sprite: _NF/Objects/Misc/stamps.rsi
     state: stamp-doc
+
 - type: entity
   name: TSF CO's rubber stamp
   parent: RubberStampBase
@@ -26,6 +27,7 @@
   - type: Sprite
     sprite: _NF/Objects/Misc/stamps.rsi
     state: stamp-sheriff
+
 - type: entity
   name: Provost rubber stamp
   parent: RubberStampBase

@@ -16,6 +16,7 @@
     - azimut
   - type: StaticPrice
     vendPrice: 530000
+
 - type: entity
   parent: BaseShipLPCOneUse
   id: ShipVoucherAzimutlate
@@ -34,6 +35,7 @@
     - azimutlate
   - type: StaticPrice
     vendPrice: 520000
+
 - type: entity
   parent: BaseShipLPCOneUse
   id: ShipVoucherGalandec

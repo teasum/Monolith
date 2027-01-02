@@ -82,6 +82,7 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 2
+
 - type: entity
   parent: [BaseClothingModsuitHelmet, ClothingFlightProfileMedium, ClothingNightVision4Normal]
   id: ClothingModsuitHelmetHMEHeavySuit

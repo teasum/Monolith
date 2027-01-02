@@ -9,6 +9,7 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsRenegate ]
+
 - type: entity
   parent: AirlockGlassShuttleSyndicate
   id: AirlockGlassShuttleRenegate

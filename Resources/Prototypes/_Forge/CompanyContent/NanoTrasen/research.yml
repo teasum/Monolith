@@ -260,6 +260,7 @@
   - NanotrasenWeaponT5
   - NanotrasenWeaponT6
   position: 22, 10
+
 - type: technology
   id: ForgeTurretNT
   name: research-technology-forge-turret-nt

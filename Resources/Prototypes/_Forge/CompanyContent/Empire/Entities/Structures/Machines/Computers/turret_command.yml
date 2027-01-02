@@ -9,6 +9,7 @@
     accent: "#e0c878"
   - type: AccessReader
     access: [["EmpireOfficer"]]
+
 - type: entity
   parent: ComputerTurretCommandEmpire
   id: ComputerTurretCommandEmpireShuttle

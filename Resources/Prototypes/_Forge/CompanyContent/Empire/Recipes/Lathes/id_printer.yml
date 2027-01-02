@@ -7,6 +7,7 @@
     Steel: 500
     Plasteel: 200
     Diamond: 150
+
 - type: latheRecipe
   id: EmpireInqPDA_recipe
   parent: basePDArecipe
@@ -16,6 +17,7 @@
     Steel: 500
     Plasteel: 200
     Gold: 200
+
 - type: latheRecipe
   id: EmpireGoldPDA_recipe
   parent: basePDArecipe
@@ -25,6 +27,7 @@
     Steel: 500
     Plasteel: 200
     Gold: 200
+
 - type: latheRecipe
   id: EmpirePDA_recipe
   parent: basePDArecipe
@@ -34,6 +37,7 @@
     Steel: 500
     Plasteel: 200
     Plastic: 200
+
 - type: latheRecipe
   id: EmpireCommanderIDCard_recipe
   parent: baseIDrecipe
@@ -41,6 +45,7 @@
   materials:
     Plasteel: 200
     Diamond: 100
+
 - type: latheRecipe
   id: EmpireInqIDCard_recipe
   parent: baseIDrecipe
@@ -48,6 +53,7 @@
   materials:
     Plasteel: 100
     Gold: 100
+
 - type: latheRecipe
   id: EmpireGoldIDCard_recipe
   parent: baseIDrecipe
@@ -55,6 +61,7 @@
   materials:
     Plasteel: 100
     Gold: 100
+
 - type: latheRecipe
   id: EmpireIDCard_recipe
   parent: baseIDrecipe
@@ -62,6 +69,7 @@
   materials:
     Plasteel: 100
     Plastic: 100
+
 - type: latheRecipe
   id: ClothingHeadsetEmpireCommand_recipe
   parent: baseHeadsetrecipe
@@ -70,6 +78,7 @@
     Steel: 500
     Plastic: 1500
     Diamond: 150
+
 - type: latheRecipe
   id: ClothingHeadsetEmpire_recipe
   parent: baseHeadsetrecipe
@@ -77,6 +86,7 @@
   materials:
     Steel: 500
     Plastic: 500
+
 - type: latheRecipe
   id: EncryptionKeyEmpireCommand_recipe
   parent: baseEncryptionKeyrecipe
@@ -84,12 +94,14 @@
   materials:
     Steel: 100
     Diamond: 50
+
 - type: latheRecipe
   id: EncryptionKeyEmpire_recipe
   parent: baseEncryptionKeyrecipe
   result: EncryptionKeyEmpire
   materials:
     Steel: 500
+
 - type: latheRecipePack
   id: EmpireIDStatic
   recipes:
@@ -101,6 +113,7 @@
   - EmpireInqIDCard_recipe
   - EmpireGoldIDCard_recipe
   - EmpireIDCard_recipe
+
 - type: latheRecipePack
   id: EmpireHeadsetStatic
   recipes:

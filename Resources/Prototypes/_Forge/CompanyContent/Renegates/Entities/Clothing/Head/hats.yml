@@ -9,6 +9,7 @@
     sprite: _Forge/Clothing/Head/Hats/renegateberet.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Head/Hats/renegateberet.rsi
+
 - type: entity
   parent: [ClothingHeadBase, BaseFactionGearRenegateT1]
   id: ClothingHeadRenegatePadHelm
@@ -22,6 +23,7 @@
   - type: HideLayerClothing
     slots:
     - Hair
+
 - type: entity
   parent: [ClothingHeadBase, BaseFactionGearRenegateT1]
   id: ClothingHeadHatRenegatesCatEars

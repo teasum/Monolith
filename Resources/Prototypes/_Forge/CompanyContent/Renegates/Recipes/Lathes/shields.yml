@@ -2,14 +2,17 @@
   parent: BaseGoldCircuitboardRecipe
   id: MachineShieldForgeRenegateHeavyCircuitboard
   result: MachineShieldForgeRenegateHeavyCircuitboard
+
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
   id: MachineShieldForgeRenegatePrismaticCircuitboard
   result: MachineShieldForgeRenegatePrismaticCircuitboard
+
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
   id: MachineShieldForgeRenegateCollisionCircuitboard
   result: MachineShieldForgeRenegateCollisionCircuitboard
+
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
   id: MachineShieldForgeRenegateSkullDebtCircuitboard

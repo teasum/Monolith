@@ -17,6 +17,7 @@
     layers:
     - state: crypt_silver
     - state: emp_label
+
 - type: entity
   parent: EncryptionKey
   id: EncryptionKeyEmpireCommand

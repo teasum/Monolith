@@ -11,10 +11,12 @@
     Silver: 2000
     Gold: 2000
     UraniumFissile: 50 # 100->50
+
 - type: latheRecipe
   parent: ForgeUniversalLightSuitT2CompanyRecipe
   id: ClothingOuterHardsuitTraumaShooter
   result: ClothingOuterHardsuitTraumaShooter
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpsuitATU
@@ -22,6 +24,7 @@
   materials:
     Cloth: 1000
     Durathread: 1000 
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpskirtTAF
@@ -29,6 +32,7 @@
   materials:
     Cloth: 1000
     Durathread: 1000 
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpsuitTraumaBlue
@@ -36,6 +40,7 @@
   materials:
     Cloth: 1000
     Durathread: 1000 
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpskirtTraumaBlue
@@ -43,6 +48,7 @@
   materials:
     Cloth: 1000
     Durathread: 1000 
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpsuitTraumaStandart
@@ -50,6 +56,7 @@
   materials:
     Cloth: 1000
     Durathread: 1000 
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpsuitTraumaDirector
@@ -57,6 +64,7 @@
   materials:
     Cloth: 1000
     Durathread: 1000 
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingOuterArmorBodyTrauma
@@ -67,6 +75,7 @@
     Steel: 3000
     Durathread: 2000
     Silver: 1000 
+
 - type: latheRecipe
   parent: ClothingShoesBootsMagSyndieRogue
   id: ClothingShoesBootsMagTrauma
@@ -75,6 +84,7 @@
   materials:
     Steel: 1000
     Silver: 1500
+
 - type: latheRecipe
   parent: BaseCoatRecipe
   id: ClothingOuterCoatTrauma
@@ -83,6 +93,7 @@
     Cloth: 2000
     Plasteel: 1000
     Durathread: 1000
+
 - type: latheRecipe
   parent: BaseCoatRecipe
   id: ClothingOuterRobeTraumaBomber
@@ -90,6 +101,7 @@
   materials:
     Cloth: 1000
     Durathread: 1000   
+
 - type: latheRecipe
   parent: NFBaseMaskArmoredRecipe
   id: ClothingMaskSterileTrauma
@@ -98,6 +110,7 @@
     Durathread: 3000
     Plastic: 2000
     Steel: 2000
+
 - type: latheRecipe
   parent: NFBaseHelmetRecipe
   id: ClothingHeadHatArmoredTrauma
@@ -107,6 +120,7 @@
     Plasteel: 1000
     Durathread: 1000
     Steel: 3000  
+
 - type: latheRecipe
   parent: NFBaseHelmetRecipe
   id: ClothingHeadHatArmoredTraumaShooter
@@ -116,6 +130,7 @@
     Plasteel: 1000
     Durathread: 1000
     Steel: 3000  
+
 - type: latheRecipe
   parent: BaseNeckClothingRecipe
   id: ClothingNeckCloakTrauma
@@ -123,6 +138,7 @@
   materials:
     Cloth: 1000
     Durathread: 2000
+
 - type: latheRecipe
   parent: BaseNeckClothingRecipe
   id: ClothingNeckMantleTrauma
@@ -130,6 +146,7 @@
   materials:
     Cloth: 1000
     Durathread: 2000
+
 - type: latheRecipe
   parent: BaseHatRecipe
   id: ClothingHeadHatTraumaDirectorBeret
@@ -137,6 +154,7 @@
   materials:
     Cloth: 1000
     Durathread: 1000
+
 - type: latheRecipe
   parent: BaseHatRecipe
   id: ClothingHeadHatTraumaBeret

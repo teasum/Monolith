@@ -39,6 +39,7 @@
       - state: equipped-FEET-sealed
       shoes-vox:
       - state: equipped-FEET-sealed-vox
+
 - type: entity
   parent: ClothingShoesBase
   id: ClothingModsuitBootsHMEHeavySuit

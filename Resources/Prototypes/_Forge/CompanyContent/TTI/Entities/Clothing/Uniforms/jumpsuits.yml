@@ -12,6 +12,7 @@
   - type: SuitSensor
     randomMode: false
     mode: SensorVitals
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearOtherFactionT1]
   id: ClothingUniformJumpsuitTraumaStandart
@@ -26,6 +27,7 @@
   - type: SuitSensor
     randomMode: false
     mode: SensorVitals
+
 - type: entity
   parent: [ClothingUniformBase, BaseFactionGearOtherFactionT1]
   id: ClothingUniformJumpsuitTraumaBlue

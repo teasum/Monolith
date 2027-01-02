@@ -7,6 +7,7 @@
   components:
   - type: Sprite
     sprite: _Forge/Clothing/Neck/Cloaks/Empire/preafect.rsi
+
 - type: entity
   parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakEmpirePreafectOrange
@@ -16,6 +17,7 @@
   components:
   - type: Sprite
     sprite: _Forge/Clothing/Neck/Cloaks/Empire/preafect_o.rsi
+
 - type: entity
   parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakEmpirePreafectViolet
@@ -25,6 +27,7 @@
   components:
   - type: Sprite
     sprite: _Forge/Clothing/Neck/Cloaks/Empire/preafect_v.rsi
+
 - type: entity
   parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakEmpirePreafectDiplomacy
@@ -34,6 +37,7 @@
   components:
   - type: Sprite
     sprite: _Forge/Clothing/Neck/Cloaks/Empire/preafect_d.rsi
+
 - type: entity
   parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakShoulderEmpire
@@ -43,6 +47,7 @@
   components:
   - type: Sprite
     sprite: _Forge/Clothing/Neck/Cloaks/Empire/shoulder_cloak.rsi
+
 - type: entity
   parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakTrenchEmpire
@@ -52,6 +57,7 @@
   components:
   - type: Sprite
     sprite: _Forge/Clothing/Neck/Cloaks/Empire/trench_cloak.rsi
+
 - type: entity
   parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakVulpcaninCloakEmpire

@@ -7,6 +7,7 @@
     prototype: WeaponTurretUSSP
     doAfter: 5
     removeOnInteract: true
+
 - type: entity
   parent: WeaponTurretBasePacked
   id: WeaponTurretUSSPShotgunPacked
@@ -16,6 +17,7 @@
     prototype: WeaponTurretUSSPShotgun
     doAfter: 5
     removeOnInteract: true
+
 - type: entity
   parent: WeaponTurretBasePacked
   id: WeaponTurretUSSPSniperPacked
@@ -25,6 +27,7 @@
     prototype: WeaponTurretUSSPSniper
     doAfter: 5
     removeOnInteract: true
+
 - type: entity
   parent: WeaponTurretBasePacked
   id: WeaponTurretUSSPMachinegunPacked

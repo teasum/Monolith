@@ -11,6 +11,7 @@
         Manipulator: 4
       stackRequirements:
         Glass: 5
+
 - type: entity
   id: TraumaTechFabCircuitboard
   parent: BaseMachineCircuitboard

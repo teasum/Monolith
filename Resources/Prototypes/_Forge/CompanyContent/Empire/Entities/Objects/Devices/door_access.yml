@@ -5,6 +5,7 @@
   components:
   - type: AccessReader
     access: [["Empire"]]
+
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsEmpireOfficer
@@ -12,6 +13,7 @@
   components:
   - type: AccessReader
     access: [["EmpireOfficer"]]
+
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsEmpireInqusitor
@@ -19,6 +21,7 @@
   components:
   - type: AccessReader
     access: [["EmpireInqusitor"]]
+
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsEmpireCommander
@@ -26,6 +29,7 @@
   components:
   - type: AccessReader
     access: [["EmpireCommander"]]
+
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsEmpireDiplomacy

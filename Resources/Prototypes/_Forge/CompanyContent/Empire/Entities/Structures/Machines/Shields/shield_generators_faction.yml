@@ -40,6 +40,7 @@
     radius: 2
     energy: 1.5
     color: "#E8C848"
+
 - type: entity
   id: ShieldGeneratorForgeEmpirePrismatic
   parent: ShieldGeneratorFSG470P
@@ -82,6 +83,7 @@
     radius: 2
     energy: 1.5
     color: "#FFE566"
+
 - type: entity
   id: ShieldGeneratorForgeEmpireCollision
   parent: ShieldGeneratorFSG600C
@@ -123,6 +125,7 @@
     radius: 2
     energy: 1.5
     color: "#E8A832"
+
 - type: entity
   id: ShieldGeneratorForgeEmpireSignum
   parent: ShieldGeneratorFSG420

@@ -26,6 +26,7 @@
     containers:
       ballistic-ammo: !type:Container
         ents: []
+
 - type: entity
   name: KD12Medic
   parent: ForgeBaseWeaponFrameShotgun
@@ -54,6 +55,7 @@
     containers:
       ballistic-ammo: !type:Container
         ents: []
+
 - type: entity
   name: Отбойник
   parent: [BaseItem, ForgeBaseWeaponFrameShotgunWieldable, BaseC2Contraband]
@@ -121,6 +123,7 @@
     sprintModifier: 0.95
   - type: PirateBountyItem
     id: FTechLogisticGuns
+
 - type: entity
   name: Suppressor
   parent: [BaseItem, ForgeBaseWeaponFrameShotgunWieldable, BaseC2Contraband]
@@ -184,6 +187,7 @@
   - type: ClothingSpeedModifier
     walkModifier: 0.95
     sprintModifier: 0.95
+
 - type: entity
   id: WeaponShotgunChimera
   parent: [ ForgeBaseWeaponShotgunChamber50, ForgeBaseWeaponFrameShotgunWieldable ]

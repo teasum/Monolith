@@ -6,6 +6,7 @@
   components:
   - type: SpawnPoint
     job_id: TsfCommandingOfficer
+
 - type: entity
   id: ForgeSpawnPointTsfExecutiveOfficer
   parent: SpawnPointBailiff
@@ -14,6 +15,7 @@
   components:
   - type: SpawnPoint
     job_id: TsfExecutiveOfficer
+
 - type: entity
   id: ForgeSpawnPointTsfSeniorOfficer
   parent: NFSpawnPointSeniorOfficer
@@ -22,6 +24,7 @@
   components:
   - type: SpawnPoint
     job_id: TsfSeniorOfficer
+
 - type: entity
   id: ForgeSpawnPointTsfSeniorAide
   parent: SpawnPointPublicAffairsLiaison
@@ -30,6 +33,7 @@
   components:
   - type: SpawnPoint
     job_id: TsfSeniorAide
+
 - type: entity
   id: ForgeSpawnPointTsfRanger
   parent: SpawnPointDeputy
@@ -38,6 +42,7 @@
   components:
   - type: SpawnPoint
     job_id: TsfRanger
+
 - type: entity
   id: ForgeSpawnPointTsfRecruit
   parent: SpawnPointCadet

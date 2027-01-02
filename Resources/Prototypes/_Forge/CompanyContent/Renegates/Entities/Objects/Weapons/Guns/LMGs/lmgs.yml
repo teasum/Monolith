@@ -78,6 +78,7 @@
   - type: Appearance
   - type: StaticPrice # Mono
     price: 2000
+
 - type: entity
   name: NEK'o Raskolnikov 99-LMG (7.62x51mm)
   parent: [BaseWeaponLightMachineGun, BaseGunWieldable, BaseFactionGearRenegateT3]

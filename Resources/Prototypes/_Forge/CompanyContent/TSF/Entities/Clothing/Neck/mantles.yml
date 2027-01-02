@@ -9,6 +9,7 @@
     sprite: _Forge/Clothing/Neck/mantles/tsf_folded.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Neck/mantles/tsf_folded.rsi
+
 - type: entity
   parent: [ ClothingNeckBase, BaseStorageItem, BaseFactionGearTSFT0 ]
   id: ClothingNeckMantleTSFMCPouches

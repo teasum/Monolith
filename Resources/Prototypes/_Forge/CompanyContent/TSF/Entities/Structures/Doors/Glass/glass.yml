@@ -5,6 +5,7 @@
   components:
   - type: Sprite
     sprite: _Forge/Structures/Doors/Airlocks/Glass/provost.rsi
+
 - type: entity
   parent: AirlockGlassProvost
   id: AirlockGlassProvostLocked
@@ -13,6 +14,7 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsProvost ]
+
 - type: entity
   parent: AirlockGlassProvost
   id: AirlockGlassProvostOfficerLocked
@@ -21,6 +23,7 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsProvostOfficer ]
+
 - type: entity
   parent: AirlockGlassProvost
   id: AirlockGlassProvostInspectorLocked

@@ -20,6 +20,7 @@
       - Dead
     - type: Rattle
       radioChannel: "Hospital"
+
 - type: entity
   parent: BaseSubdermalImplant
   id: TTIPremiumTrackingImplant

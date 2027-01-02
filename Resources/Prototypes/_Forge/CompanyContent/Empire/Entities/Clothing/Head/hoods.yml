@@ -10,6 +10,7 @@
   - type: HideLayerClothing
     slots:
     - Hair
+
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadEmpireInqWBHood

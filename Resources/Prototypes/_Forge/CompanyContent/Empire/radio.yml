@@ -4,6 +4,7 @@
   keycode: 'ы'
   frequency: 1246
   color: "#ab7a52"
+
 - type: radioChannel
   id: EmpireCommand
   name: chat-radio-imperial-command

@@ -29,6 +29,7 @@
     rotateWhilePulling: false
     rotateWhileAnchored: true
     increment: 90
+
 - type: entity
   id: WeaponTurretDrakeApolloMk2Portable
   parent: WeaponLaserTurretApolloPortable

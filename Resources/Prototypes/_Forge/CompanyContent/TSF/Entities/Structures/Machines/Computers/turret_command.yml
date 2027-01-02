@@ -33,6 +33,7 @@
       state: generic_keys
     - map: ["enum.WiresVisualLayers.MaintenancePanel"]
       state: generic_panel_open
+
 - type: entity
   parent: ComputerTurretCommandTSF
   id: ComputerTurretCommandTSFShuttle

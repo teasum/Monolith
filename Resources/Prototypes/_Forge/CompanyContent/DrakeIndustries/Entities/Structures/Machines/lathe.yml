@@ -35,6 +35,7 @@
         - MachineMask
         layer:
         - MachineLayer
+
 - type: entity
   parent: ScrapProcessor
   id: DrakeScrapProcessor
@@ -53,6 +54,7 @@
     timeMultiplier: 0.5
     staticPacks:
     - NFScrapStatic
+
 - type: entity
   parent: [CentrifugeLatheMini, DrakeMachine2x2Base]
   id: DrakeUraniumCentrifuge

@@ -12,6 +12,7 @@
       state: idtsfcom
   - type: PresetIdCard
     job: TsfCommandingOfficer
+
 - type: entity
   parent: BailiffIDCard
   id: TsfExecutiveOfficerIDCard
@@ -26,6 +27,7 @@
       state: idtsfexec
   - type: PresetIdCard
     job: TsfExecutiveOfficer
+
 - type: entity
   parent: SergeantIDCard
   id: TsfSeniorOfficerIDCard
@@ -40,6 +42,7 @@
       state: idtsfsenior
   - type: PresetIdCard
     job: TsfSeniorOfficer
+
 - type: entity
   parent: PublicAffairsIDCard
   id: TsfSeniorAideIDCard
@@ -54,6 +57,7 @@
       state: idnfsdsergeant
   - type: PresetIdCard
     job: TsfSeniorAide
+
 - type: entity
   parent: DeputyIDCard
   id: TsfRangerIDCard
@@ -62,6 +66,7 @@
   components:
   - type: PresetIdCard
     job: TsfRanger
+
 - type: entity
   parent: CadetIDCard
   id: TsfRecruitIDCard

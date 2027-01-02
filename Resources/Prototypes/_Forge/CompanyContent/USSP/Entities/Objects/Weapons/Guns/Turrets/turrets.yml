@@ -9,6 +9,7 @@
     - USSPTurret
   - type: TurretCommandLink
     faction: USSP
+
 - type: entity
   parent: [BaseWeaponShotgunTurret, WeaponTurretUSSPBase]
   id: WeaponTurretUSSPShotgun
@@ -18,6 +19,7 @@
     deconstructionTarget: null
     graph: WeaponTurretUSSPShotgunPackingGraph
     node: WeaponTurretUSSPShotgunPacked
+
 - type: entity
   parent: [BaseWeaponSniperTurret, WeaponTurretUSSPBase]
   id: WeaponTurretUSSPSniper
@@ -27,6 +29,7 @@
     deconstructionTarget: null
     graph: WeaponTurretUSSPSniperPackingGraph
     node: WeaponTurretUSSPSniperPacked
+
 - type: entity
   parent: [BaseWeaponMachinegunTurret, WeaponTurretUSSPBase]
   id: WeaponTurretUSSPMachinegun

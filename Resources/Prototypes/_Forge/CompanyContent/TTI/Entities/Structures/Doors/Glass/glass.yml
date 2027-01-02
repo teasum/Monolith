@@ -8,6 +8,7 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsTrauma ]
+
 - type: entity
   parent: AirlockGlass
   id: AirlockGlassTraumaCommand

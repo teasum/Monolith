@@ -5,6 +5,7 @@
   components:
   - type: AccessReader
     access: [["Trauma"]]
+
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsTraumaCommand

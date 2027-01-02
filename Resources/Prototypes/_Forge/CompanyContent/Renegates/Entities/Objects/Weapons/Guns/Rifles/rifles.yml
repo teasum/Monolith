@@ -64,6 +64,7 @@
   - type: Appearance
   - type: StaticPrice # Mono
     price: 750
+
 - type: entity
   name: NEK'o Gauss Rifle (5.56x45mm)
   parent: [BaseWeaponGaussRifle, BaseFactionGearRenegateT3]
@@ -130,6 +131,7 @@
   - type: Appearance
   - type: StaticPrice # Mono
     price: 1000
+
 - type: entity
   name: NEK'o OAR-308 (7.62x51mm)
   parent: [BaseWeaponRifle, BaseGunWieldable, BaseFactionGearRenegateT3]

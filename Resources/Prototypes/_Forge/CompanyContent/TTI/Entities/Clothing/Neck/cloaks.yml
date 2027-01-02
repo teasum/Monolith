@@ -9,6 +9,7 @@
     sprite: _Forge/Clothing/Neck/Cloaks/tti_commander.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Neck/Cloaks/tti_commander.rsi
+
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckCloakTTIParamedic
@@ -35,6 +36,7 @@
   - type: StaticPrice
     price: 200
     vendPrice: 6000
+
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckCloakTTIParamedicAlt

@@ -41,6 +41,7 @@
     radius: 2
     energy: 1.5
     color: "#8B6CB8"
+
 - type: entity
   id: ShieldGeneratorForgeUllmanPrismatic
   parent: ShieldGeneratorFSG470P
@@ -84,6 +85,7 @@
     radius: 2
     energy: 1.5
     color: "#D4B8F0"
+
 - type: entity
   id: ShieldGeneratorForgeUllmanCollision
   parent: ShieldGeneratorFSG600C
@@ -127,6 +129,7 @@
     radius: 2
     energy: 1.5
     color: "#5A3D7A"
+
 - type: entity
   id: ShieldGeneratorForgeUllmanLockbox
   parent: ShieldGeneratorFSG470P

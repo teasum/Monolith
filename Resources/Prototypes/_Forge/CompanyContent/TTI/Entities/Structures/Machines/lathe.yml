@@ -43,6 +43,7 @@
     - TranslatorImplanters # Language
   - type: Machine
     board: TraumaTechFabCircuitboard
+
 - type: entity
   id: TTIIDPrinter
   parent: BaseLatheLube

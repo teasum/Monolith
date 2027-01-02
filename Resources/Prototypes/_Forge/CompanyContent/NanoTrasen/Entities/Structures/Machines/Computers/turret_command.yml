@@ -9,6 +9,7 @@
     accent: "#5090c8"
   - type: AccessReader
     access: [["TurretCommandNT"]]
+
 - type: entity
   parent: ComputerTurretCommandNT
   id: ComputerTurretCommandNTShuttle

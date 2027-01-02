@@ -15,5 +15,6 @@
     - ImperialMark
     balance:
       ImperialMark: 0
+
 - type: Tag
   id: FactionStaticUplinkImperial

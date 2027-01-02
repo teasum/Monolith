@@ -16,6 +16,7 @@
     - Germes
   - type: StaticPrice
     vendPrice: 180000
+
 - type: entity
   parent: BaseShipLPCOneUse
   id: ShipVoucherFortress
@@ -34,6 +35,7 @@
     - Fortress
   - type: StaticPrice
     vendPrice: 380000
+
 - type: entity
   parent: BaseShipLPCOneUse
   id: ShipVoucherTerit
@@ -52,6 +54,7 @@
     - Terit
   - type: StaticPrice
     vendPrice: 540000
+
 - type: entity
   parent: BaseShipLPCOneUse
   id: ShipVoucherMirko

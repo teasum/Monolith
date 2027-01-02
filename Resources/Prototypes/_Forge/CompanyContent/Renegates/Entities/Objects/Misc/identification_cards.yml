@@ -11,6 +11,7 @@
     - state: idrenbaron
   - type: PresetIdCard
     job: Baron
+
 - type: entity
   parent: IDCardStandard
   id: RenegateDraftsmanIDCard
@@ -24,6 +25,7 @@
     - state: idrendraftsman
   - type: PresetIdCard
     job: Draftsman
+
 - type: entity
   parent: IDCardStandard
   id: RenegateOverseerIDCard
@@ -37,6 +39,7 @@
     - state: idrenoverseer
   - type: PresetIdCard
     job: Overseer
+
 - type: entity
   parent: IDCardStandard
   id: RenegateQuackIDCard
@@ -50,6 +53,7 @@
     - state: idrenquack
   - type: PresetIdCard
     job: Quack
+
 - type: entity
   parent: IDCardStandard
   id: RenegateForemanIDCard
@@ -63,6 +67,7 @@
     - state: idrenforeman
   - type: PresetIdCard
     job: Foreman
+
 - type: entity
   parent: IDCardStandard
   id: RenegateFlunkyIDCard

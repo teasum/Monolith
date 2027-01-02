@@ -62,6 +62,7 @@
     walkModifier: 1 # 0.7->0.1
     sprintModifier: 0.95 # 0.6->0.95
   - type: AmmoCounter
+
 - type: entity
   name:  SKR-WS MAR-24 "Seraphim" (5.56x45mm)
   parent: [BaseWeaponRifle, BaseFactionGearImperialT2]
@@ -130,6 +131,7 @@
     sprite: _Mono/Objects/Weapons/Guns/Rifles/v78_inhands_32x.rsi
   - type: StaticPrice
     price: 2000
+
 - type: entity
   name: SKR-WS AAR-36 "Song" (5.56x45mm)
   parent: [BaseWeaponRifle, BaseFactionGearImperialT2]

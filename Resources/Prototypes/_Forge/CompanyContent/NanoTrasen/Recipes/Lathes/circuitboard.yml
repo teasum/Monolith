@@ -8,36 +8,43 @@
   id: ArtistCircuitBoard
   result: ArtistCircuitBoard
   
+
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
   id: NutimovCircuitBoard
   result: NutimovCircuitBoard
   
+
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
   id: PaladinCircuitBoard
   result: PaladinCircuitBoard
   
+
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
   id: NTDefaultCircuitBoard
   result: NTDefaultCircuitBoard
   
+
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
   id: OverlordCircuitBoard
   result: OverlordCircuitBoard
   
+
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
   id: CommandmentCircuitBoard
   result: CommandmentCircuitBoard
   
+
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
   id: LiveLetLiveCircuitBoard
   result: LiveLetLiveCircuitBoard
   
+
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
   id: AsimovCircuitBoard
@@ -48,6 +55,7 @@
   id: CorporateCircuitBoard
   result: CorporateCircuitBoard
   
+
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
   id: StationAiUploadCircuitboard

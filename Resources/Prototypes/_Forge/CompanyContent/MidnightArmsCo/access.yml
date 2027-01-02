@@ -1,21 +1,26 @@
 - type: accessLevel
   id: MidnightArmsCoTierLow
   name: id-card-access-level-company-tier-low
+
 - type: accessLevel
   id: MidnightArmsCoTierMedium
   name: id-card-access-level-company-tier-medium
+
 - type: accessLevel
   id: MidnightArmsCoTierHigh
   name: id-card-access-level-company-tier-high
+
 - type: accessGroup
   id: MidnightArmsCoTierLow
   tags:
   - MidnightArmsCoTierLow
+
 - type: accessGroup
   id: MidnightArmsCoTierMedium
   tags:
   - MidnightArmsCoTierLow
   - MidnightArmsCoTierMedium
+
 - type: accessGroup
   id: MidnightArmsCoTierHigh
   tags:

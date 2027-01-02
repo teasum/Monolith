@@ -93,6 +93,7 @@
     walkModifier: 0.92
     sprintModifier: 0.92
   
+
 # TSFMC M86 Mk.3(R) hardsuit
 - type: entity
   parent: [ClothingOuterHardsuitBase, BaseFactionGearTSFT2, ClothingFlightProfileMedium]

@@ -7,6 +7,7 @@
     Steel: 500
     Plasteel: 200
     Diamond: 150
+
 - type: latheRecipe
   id: TsfExecutiveOfficerPDA_recipe
   parent: basePDArecipe
@@ -16,6 +17,7 @@
     Steel: 500
     Plasteel: 200
     Gold: 200
+
 - type: latheRecipe
   id: TsfSeniorAidePDA_recipe
   parent: basePDArecipe
@@ -25,6 +27,7 @@
     Steel: 500
     Plasteel: 200
     Gold: 200
+
 - type: latheRecipe
   id: TsfSeniorOfficerPDA_recipe
   parent: basePDArecipe
@@ -34,6 +37,7 @@
     Steel: 500
     Plasteel: 200
     Silver: 200
+
 - type: latheRecipe
   id: TsfRangerPDA_recipe
   parent: basePDArecipe
@@ -43,6 +47,7 @@
     Steel: 500
     Plasteel: 200
     Plastic: 200
+
 - type: latheRecipe
   id: TsfRecruitPDA_recipe
   parent: basePDArecipe
@@ -52,6 +57,7 @@
     Steel: 500
     Plasteel: 200
     Plastic: 200
+
 - type: latheRecipe
   id: TsfCommandingOfficerIDCard_recipe
   parent: baseIDrecipe
@@ -59,6 +65,7 @@
   materials:
     Plasteel: 200
     Diamond: 100
+
 - type: latheRecipe
   id: TsfExecutiveOfficerIDCard_recipe
   parent: baseIDrecipe
@@ -66,6 +73,7 @@
   materials:
     Plasteel: 100
     Gold: 100
+
 - type: latheRecipe
   id: TsfSeniorOfficerIDCard_recipe
   parent: baseIDrecipe
@@ -73,6 +81,7 @@
   materials:
     Plasteel: 100
     Gold: 100
+
 - type: latheRecipe
   id: TsfSeniorAideIDCard_recipe
   parent: baseIDrecipe
@@ -80,6 +89,7 @@
   materials:
     Plasteel: 100
     Silver: 100
+
 - type: latheRecipe
   id: TsfRangerIDCard_recipe
   parent: baseIDrecipe
@@ -87,6 +97,7 @@
   materials:
     Plasteel: 100
     Plastic: 100
+
 - type: latheRecipe
   id: TsfRecruitIDCard_recipe
   parent: baseIDrecipe
@@ -94,6 +105,7 @@
   materials:
     Plasteel: 100
     Plastic: 100
+
 - type: latheRecipe
   id: ClothingHeadsetTsfmc_recipe
   parent: baseHeadsetrecipe
@@ -101,6 +113,7 @@
   materials:
     Steel: 500
     Plastic: 500
+
 - type: latheRecipe
   id: ClothingHeadsetAltTsfmc_recipe
   parent: baseHeadsetrecipe
@@ -109,6 +122,7 @@
     Steel: 500
     Plastic: 1500
     Diamond: 200
+
 - type: latheRecipe
   id: ClothingHeadsetAltTsfmcCommander_recipe
   parent: baseHeadsetrecipe
@@ -117,12 +131,14 @@
     Steel: 500
     Plastic: 3000
     Diamond: 150
+
 - type: latheRecipe
   id: EncryptionKeyNfsd_recipe
   parent: baseEncryptionKeyrecipe
   result: EncryptionKeyNfsd
   materials:
     Steel: 500
+
 - type: latheRecipe
   id: EncryptionKeyCommand_recipe
   parent: baseEncryptionKeyrecipe
@@ -130,12 +146,14 @@
   materials:
     Steel: 100
     Diamond: 200
+
 - type: latheRecipe
   id: EncryptionKeyTsfTech_recipe
   parent: baseEncryptionKeyrecipe
   result: EncryptionKeyTsfTech
   materials:
     Steel: 100
+
 - type: latheRecipe
   id: EncryptionKeyTsfCom_recipe
   parent: baseEncryptionKeyrecipe
@@ -143,6 +161,7 @@
   materials:
     Steel: 100
     Diamond: 500
+
 - type: latheRecipePack
   id: TSFIDStatic
   recipes:
@@ -158,6 +177,7 @@
   - TsfSeniorAideIDCard_recipe
   - TsfRangerIDCard_recipe
   - TsfRecruitIDCard_recipe
+
 - type: latheRecipePack
   id: TSFHeadsetStatic
   recipes:

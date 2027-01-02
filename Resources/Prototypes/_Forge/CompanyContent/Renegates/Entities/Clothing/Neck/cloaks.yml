@@ -7,6 +7,7 @@
   components:
   - type: Sprite
     sprite: _Forge/Clothing/Neck/Cloaks/Renegade/renegade.rsi
+
 - type: entity
   parent: [ClothingNeckBase, BaseFactionGearRenegateT1]
   id: ClothingNeckCloakRenegadeCaptain
@@ -16,6 +17,7 @@
   components:
   - type: Sprite
     sprite: _Forge/Clothing/Neck/Cloaks/Renegade/renegadecaptain.rsi
+
 - type: entity
   parent: [ClothingNeckBase, BaseFactionGearRenegateT1]
   id: ClothingNeckMantleRenegade

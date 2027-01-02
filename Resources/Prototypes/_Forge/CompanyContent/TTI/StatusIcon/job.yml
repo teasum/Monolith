@@ -5,6 +5,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: doc
   jobName: job-name-doc
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconParamedic
@@ -12,6 +13,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: paramed
   jobName: job-name-md-medic
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconntmedic
@@ -19,6 +21,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: ntmedic
   jobName: job-name-nt-medic
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconntmedicpilot
@@ -26,6 +29,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: nt_medpilot
   jobName: job-name-nt-medic-pilot
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconntmedicgunner

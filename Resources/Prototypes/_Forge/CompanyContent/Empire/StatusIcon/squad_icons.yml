@@ -4,98 +4,122 @@
   priority: 2
   locationPreference: Right
   isShaded: true
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconAlpha
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: alpha }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconBeta
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: beta }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconGamma
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: gamma }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconDelta
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: delta }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconEpsilon
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: epsilon }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconZeta
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: zeta }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconHeta
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: heta }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconTheta
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: theta }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconIota
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: iota }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconKappa
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: kappa }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconLambda
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: lambda }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconMu
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: mu }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconNu
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: nu }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconXi
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: xi }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconOmicron
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: omicron }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconPi
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: pi }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconRo
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: ro }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconSigma
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: sigma }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconTau
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: tau }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconUpsilon
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: upsilon }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconFi
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: fi }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconHi
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: hi }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconPsi
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/EMP.rsi, state: psi }
+
 - type: securityIcon
   parent: EmpireSquadIcon
   id: EmpireSquadIconOmega

@@ -9,6 +9,7 @@
     accent: "#c8a868"
   - type: AccessReader
     access: [["USSPHigh"]]
+
 - type: entity
   parent: ComputerTurretCommandUSSP
   id: ComputerTurretCommandUSSPShuttle

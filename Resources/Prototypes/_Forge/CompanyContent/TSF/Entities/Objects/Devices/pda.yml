@@ -6,6 +6,7 @@
   components:
   - type: Pda
     id: TsfCommandingOfficerIDCard
+
 - type: entity
   parent: BailiffPDA
   id: TsfExecutiveOfficerPDA
@@ -14,6 +15,7 @@
   components:
   - type: Pda
     id: TsfExecutiveOfficerIDCard
+
 - type: entity
   parent: SergeantPDA
   id: TsfSeniorOfficerPDA
@@ -22,6 +24,7 @@
   components:
   - type: Pda
     id: TsfSeniorOfficerIDCard
+
 - type: entity
   parent: PublicAffairsLiaisonPDA
   id: TsfSeniorAidePDA
@@ -46,6 +49,7 @@
     accentHColor: "#447987"
   - type: Icon
     state: pda-hop
+
 - type: entity
   parent: DeputyPDA
   id: TsfRangerPDA
@@ -54,6 +58,7 @@
   components:
   - type: Pda
     id: TsfRangerIDCard
+
 - type: entity
   parent: CadetPDA
   id: TsfRecruitPDA

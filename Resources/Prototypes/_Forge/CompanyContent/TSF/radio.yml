@@ -4,6 +4,7 @@
   keycode: 'з'
   frequency: 1024
   color: "#0c8ad3"
+
 - type: radioChannel
   id: TsfCom
   name: chat-radio-tsf-com

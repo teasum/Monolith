@@ -9,6 +9,7 @@
     accent: "#6a9a48"
   - type: AccessReader
     access: [["ViperCommand"]]
+
 - type: entity
   parent: ComputerTurretCommandVG
   id: ComputerTurretCommandVGShuttle

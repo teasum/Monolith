@@ -12,6 +12,7 @@
     - id: ClothingMaskSterileTrauma
   - type: AccessReader
     access: [["Trauma"]]
+
 - type: entity
   id: SuitStorageTraumaLeader
   parent: SuitStorageBase

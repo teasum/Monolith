@@ -6,6 +6,7 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsEmpireOfficer ]
+
 - type: entity
   parent: AirlockHatch
   id: AirlockHatchEmpire
@@ -14,6 +15,7 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsEmpire ]
+
 - type: entity
   parent: AirlockHatchMaintenance
   id: AirlockHatchMaintenanceEmpireOfficer
@@ -22,6 +24,7 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsEmpireOfficer ]
+
 - type: entity
   parent: AirlockHatchMaintenance
   id: AirlockHatchMaintenanceEmpire

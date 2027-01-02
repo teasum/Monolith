@@ -19,6 +19,7 @@
   - type: Tracer
     color: "#ffd988"
     length: 3
+
 - type: entity
   parent: BulletLaser
   id: HEVBulletEnergyShotgunSpread
@@ -29,6 +30,7 @@
     proto: HEVBulletEnergyShotgun
     count: 5
     spread: 15
+
 - type: entity
   parent: ForgeBaseBulletLaser
   id: HEVBulletEnergyLMG
@@ -50,6 +52,7 @@
   - type: Tracer
     color: "#f0a32f"
     length: 3
+
 - type: entity
   parent: ForgeBaseBulletLaser
   id: HEVBulletEnergyRifle
@@ -71,6 +74,7 @@
   - type: Tracer
     color: "#ffd988"
     length: 3
+
 - type: entity
   parent: BasicHitscan
   id: HEVHitscanEnergyRifle
@@ -92,6 +96,7 @@
       types:
         Heat: 21
     armorPenetration: 0.35
+
 - type: entity
   parent: HEVBulletEnergyRifle
   id: HEVBulletEnergyRifleXRay
@@ -114,6 +119,7 @@
   - type: Tracer
     color: "#4b692f"
     length: 3
+
 - type: entity
   parent: BasicHitscan
   id: HEVHitscanEnergyRifleXRay
@@ -136,6 +142,7 @@
         Heat: 11
         Radiation: 10
     armorPenetration: 0.3
+
 - type: entity
   parent: HEVBulletEnergyRifle
   id: HEVBulletEnergyRifleDisabler
@@ -160,6 +167,7 @@
       collection: WeakHit
   - type: StaminaDamageOnCollide
     damage: 28
+
 - type: entity
   parent: BasicHitscan
   id: HEVHitscanEnergyRifleDisabler

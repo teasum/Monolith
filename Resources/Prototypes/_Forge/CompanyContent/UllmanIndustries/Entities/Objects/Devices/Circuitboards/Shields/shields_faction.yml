@@ -7,6 +7,7 @@
   - type: MachineBoard
     prototype: ShieldGeneratorForgeUllmanHeavy
     frameSize: 2x2
+
 - type: entity
   id: MachineShieldForgeUllmanPrismaticCircuitboard
   parent: MachineShieldFSG470PCircuitboard
@@ -16,6 +17,7 @@
   - type: MachineBoard
     prototype: ShieldGeneratorForgeUllmanPrismatic
     frameSize: 2x2
+
 - type: entity
   id: MachineShieldForgeUllmanCollisionCircuitboard
   parent: MachineShieldFSG600CCircuitboard
@@ -25,6 +27,7 @@
   - type: MachineBoard
     prototype: ShieldGeneratorForgeUllmanCollision
     frameSize: 2x2
+
 - type: entity
   id: MachineShieldForgeUllmanLockboxCircuitboard
   parent: MachineShieldFSG470PCircuitboard

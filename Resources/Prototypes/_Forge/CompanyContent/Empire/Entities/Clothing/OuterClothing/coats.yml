@@ -23,6 +23,7 @@
     requiredSlot:
     - OUTERCLOTHING
     slot: head
+
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatEmpireWindbreaker]
   id: ClothingOuterCoatEmpireWindbreakerOpened
@@ -49,6 +50,7 @@
         showEnts: false
         occludes: true
         ents: []
+
 - type: entity
   parent: [ClothingOuterStorageFoldableBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpireInqWindbreaker
@@ -81,6 +83,7 @@
     requiredSlot:
     - OUTERCLOTHING
     slot: head
+
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatEmpireInqWindbreaker]
   id: ClothingOuterCoatEmpireInqWindbreakerOpened
@@ -107,6 +110,7 @@
         Caustic: 0.85
   - type: ExplosionResistance
     damageCoefficient: 0.9
+
 - type: entity
   parent: [ ClothingOuterStorageFoldableBase ]
   id: ClothingOuterCoatEmpireOperator
@@ -128,6 +132,7 @@
         Caustic: 0.75
   - type: ExplosionResistance
     damageCoefficient: 0.75
+
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatEmpireOperator]
   id: ClothingOuterCoatEmpireOperatorOpened
@@ -149,6 +154,7 @@
         showEnts: false
         occludes: true
         ents: []
+
 - type: entity
   parent: [ClothingOuterCoatHoSTrench, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpireLord
@@ -173,6 +179,7 @@
     reduction: 0.8
   - type: ExplosionResistance
     damageCoefficient: 0.6
+
 - type: entity
   parent: [ClothingOuterStorageBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpirePreafect
@@ -197,6 +204,7 @@
     reduction: 0.8
   - type: ExplosionResistance
     damageCoefficient: 0.6
+
 - type: entity
   parent: [ClothingOuterStorageBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpirePreafectA

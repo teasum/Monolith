@@ -7,6 +7,7 @@
     Steel: 500
     Plasteel: 200
     Diamond: 150
+
 - type: latheRecipe
   id: RenegateOverseerPDA_recipe
   parent: basePDArecipe
@@ -16,6 +17,7 @@
     Steel: 500
     Plasteel: 200
     Gold: 200
+
 - type: latheRecipe
   id: RenegateDraftsmanPDA_recipe
   parent: basePDArecipe
@@ -25,6 +27,7 @@
     Steel: 500
     Plasteel: 200
     Gold: 200
+
 - type: latheRecipe
   id: RenegateQuackPDA_recipe
   parent: basePDArecipe
@@ -34,6 +37,7 @@
     Steel: 500
     Plasteel: 200
     Plastic: 200
+
 - type: latheRecipe
   id: RenegateForemanPDA_recipe
   parent: basePDArecipe
@@ -43,6 +47,7 @@
     Steel: 500
     Plasteel: 200
     Plastic: 200
+
 - type: latheRecipe
   id: RenegatePDA_recipe
   parent: basePDArecipe
@@ -52,6 +57,7 @@
     Steel: 500
     Plasteel: 200
     Plastic: 200
+
 - type: latheRecipe
   id: RenegateBaronIDCard_recipe
   parent: baseIDrecipe
@@ -59,6 +65,7 @@
   materials:
     Plasteel: 200
     Diamond: 100
+
 - type: latheRecipe
   id: RenegateOverseerIDCard_recipe
   parent: baseIDrecipe
@@ -66,6 +73,7 @@
   materials:
     Plasteel: 100
     Gold: 100
+
 - type: latheRecipe
   id: RenegateDraftsmanIDCard_recipe
   parent: baseIDrecipe
@@ -73,6 +81,7 @@
   materials:
     Plasteel: 100
     Gold: 100
+
 - type: latheRecipe
   id: RenegateQuackIDCard_recipe
   parent: baseIDrecipe
@@ -80,6 +89,7 @@
   materials:
     Plasteel: 100
     Plastic: 100
+
 - type: latheRecipe
   id: RenegateForemanIDCard_recipe
   parent: baseIDrecipe
@@ -87,6 +97,7 @@
   materials:
     Plasteel: 100
     Plastic: 100
+
 - type: latheRecipe
   id: RenegateFlunkyIDCard_recipe
   parent: baseIDrecipe
@@ -94,6 +105,7 @@
   materials:
     Plasteel: 100
     Plastic: 100
+
 - type: latheRecipe
   id: ClothingHeadsetRenegade_recipe
   parent: baseHeadsetrecipe
@@ -101,6 +113,7 @@
   materials:
     Steel: 500
     Plastic: 500
+
 - type: latheRecipe
   id: ClothingHeadsetRenegadeTech_recipe
   parent: baseHeadsetrecipe
@@ -108,6 +121,7 @@
   materials:
     Steel: 500
     Plastic: 1000
+
 - type: latheRecipe
   id: ClothingHeadsetRenegadedCom_recipe
   parent: baseHeadsetrecipe
@@ -116,18 +130,21 @@
     Steel: 500
     Plastic: 1500
     Diamond: 150
+
 - type: latheRecipe
   id: EncryptionKeyRenegade_recipe
   parent: baseEncryptionKeyrecipe
   result: EncryptionKeyRenegade
   materials:
     Steel: 500
+
 - type: latheRecipe
   id: EncryptionKeyRenegadeTech_recipe
   parent: baseEncryptionKeyrecipe
   result: EncryptionKeyRenegadeTech
   materials:
     Steel: 100
+
 - type: latheRecipe
   id: EncryptionKeyRenegadeCom_recipe
   parent: baseEncryptionKeyrecipe

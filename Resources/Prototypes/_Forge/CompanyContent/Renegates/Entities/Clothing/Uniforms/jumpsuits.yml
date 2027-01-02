@@ -9,6 +9,7 @@
     sprite: _Forge/Clothing/Uniforms/Jumpsuits/renegate.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Uniforms/Jumpsuits/renegate.rsi
+
 - type: entity
   parent: [UnsensoredClothingUniformBase, BaseFactionGearRenegateT1]
   suffix: Ренегаты

@@ -9,6 +9,7 @@
     stateDoorClosed: emp_door
   - type: AccessReader
     access: [["Empire"]]
+
 - type: entity
   id: LockerEmpireMedical
   parent: [ForgeLockerBaseSecure, LockerSecurity]
@@ -20,6 +21,7 @@
     stateDoorClosed: emp_med_door
   - type: AccessReader
     access: [["Empire"]]
+
 - type: entity
   id: LockerEmpireTechnican
   parent: [ForgeLockerBaseSecure, LockerSecurity]
@@ -31,6 +33,7 @@
     stateDoorClosed: emp_tech_door
   - type: AccessReader
     access: [["Empire"]]
+
 - type: entity
   id: LockerEmpireOfficer
   parent: [ForgeLockerBaseSecure, LockerSecurity]
@@ -42,6 +45,7 @@
     stateDoorClosed: emp_o_door
   - type: AccessReader
     access: [["EmpireOfficer"]]
+
 - type: entity
   id: LockerEmpireInq
   parent: [ForgeLockerBaseSecure, LockerSecurity]
@@ -53,6 +57,7 @@
     stateDoorClosed: emp_inq_door
   - type: AccessReader
     access: [["EmpireInqusitor"]]
+
 - type: entity
   id: LockerEmpireCommander
   parent: [ForgeLockerBaseSecure, LockerSecurity]
@@ -64,6 +69,7 @@
     stateDoorClosed: emp_lord_door
   - type: AccessReader
     access: [["EmpireCommander"]]
+
 - type: entity
   id: LockerEmpireDiplomacy
   parent: [ForgeLockerBaseSecure, LockerSecurity]

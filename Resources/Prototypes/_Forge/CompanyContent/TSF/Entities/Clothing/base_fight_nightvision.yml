@@ -13,6 +13,7 @@
     phosphorColor: "#4ee293"
     lightingColor: "#FFFFFFFF"
     amplification: 1.2
+
 - type: entity
   id: ClothingNightVision4TSFMC
   abstract: true

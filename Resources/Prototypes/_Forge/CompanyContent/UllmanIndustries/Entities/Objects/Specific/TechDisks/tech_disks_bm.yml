@@ -34,6 +34,7 @@
     - UllmanLightJuggernaut # Forge-change
     - UllmanHardsuitEnforcerMKII
     - UllmanHardsuitMedical # Forge-change
+
 - type: entity
   parent: [ TechDiskBase, BaseFactionGearOtherFactionT1 ]
   id: TechDiskUIBroken2

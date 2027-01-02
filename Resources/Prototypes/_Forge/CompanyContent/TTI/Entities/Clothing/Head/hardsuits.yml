@@ -10,6 +10,7 @@
     sprite: _Forge/Clothing/Head/Hardsuits/DOC.rsi
   - type: PointLight
     color: "#adffe1"
+
 - type: entity
   parent: [ ClothingHeadSuitWithLightBase, ClothingHeadEVAHelmetBase ] #Despite acting like a hardsuit helmet, since it inherits from EVA Helmet, it goes here.
   id: ClothingHeadHelmetDOC
@@ -49,6 +50,7 @@
     radius: 5
     energy: 2
     color: "#00ffff"
+
 - type: entity
   parent: [ClothingHeadHardsuitBaseMilitary, ShowMedicalIcons, ClothingNightVision4TTI, ShowSecurityIcons, BaseClothingHelmetMassScanner]
   id: ClothingHeadHelmetHardsuitTraumaShooter

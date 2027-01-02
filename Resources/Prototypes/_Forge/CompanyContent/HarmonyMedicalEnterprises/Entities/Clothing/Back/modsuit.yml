@@ -73,6 +73,7 @@
     clothingVisuals:
       back:
       - state: equipped-BACKPACK-sealed
+
 - type: entity
   parent: ClothingModsuitHMELightSuit
   id: ClothingModsuitHMELightSuitPowerCell
@@ -86,6 +87,7 @@
         whitelist:
           components:
             - PowerCell
+
 - type: entity
   parent: [Clothing, ContentsExplosionResistanceBase]
   id: ClothingModsuitHMEHeavySuit
@@ -164,6 +166,7 @@
     clothingVisuals:
       back:
       - state: equipped-BACKPACK-sealed
+
 - type: entity
   parent: ClothingModsuitHMEHeavySuit
   id: ClothingModsuitHMEHeavySuitPowerCell

@@ -27,6 +27,7 @@
     radius: 1.5
     energy: 1.6
     color: "#ab7a52"
+
 - type: entity
   parent: ComputerId
   id: ComputerIdEmpire

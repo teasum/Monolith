@@ -5,6 +5,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: ren_baron
   jobName: forge-job-name-baron
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconRenegateDraftsman
@@ -12,6 +13,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: ren_draftsman
   jobName: forge-job-name-draftsman
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconRenegateOverseer
@@ -19,6 +21,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: ren_overseer
   jobName: forge-job-name-overseer
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconRenegateForeman
@@ -26,6 +29,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: ren_foreman
   jobName: forge-job-name-foreman
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconRenegateQuack
@@ -33,6 +37,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: ren_quack
   jobName: forge-job-name-quack
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconRenegateFlunky
@@ -40,6 +45,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: ren_flunky
   jobName: forge-job-name-flunky
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconRenegateWatchman
@@ -47,6 +53,7 @@
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
     state: ren_watchman
   jobName: forge-job-name-watchman
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconRenegateMilitia
