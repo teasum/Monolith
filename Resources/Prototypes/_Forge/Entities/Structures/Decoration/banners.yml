@@ -31,17 +31,6 @@
     state: banner_renegate
 
 - type: entity
-  id: BannerEmpire
-  parent: BannerBase
-  name: Banner Empire
-  description: Banner of the Holy Empire of Vermillion's dynasty.
-  suffix: Forge
-  components:
-  - type: Sprite
-    sprite: _Forge/Structures/Decoration/banner.rsi
-    state: banner_empire
-
-- type: entity
   id: BannerDaybreak
   parent: BannerBase
   name: Banner Daybreak

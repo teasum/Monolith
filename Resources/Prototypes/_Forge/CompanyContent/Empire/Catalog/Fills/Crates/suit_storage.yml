@@ -1,0 +1,90 @@
+- type: entity
+  id: SuitStorageRI14
+  parent: SuitStorageBase
+  suffix: Filled, RI-14
+  components:
+  - type: StorageFill
+    contents:
+        - id: OxygenTankFilled
+        - id: NitrogenTankFilled
+        - id: ClothingOuterHardsuitRI14
+        - id: ClothingMaskGasSecurity
+        - id: JetpackVoidFilled
+        - id: ClothingShoesBootsMagSecurity
+  - type: AccessReader
+    access: [["Empire"]]
+- type: entity
+  id: SuitStorageRI14m
+  parent: SuitStorageBase
+  suffix: Filled, RI-14m
+  components:
+  - type: StorageFill
+    contents:
+        - id: OxygenTankFilled
+        - id: NitrogenTankFilled
+        - id: ClothingOuterHardsuitRI14m
+        - id: ClothingMaskGasSecurity
+        - id: JetpackVoidFilled
+        - id: ClothingShoesBootsMagSecurity
+  - type: AccessReader
+    access: [["Empire"]]
+- type: entity
+  id: SuitStorageRI14i
+  parent: SuitStorageBase
+  suffix: Filled, RI-14i, Inquisitor
+  components:
+  - type: StorageFill
+    contents:
+        - id: OxygenTankFilled
+        - id: NitrogenTankFilled
+        - id: ClothingOuterHardsuitRI14i
+        - id: ClothingMaskGasSecurity
+        - id: JetpackVoidFilled
+        - id: ClothingShoesBootsMagSecurity
+  - type: AccessReader
+    access: [["Empire"]]
+- type: entity
+  id: SuitStorageRI22
+  parent: SuitStorageBase
+  suffix: Filled, RI-22
+  components:
+  - type: StorageFill
+    contents:
+        - id: OxygenTankFilled
+        - id: NitrogenTankFilled
+        - id: ClothingOuterHardsuitRI22
+        - id: ClothingMaskGasSecurity
+        - id: JetpackVoidFilled
+        - id: ClothingShoesBootsMagSecurity
+  - type: AccessReader
+    access: [["Empire"]]
+- type: entity
+  id: SuitStorageInqusitor
+  parent: SuitStorageBase
+  suffix: Filled, RI-22i, Inquisitor
+  components:
+  - type: StorageFill
+    contents:
+        - id: OxygenTankFilled
+        - id: NitrogenTankFilled
+        - id: ClothingOuterHardsuitRI22i
+        - id: ClothingMaskGasSecurity
+        - id: JetpackVoidFilled
+        - id: ClothingShoesBootsMagSecurity
+  - type: AccessReader
+    access: [["EmpireInqusitor"]]
+- type: entity
+  id: SuitStorageCommander
+  parent: SuitStorageBase
+  suffix: Filled, RI-22c, Lord
+  components:
+  - type: StorageFill
+    contents:
+        - id: OxygenTankFilled
+        - id: NitrogenTankFilled
+        - id: ClothingOuterHardsuitRI22c
+        - id: ClothingMaskGasSecurity
+        - id: JetpackVoidFilled
+        - id: ClothingShoesBootsMagSecurity
+  - type: AccessReader
+    access: [["EmpireCommander"]]

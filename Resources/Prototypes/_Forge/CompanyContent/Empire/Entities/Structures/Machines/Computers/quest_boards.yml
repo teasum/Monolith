@@ -1,0 +1,17 @@
+- type: entity
+  parent: ForgeBaseQuestBoard
+  id: ForgeQuestBoardSIV
+  name: SIV quest board
+  description: A large tactical map where you can take on quests.
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/Computers/quest_board.rsi
+    noRot: true
+    layers:
+    - state: computer
+    - state: quest_empire
+      shader: unshaded
+  - type: WFContractBoard
+    board: SIV
+  - type: PointLight
+    color: "#ab7a52"

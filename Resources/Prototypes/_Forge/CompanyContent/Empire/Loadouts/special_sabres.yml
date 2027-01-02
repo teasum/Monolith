@@ -1,0 +1,6 @@
+- type: loadout
+  id: SpecialSabreSiv
+  name: loadout-special-sabre-siv
+  price: 0
+  equipment:
+    belt: AstraCardinalSheathFilled

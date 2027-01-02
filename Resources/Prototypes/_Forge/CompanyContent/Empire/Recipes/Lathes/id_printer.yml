@@ -1,0 +1,110 @@
+- type: latheRecipe
+  id: EmpireCommanderPDA_recipe
+  parent: basePDArecipe
+  result: EmpireCommanderPDA
+  materials:
+    Glass: 200
+    Steel: 500
+    Plasteel: 200
+    Diamond: 150
+- type: latheRecipe
+  id: EmpireInqPDA_recipe
+  parent: basePDArecipe
+  result: EmpireInqPDA
+  materials:
+    Glass: 200
+    Steel: 500
+    Plasteel: 200
+    Gold: 200
+- type: latheRecipe
+  id: EmpireGoldPDA_recipe
+  parent: basePDArecipe
+  result: EmpireGoldPDA
+  materials:
+    Glass: 200
+    Steel: 500
+    Plasteel: 200
+    Gold: 200
+- type: latheRecipe
+  id: EmpirePDA_recipe
+  parent: basePDArecipe
+  result: EmpirePDA
+  materials:
+    Glass: 200
+    Steel: 500
+    Plasteel: 200
+    Plastic: 200
+- type: latheRecipe
+  id: EmpireCommanderIDCard_recipe
+  parent: baseIDrecipe
+  result: EmpireCommanderIDCard
+  materials:
+    Plasteel: 200
+    Diamond: 100
+- type: latheRecipe
+  id: EmpireInqIDCard_recipe
+  parent: baseIDrecipe
+  result: EmpireInqIDCard
+  materials:
+    Plasteel: 100
+    Gold: 100
+- type: latheRecipe
+  id: EmpireGoldIDCard_recipe
+  parent: baseIDrecipe
+  result: EmpireGoldIDCard
+  materials:
+    Plasteel: 100
+    Gold: 100
+- type: latheRecipe
+  id: EmpireIDCard_recipe
+  parent: baseIDrecipe
+  result: EmpireIDCard
+  materials:
+    Plasteel: 100
+    Plastic: 100
+- type: latheRecipe
+  id: ClothingHeadsetEmpireCommand_recipe
+  parent: baseHeadsetrecipe
+  result: ClothingHeadsetEmpireCommand
+  materials:
+    Steel: 500
+    Plastic: 1500
+    Diamond: 150
+- type: latheRecipe
+  id: ClothingHeadsetEmpire_recipe
+  parent: baseHeadsetrecipe
+  result: ClothingHeadsetEmpire
+  materials:
+    Steel: 500
+    Plastic: 500
+- type: latheRecipe
+  id: EncryptionKeyEmpireCommand_recipe
+  parent: baseEncryptionKeyrecipe
+  result: EncryptionKeyEmpireCommand
+  materials:
+    Steel: 100
+    Diamond: 50
+- type: latheRecipe
+  id: EncryptionKeyEmpire_recipe
+  parent: baseEncryptionKeyrecipe
+  result: EncryptionKeyEmpire
+  materials:
+    Steel: 500
+- type: latheRecipePack
+  id: EmpireIDStatic
+  recipes:
+  - EmpireCommanderPDA_recipe
+  - EmpireInqPDA_recipe
+  - EmpireGoldPDA_recipe
+  - EmpirePDA_recipe
+  - EmpireCommanderIDCard_recipe
+  - EmpireInqIDCard_recipe
+  - EmpireGoldIDCard_recipe
+  - EmpireIDCard_recipe
+- type: latheRecipePack
+  id: EmpireHeadsetStatic
+  recipes:
+  - ClothingHeadsetEmpireCommand_recipe
+  - ClothingHeadsetEmpire_recipe
+  - EncryptionKeyEmpireCommand_recipe
+  - EncryptionKeyEmpire_recipe

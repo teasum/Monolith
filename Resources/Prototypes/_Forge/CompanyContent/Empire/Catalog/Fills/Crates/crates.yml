@@ -1,0 +1,18 @@
+- type: entity
+  id: CrateEmpireShip
+  parent: CrateEmpireSecure
+  components:
+  - type: StorageFill
+    contents:
+      - id: ShipRepairDevice
+      - id: WallmountSubstationElectronics
+      - id: MetalFoamGrenade
+- type: entity
+  id: CrateEmpireMaterial
+  parent: CrateEmpireStandard
+  components:
+  - type: StorageFill
+    contents:
+      - id: SheetSteel
+      - id: SheetGlass
+      - id: SheetPlastic

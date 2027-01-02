@@ -1,25 +1,4 @@
 - type: entity
-  id: StorePresetImperialUplink
-  abstract: true
-  components:
-  - type: Store
-    name: store-preset-name-imperial-uplink
-    categories:
-    - UplinkFactionSuits
-    - UplinkFactionWeapons
-    - UplinkFactionAmmo
-    - UplinkFactionUtility
-    - UplinkFactionExplosives
-    - UplinkFactionMedical
-    currencyWhitelist:
-    - ImperialMark
-    balance:
-      ImperialMark: 0
-
-- type: Tag
-  id: FactionStaticUplinkImperial
-
-- type: entity
   id: StorePresetRenegadeUplink
   abstract: true
   components:

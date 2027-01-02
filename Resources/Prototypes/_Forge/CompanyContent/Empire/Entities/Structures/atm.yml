@@ -1,0 +1,13 @@
+- type: entity
+  parent: BaseStationAdminBankATM
+  id: StationAdminBankATMImperial
+  description: Used to transfer funds to and from Empire's bank account.
+  suffix: Imperial
+  components:
+  - type: StationBankATM
+    account: Imperial
+  - type: CompanyAccessReader
+    requiredCompanies:
+    - Imperial
+  - type: AccessReader
+    access: [["Empire"]]

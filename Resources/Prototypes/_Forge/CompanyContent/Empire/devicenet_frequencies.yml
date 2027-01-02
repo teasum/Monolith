@@ -1,0 +1,8 @@
+- type: deviceFrequency
+  id: SuitEmpireSensor
+  name: device-frequency-prototype-name-suit-sensors-empire
+  frequency: 1280
+- type: deviceFrequency
+  id: CrewEmpireMonitor
+  name: device-frequency-prototype-name-crew-monitor-empire
+  frequency: 1281

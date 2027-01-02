@@ -1,0 +1,6 @@
+- type: companyIcon
+  id: ForgeImperial
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
+    state: imperial

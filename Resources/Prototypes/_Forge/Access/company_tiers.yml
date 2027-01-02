@@ -692,36 +692,6 @@
   - PLXCORTierHigh
 
 - type: accessLevel
-  id: ImperialTierLow
-  name: id-card-access-level-company-tier-low
-
-- type: accessLevel
-  id: ImperialTierMedium
-  name: id-card-access-level-company-tier-medium
-
-- type: accessLevel
-  id: ImperialTierHigh
-  name: id-card-access-level-company-tier-high
-
-- type: accessGroup
-  id: ImperialTierLow
-  tags:
-  - ImperialTierLow
-
-- type: accessGroup
-  id: ImperialTierMedium
-  tags:
-  - ImperialTierLow
-  - ImperialTierMedium
-
-- type: accessGroup
-  id: ImperialTierHigh
-  tags:
-  - ImperialTierLow
-  - ImperialTierMedium
-  - ImperialTierHigh
-
-- type: accessLevel
   id: TechnicLogisticTierLow
   name: id-card-access-level-company-tier-low
 

@@ -55,7 +55,6 @@
       ballistic-ammo: !type:Container
         ents: []
 
-
 - type: entity
   name: KD12Medic
   parent: ForgeBaseWeaponFrameShotgun
@@ -362,59 +361,3 @@
     sound:
       collection: RevolversDrop
 
-#region Empire
-- type: entity
-  parent: [BaseWeaponCustomCell, BaseGunWieldable, BaseFactionGearImperialT3]
-  id: WeaponEnergyShotgunKiller
-  name: AE E-SG 'Killer'
-  description: An energy weapon that fires shotgun-like spreads. Uses energy cartridge magazines.
-  components:
-  - type: Sprite
-    sprite: _Forge/Objects/Weapons/Guns/Shotguns/e_sg.rsi
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: energy-4
-      map: ["enum.GunVisualLayers.MagUnshaded"]
-      shader: unshaded
-  - type: MagazineVisuals
-    magState: energy
-    steps: 5
-    zeroVisible: true
-  - type: Appearance
-  - type: Clothing
-    sprite: _Forge/Objects/Weapons/Guns/Shotguns/e_sg_inhands.rsi
-    quickEquip: false
-    slots:
-    - Back
-    - suitStorage
-  - type: GunWieldBonus
-    minAngle: 0
-    maxAngle: 0
-  - type: Gun
-    minAngle: 1
-    maxAngle: 2
-    fireRate: 1.5 # 1->1.5
-    angleIncrease: 3
-    angleDecay: 28
-    projectileSpeed: 35
-    soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
-  - type: Item
-    size: Large
-    shape:
-    - 0,0,3,2
-    sprite: _Forge/Objects/Weapons/Guns/Shotguns/e_sg_inhands.rsi
-  - type: GunRequiresWield
-  - type: ItemSlots
-    slots:
-      gun_magazine:
-        name: gun_magazine
-        startingItem: MagazineHEVShotgun # Forge-change: energy cells -> cartridges
-        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
-        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
-        whitelist:
-          tags:
-          - MagazineHEVShotgun 
-          - LargeMilitaryPowerCellHec
-          

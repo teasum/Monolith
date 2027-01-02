@@ -1,0 +1,56 @@
+- type: entity
+  parent: ComputerComms
+  id: ComputerCommsEmpire
+  suffix: Империя
+  name: Comms Empire
+  description: A computer used to make station wide announcements via keyboard, set the appropriate alert level, and call the emergency shuttle.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: _Forge/Structures/Machines/computers.rsi
+      state: computer_emp
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: comm
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: AccessReader
+    access: [["EmpireOfficer"], ["Empire"]]
+  - type: CommunicationsConsole
+    title: comms-console-announcement-title-empire
+    color: "#ab7a52"
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#ab7a52"
+- type: entity
+  parent: ComputerId
+  id: ComputerIdEmpire
+  name: empire ID computer
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: _Forge/Structures/Machines/computers.rsi
+      state: computer_emp
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: id
+    - map: ["computerLayerKeys"]
+      state: id_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: IdCardConsole
+    accessLevels:
+    - Empire
+    - EmpireOfficer
+    - EmpireSmallInq
+    - EmpireInqusitor
+    - EmpireCommander
+    - EmpireDiplomacy

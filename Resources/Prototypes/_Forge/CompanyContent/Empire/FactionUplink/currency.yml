@@ -1,0 +1,12 @@
+- type: currency
+  id: ImperialMark
+  displayName: store-currency-display-imperial-mark
+  cash:
+    1: ImperialMark1
+  canWithdraw: true
+- type: stack
+  id: ImperialMark
+  name: imperial mark
+  icon: { sprite: /Textures/_Forge/Objects/Materials/ttiuplinkcoin.rsi, state: coin }
+  spawn: ImperialMark1
+  maxCount: 100

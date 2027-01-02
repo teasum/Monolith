@@ -1,0 +1,7 @@
+- type: entity
+  id: EmpireTrackingImplanter
+  suffix: empire tracking
+  parent: BaseImplantOnlyImplanter
+  components:
+  - type: Implanter
+    implant: EmpireTrackingImplant

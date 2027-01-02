@@ -1,0 +1,57 @@
+- type: entity
+  parent: AirlockGlass
+  id: AirlockGlassEmpirePublic
+  suffix: Empire, Public
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Doors/Airlocks/Glass/empire-base.rsi
+- type: entity
+  parent: AirlockGlass
+  id: AirlockGlassEmpire
+  suffix: Empire
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Doors/Airlocks/Glass/empire-base.rsi
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsEmpire ]
+- type: entity
+  parent: AirlockGlass
+  id: AirlockGlassEmpireOfficer
+  suffix: Empire, Officer
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Doors/Airlocks/Glass/empire-base.rsi
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsEmpireOfficer ]
+- type: entity
+  parent: AirlockGlass
+  id: AirlockGlassEmpireInquisitor
+  suffix: Empire, Inquisitor
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Doors/Airlocks/Glass/empire-inq.rsi
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsEmpireInqusitor ]
+- type: entity
+  parent: AirlockGlass
+  id: AirlockGlassEmpireCommander
+  suffix: Empire, Lord
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Doors/Airlocks/Glass/empire-com.rsi
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsEmpireCommander ]
+- type: entity
+  parent: AirlockGlass
+  id: AirlockGlassEmpireDiplomacy
+  suffix: Empire, Diplomacy
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Doors/Airlocks/Glass/empire-dip.rsi
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsEmpireDiplomacy ]

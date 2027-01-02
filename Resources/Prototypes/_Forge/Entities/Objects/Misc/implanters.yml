@@ -64,14 +64,6 @@
     implant: NanotrasenTrackingImplant
 
 - type: entity
-  id: EmpireTrackingImplanter
-  suffix: empire tracking
-  parent: BaseImplantOnlyImplanter
-  components:
-  - type: Implanter
-    implant: EmpireTrackingImplant
-
-- type: entity
   id: TranexamicImplanter
   parent: BaseImplantOnlyImplanter
   suffix: Tranexamic
@@ -86,4 +78,3 @@
   components:
     - type: Implanter
       implant: TranexamicImplantDose
-

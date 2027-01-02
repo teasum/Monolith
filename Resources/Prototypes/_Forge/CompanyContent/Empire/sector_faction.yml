@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconImperial
+  name: wf-sector-faction-imperial
+  color: "#ab7a52"
+  company: Imperial
+  playerBeacons: true

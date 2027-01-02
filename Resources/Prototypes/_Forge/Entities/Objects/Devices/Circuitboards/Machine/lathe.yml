@@ -13,21 +13,6 @@
       stackRequirements:
         Glass: 5
 
-#region Empire
-- type: entity
-  id: EmpireIDPrinterCircuitboard
-  parent: BaseMachineCircuitboard
-  name: Empire ID printer board
-  description: A machine printed circuit board for an empire ID printer.
-  components:
-    - type: MachineBoard
-      prototype: EmpireIDPrinter
-      requirements:
-        MatterBin: 3
-        Manipulator: 4
-      stackRequirements:
-        Glass: 5
-
 #region Company
 - type: entity
   parent: BaseMachineCircuitboard

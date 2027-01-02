@@ -66,22 +66,6 @@
   - WeaponTurretNTMachinegunPacked
 
 - type: technology
-  id: ForgeTurretEmpire
-  name: research-technology-forge-turret-empire
-  entityIcon: WeaponTurretEmpirePacked
-  discipline: Empire
-  tier: 2
-  cost: 15000
-  position: 9, 17
-  technologyPrerequisites:
-  - ForgeTurretCommand
-  recipeUnlocks:
-  - WeaponTurretEmpirePacked
-  - WeaponTurretEmpireShotgunPacked
-  - WeaponTurretEmpireSniperPacked
-  - WeaponTurretEmpireMachinegunPacked
-
-- type: technology
   id: ForgeTurretUSSP
   name: research-technology-forge-turret-ussp
   entityIcon: WeaponTurretUSSPPacked

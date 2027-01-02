@@ -19,20 +19,6 @@
   frequency: 1134
   color: "#8b008b"
 
-- type: radioChannel
-  id: Empire
-  name: chat-radio-imperial
-  keycode: 'ы'
-  frequency: 1246
-  color: "#ab7a52"
-
-- type: radioChannel
-  id: EmpireCommand
-  name: chat-radio-imperial-command
-  keycode: 'у'
-  frequency: 1247
-  color: "#c49a6c"
-
 # region Company
 - type: radioChannel
   id: ViperGroup

@@ -1,24 +1,4 @@
 - type: entity
-  id: CrateEmpireShip
-  parent: CrateEmpireSecure
-  components:
-  - type: StorageFill
-    contents:
-      - id: ShipRepairDevice
-      - id: WallmountSubstationElectronics
-      - id: MetalFoamGrenade
-
-- type: entity
-  id: CrateEmpireMaterial
-  parent: CrateEmpireStandard
-  components:
-  - type: StorageFill
-    contents:
-      - id: SheetSteel
-      - id: SheetGlass
-      - id: SheetPlastic
-
-- type: entity
   parent: CrateGenericSteel
   id: CrateMaterialsAdvancedFilled
   suffix: Filled, Advanced Materials (full)
@@ -43,4 +23,3 @@
       - id: SheetUGlass
       - id: SheetUranium
       - id: IngotGold
-

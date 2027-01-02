@@ -1,0 +1,32 @@
+- type: entity
+  parent: ClothingHeadsetAlt
+  id: ClothingHeadsetEmpire
+  name: Empire headset
+  description: An updated, modular intercom that fits over the head. Takes encryption keys.
+  suffix: Empire
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Ears/Headsets/headset_emp.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Ears/Headsets/headset_emp.rsi
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyEmpire
+- type: entity
+  parent: ClothingHeadsetAlt
+  id: ClothingHeadsetEmpireCommand
+  name: Empire command headset
+  description: An imperial officer headset with command encryption. Takes encryption keys.
+  suffix: Empire
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Ears/Headsets/headset_emp.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Ears/Headsets/headset_emp.rsi
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyEmpireCommand

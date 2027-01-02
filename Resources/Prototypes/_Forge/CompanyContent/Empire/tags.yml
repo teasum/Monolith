@@ -1,0 +1,14 @@
+- type: Tag
+  id: MagazineHEVShotgun
+- type: Tag
+  id: MagazineHEVLMG
+- type: Tag
+  id: MagazineHEVRifle
+- type: Tag
+  id: CartridgeHEVShotgun
+- type: Tag
+  id: CartridgeHEVLMG
+- type: Tag
+  id: CartridgeHEVRifle
+- type: Tag
+  id: EmpireUplink

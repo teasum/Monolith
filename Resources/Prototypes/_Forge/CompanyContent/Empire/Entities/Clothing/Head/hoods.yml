@@ -1,0 +1,24 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadEmpireWBHood
+  name: empire guardian windbreaker hood
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Head/Hats/empwbhood.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Head/Hats/empwbhood.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadEmpireInqWBHood
+  name: empire inquisitor windbreaker hood
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Head/Hats/empinqwbhood.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Head/Hats/empinqwbhood.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair

@@ -1,18 +1,3 @@
-# region Empire
-- type: entity
-  parent: ClothingMaskGasSecurity
-  id: ClothingMaskGasEmpire
-  name: empires gas mask
-  description: A standard issue empires gas mask.
-  suffix: Empire
-  components:
-  - type: Item
-    size: Tiny
-  - type: Sprite
-    sprite: _Forge/Clothing/Mask/empire.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Mask/empire.rsi
-
 # region Renegate
 - type: entity
   parent: ClothingMaskGasSecurity

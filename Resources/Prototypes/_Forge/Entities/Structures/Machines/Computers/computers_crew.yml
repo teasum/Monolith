@@ -47,27 +47,3 @@
     deviceNetId: Wireless
     receiveFrequencyId: CrewNanotrasenMonitor
 
-- type: entity
-  parent: [ComputerCrewMonitoring, BaseStructureDisableToolUse]
-  id: ComputerCrewEmpireMonitoring
-  name: crew impire monitoring console
-  description: Used to monitor active health sensors built into most of the crew's empire implants.
-  suffix: Empire
-  components:
-  - type: Sprite
-    sprite: _Forge/Structures/Machines/computers.rsi
-    layers:
-    - map: ["computerLayerBody"]
-      state: computer_emp
-    - map: ["computerLayerKeyboard"]
-      state: generic_keyboard
-    - map: ["computerLayerScreen"]
-      sprite: _Forge/Structures/Machines/factions_crew_monitors_screens.rsi
-      state: crew-emp
-    - map: ["computerLayerKeys"]
-      state: emp_key
-    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-      state: generic_panel_open
-  - type: DeviceNetwork
-    deviceNetId: Wireless
-    receiveFrequencyId: CrewEmpireMonitor

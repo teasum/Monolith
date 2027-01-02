@@ -1,17 +1,5 @@
 - type: entity
   parent: ComputerTurretCommandTSF
-  id: ComputerTurretCommandEmpire
-  name: imperial turret command console
-  description: Sets the doctrine and friend or foe list for imperial turrets on this grid. Officers and above can open it.
-  components:
-  - type: TurretCommandServer
-    faction: Empire
-    accent: "#e0c878"
-  - type: AccessReader
-    access: [["EmpireOfficer"]]
-
-- type: entity
-  parent: ComputerTurretCommandTSF
   id: ComputerTurretCommandNT
   name: NanoTrasen turret command console
   description: Sets the doctrine and friend or foe list for NanoTrasen turrets on this grid. The station representative can open it.
@@ -106,16 +94,6 @@
       state: generic_panel_open
 
 # Faction shuttle consoles. Any member of the faction can open one, including cadets.
-- type: entity
-  parent: ComputerTurretCommandEmpire
-  id: ComputerTurretCommandEmpireShuttle
-  name: imperial shuttle turret command console
-  suffix: Shuttle
-  description: Sets the doctrine and friend or foe list for imperial turrets on this shuttle. Any imperial can open it.
-  components:
-  - type: AccessReader
-    access: [["Empire"]]
-
 - type: entity
   parent: ComputerTurretCommandNT
   id: ComputerTurretCommandNTShuttle

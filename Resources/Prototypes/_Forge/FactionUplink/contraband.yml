@@ -3,39 +3,12 @@
 
 - type: entity
   parent: BaseFactionGearOtherFactionT1
-  id: BaseFactionGearImperialT1
-  abstract: true
-  components:
-  - type: Contraband
-    turnInValues:
-      ImperialMark: 0 # own gear is not contraband to its own faction
-
-- type: entity
-  parent: BaseFactionGearOtherFactionT1
   id: BaseFactionGearRenegateT1
   abstract: true
   components:
   - type: Contraband
     turnInValues:
       RenegadeScrip: 0 # own gear is not contraband to its own faction
-
-- type: entity
-  parent: BaseFactionGearOtherFactionT2
-  id: BaseFactionGearImperialT2
-  abstract: true
-  components:
-  - type: Contraband
-    turnInValues:
-      ImperialMark: 0 # own gear is not contraband to its own faction
-
-- type: entity
-  parent: BaseFactionGearOtherFactionT3
-  id: BaseFactionGearImperialT3
-  abstract: true
-  components:
-  - type: Contraband
-    turnInValues:
-      ImperialMark: 0 # own gear is not contraband to its own faction
 
 - type: entity
   parent: BaseFactionGearOtherFactionT2

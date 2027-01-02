@@ -1,0 +1,7 @@
+- type: latheRecipePack
+  id: ForgeTurretEmpire
+  recipes:
+  - WeaponTurretEmpirePacked
+  - WeaponTurretEmpireShotgunPacked
+  - WeaponTurretEmpireSniperPacked
+  - WeaponTurretEmpireMachinegunPacked

@@ -10,11 +10,6 @@
   name: device-frequency-prototype-name-suit-sensors-nt
   frequency: 1248
 
-- type: deviceFrequency
-  id: SuitEmpireSensor
-  name: device-frequency-prototype-name-suit-sensors-empire
-  frequency: 1280
-
 # Crew monitors listen to this for a list of suit sensor statuses
 - type: deviceFrequency
   id: CrewRenegadeMonitor
@@ -26,7 +21,3 @@
   name: device-frequency-prototype-name-crew-monitor-nt
   frequency: 1247
 
-- type: deviceFrequency
-  id: CrewEmpireMonitor
-  name: device-frequency-prototype-name-crew-monitor-empire
-  frequency: 1281

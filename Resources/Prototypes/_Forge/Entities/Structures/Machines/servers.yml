@@ -33,30 +33,6 @@
     pointsPerSecond: 1
     active: true
 
-- type: entity
-  id: ResearchAndDevelopmentServerEmpire
-  parent: BaseRdServerFaction
-  name: Empire R&D server
-  description: Contains the collective knowledge of the Phaethon Dynasty.
-  components:
-  - type: Sprite
-    sprite: _Forge/Structures/Machines/server.rsi
-    layers:
-    - state: server
-    - state: variant-empire
-    - state: server_o
-      map: ["enum.WiresVisualLayers.MaintenancePanel"]
-  - type: TechnologyDatabase
-    supportedDisciplines:
-    - Empire
-    - FactionUniversal
-    - Industrial
-    - ShipArmory
-    - Arsenal
-    - Experimental
-    - CivilianServices
-    - MechaEngineering
-
 #region Crew
 - type: entity
   id: CrewMonitoringRenegadeServer
@@ -94,20 +70,3 @@
       receiveFrequencyId: SuitNanotrasenSensor
       autoConnect: false
 
-- type: entity
-  id: CrewMonitoringEmpireServer
-  parent: [CrewMonitoringServer, BaseStructureDisableToolUse]
-  suffix: Empire
-  name: crew empire monitoring server
-  description: Receives and relays the status of all active empire implant sensors.
-  components:
-    - type: Sprite
-      sprite: _Forge/Structures/Machines/server.rsi
-      layers:
-        - state: server-crew
-        - state: variant-crew-empire
-    - type: DeviceNetwork
-      deviceNetId: Wireless
-      transmitFrequencyId: CrewEmpireMonitor
-      receiveFrequencyId: SuitEmpireSensor
-      autoConnect: false
