@@ -1,16 +1,3 @@
-# region Renegates
-- type: entity
-  parent: [UnsensoredClothingUniformBase, BaseFactionGearRenegateT1]
-  suffix: Ренегаты
-  id: ClothingUniformJumpskirtRenegates
-  name: renegates jumpskirt
-  description: Uniform for elite syndicate operatives performing tactical operations in deep space.
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Uniforms/Jumpskirts/renegateskirt.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Uniforms/Jumpskirts/renegateskirt.rsi
-
 # Harmony Medical Enterprises company
 - type: entity
   parent: ClothingUniformBase

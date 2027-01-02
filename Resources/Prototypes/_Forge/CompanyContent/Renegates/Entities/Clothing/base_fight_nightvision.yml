@@ -1,0 +1,30 @@
+- type: entity
+  id: ClothingNightVision2Renegade
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NightVision
+    relayOverlay: true
+    goggleEffect: true
+    action: ActionToggleNightVision
+    viewCircleRadius: 525
+    viewCircleCount: 2
+    viewCircleSpacing: 400
+    phosphorColor: "#e8c733"
+    lightingColor: "#ffffffca"
+    amplification: 1.2
+- type: entity
+  id: ClothingNightVision4Renegade
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NightVision
+    relayOverlay: true
+    goggleEffect: true
+    action: ActionToggleNightVision
+    viewCircleRadius: 475
+    viewCircleCount: 4
+    viewCircleSpacing: 250
+    phosphorColor: "#e8c733"
+    lightingColor: "#ffffffca"
+    amplification: 1.2

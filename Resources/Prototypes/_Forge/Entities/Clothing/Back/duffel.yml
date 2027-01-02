@@ -1,16 +1,3 @@
-# region Renegate
-- type: entity
-  parent: [ClothingBackpackDuffel, BaseC3Contraband, ContrabandClothing]
-  id: ClothingDuffelRenegade
-  name: duffel renegade
-  suffix: Ренегаты
-  description: A large duffel bag for storing things.
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Back/Duffels/renegade.rsi
-  - type: ExplosionResistance
-    damageCoefficient: 0.9
-
 # region Company
 - type: entity
   parent: ClothingBackpackDuffel

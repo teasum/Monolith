@@ -1,0 +1,75 @@
+- type: entity
+  id: LockerRenBaron
+  parent: [ForgeLockerBaseSecure, LockerSecurity]
+  name: Renegate Baron locker
+  suffix: Ренегаты, Барон
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: renegate_com
+    stateDoorOpen: renegate_com_open
+    stateDoorClosed: renegate_com_door
+  - type: AccessReader
+    access: [["RenegateOfficer"]]
+  - type: StorageFill
+    contents:
+    - id: ClothingOuterHardsuitRenegateCommander
+- type: entity
+  id: LockerRenRnd
+  parent: [ForgeLockerBaseSecure, LockerSecurity]
+  name: Renegate Scientist locker
+  suffix: Ренегаты, Куратор
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: renegate_rnd
+    stateDoorOpen: renegate_rnd_open
+    stateDoorClosed: renegate_rnd_door
+  - type: AccessReader
+    access: [["RenegateOfficer"]]
+- type: entity
+  id: LockerRenCom
+  parent: [ForgeLockerBaseSecure, LockerSecurity]
+  name: Renegate Comander locker
+  suffix: Ренегаты, Смотрящий
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: renegate_idk
+    stateDoorOpen: renegate_idk_open
+    stateDoorClosed: renegate_idk_door
+  - type: AccessReader
+    access: [["RenegateOfficer"]]
+- type: entity
+  id: LockerRenMed
+  parent: [ForgeLockerBaseSecure, LockerSecurity]
+  name: Renegate Medical locker
+  suffix: Ренегаты, Костоправ
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: renegate_med
+    stateDoorOpen: renegate_med_open
+    stateDoorClosed: renegate_med_door
+  - type: AccessReader
+    access: [["Renegate"]]
+- type: entity
+  id: LockerRenSpec
+  parent: [ForgeLockerBaseSecure, LockerSecurity]
+  name: Renegate Specialist locker
+  suffix: Ренегаты, Штейгер
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: renegate_salt
+    stateDoorOpen: renegate_salt_open
+    stateDoorClosed: renegate_salt_door
+  - type: AccessReader
+    access: [["Renegate"]]
+- type: entity
+  id: LockerRen
+  parent: [ForgeLockerBaseSecure, LockerSecurity]
+  name: Renegate locker
+  suffix: Ренегаты
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: renegate
+    stateDoorOpen: renegate_open
+    stateDoorClosed: renegate_door
+  - type: AccessReader
+    access: [["Renegate"]]

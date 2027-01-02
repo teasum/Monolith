@@ -11,10 +11,5 @@
   name: id-card-access-level-turret-command-ussp
 
 - type: accessLevel
-  id: TurretCommandRenegate
-  name: id-card-access-level-turret-command-renegate
-
-- type: accessLevel
   id: TurretCommandVG
   name: id-card-access-level-turret-command-vg
-

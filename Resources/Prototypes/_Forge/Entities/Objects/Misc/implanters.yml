@@ -48,14 +48,6 @@
 
 #region Factions tracking
 - type: entity
-  id: RenegadeTrackingImplanter
-  suffix: renegade tracking
-  parent: BaseImplantOnlyImplanter
-  components:
-  - type: Implanter
-    implant: RenegadeTrackingImplant
-
-- type: entity
   id: NanotrasenTrackingImplanter
   suffix: NT tracking
   parent: BaseImplantOnlyImplanter

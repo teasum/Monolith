@@ -1,0 +1,16 @@
+- type: technology
+  id: ForgeFSGShieldsRenegateT3
+  name: research-technology-forge-fsg-shields-tier3
+  entityIcon: MachineShieldForgeRenegateHeavyCircuitboard
+  discipline: RenegateVouchers
+  tier: 3
+  cost: 65000
+  recipeUnlocks:
+  - MachineShieldForgeRenegateHeavyCircuitboard
+  - MachineShieldForgeRenegatePrismaticCircuitboard
+  - MachineShieldForgeRenegateCollisionCircuitboard
+  - MachineShieldForgeRenegateSkullDebtCircuitboard
+  technologyPrerequisites:
+  - RogueRenegateVouchersAzimutlateT2
+  - UniversalMaterialResearchT2
+  position: 14, 10

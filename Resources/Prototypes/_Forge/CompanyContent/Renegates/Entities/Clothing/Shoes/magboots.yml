@@ -1,0 +1,20 @@
+- type: entity
+  parent: [ClothingShoesBootsMagSecurity, BaseC3Contraband]
+  id: ClothingShoesBootsMagRenegade
+  suffix: Ренегаты
+  name: renegade magboots
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Shoes/Boots/magboots-renegade.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Forge/Clothing/Shoes/Boots/magboots-renegade.rsi
+  - type: Magboots
+    magbootsAlert: MagbootsRenegade
+- type: alert
+  id: MagbootsRenegade
+  icons:
+  - sprite: _Forge/Clothing/Shoes/Boots/magboots-renegade.rsi
+    state: icon-on
+  name: alerts-magboots-name
+  description: alerts-magboots-desc

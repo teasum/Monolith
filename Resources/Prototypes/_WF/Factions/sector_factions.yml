@@ -123,12 +123,13 @@
   company: RedSailCorsairs
   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconRenegates
-  name: wf-sector-faction-renegates
-  color: "#6B2D2D"
-  company: Renegates
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconRenegates
+#   name: wf-sector-faction-renegates
+#   color: "#6B2D2D"
+#   company: Renegates
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconSteelHammerManufacturing

@@ -1,16 +1,3 @@
-#region Renegate
-- type: entity
-  parent: [ClothingBackpack, BaseC3Contraband, ContrabandClothing]
-  id: ClothingBackpackRenegade
-  name: backpack renegade
-  suffix: Ренегаты
-  description: A comfortable and practical backpack.
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Back/Backpacks/renegade.rsi
-  - type: ExplosionResistance
-    damageCoefficient: 0.9
-
 #region Other
 - type: entity
   parent: ClothingBackpack

@@ -1,0 +1,22 @@
+- type: entity
+  parent: [UnsensoredClothingUniformBase, BaseFactionGearRenegateT1]
+  suffix: Ренегаты
+  id: ClothingUniformJumpsuitRenegates
+  name: renegates jumpsuit
+  description: Uniform for renegate operatives performing tactical operations in deep space.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/renegate.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/renegate.rsi
+- type: entity
+  parent: [UnsensoredClothingUniformBase, BaseFactionGearRenegateT1]
+  suffix: Ренегаты
+  id: ClothingUniformSuitRenegates
+  name: renegates suit
+  description: Uniform for renegate operatives performing tactical operations in deep space.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/renegate_suit.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/renegate_suit.rsi

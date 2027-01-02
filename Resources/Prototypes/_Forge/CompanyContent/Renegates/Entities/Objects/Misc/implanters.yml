@@ -1,0 +1,7 @@
+- type: entity
+  id: RenegadeTrackingImplanter
+  suffix: renegade tracking
+  parent: BaseImplantOnlyImplanter
+  components:
+  - type: Implanter
+    implant: RenegadeTrackingImplant

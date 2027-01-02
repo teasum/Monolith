@@ -1,18 +1,3 @@
-# region Renegate
-- type: entity
-  parent: ClothingMaskGasSecurity
-  id: ClothingMaskGasRenegate
-  name: renegates gas mask
-  description: A standard issue renegates gas mask.
-  suffix: Ренегаты
-  components:
-  - type: Item
-    size: Tiny
-  - type: Sprite
-    sprite: _Forge/Clothing/Mask/renegate.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Mask/renegate.rsi
-
 # region Company
 - type: entity
   parent: [ClothingMaskGas, BaseFactionGearOtherFactionT0]

@@ -1,0 +1,10 @@
+- type: entity
+  parent: PosterBase
+  id: PosterRenegate
+  name: Тёмный космос
+  description: "Плакат свободных звёзд"
+  suffix: Ренегаты
+  components:
+    - type: Sprite
+      sprite: _Forge/Structures/Wallmounts/posters.rsi
+      state: ren

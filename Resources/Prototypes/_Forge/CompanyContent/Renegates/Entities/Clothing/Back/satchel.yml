@@ -1,0 +1,11 @@
+- type: entity
+  parent: [ClothingBackpackSatchel, BaseC3Contraband, ContrabandClothing]
+  id: ClothingBackpackSatchelRenegade
+  name: satchel renegade
+  suffix: Ренегаты
+  description: The bag is pleasent to the touch.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Back/Satchels/renegade.rsi
+  - type: ExplosionResistance
+    damageCoefficient: 0.9

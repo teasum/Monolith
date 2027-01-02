@@ -1,14 +1,3 @@
-#region Renegate
-- type: entity
-  parent: [ClothingNeckBase, BaseFactionGearRenegateT1]
-  id: ClothingNeckCloakRenegadePoncho
-  name: renegade poncho
-  suffix: Ренегаты
-  description: Is it legal?
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Neck/Cloaks/Renegade/renegadeponcho.rsi
-
 #region Other
 - type: entity
   parent: ClothingNeckPonchoBlack

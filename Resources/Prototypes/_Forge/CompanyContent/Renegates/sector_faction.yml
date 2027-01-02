@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconRenegates
+  name: wf-sector-faction-renegates
+  color: "#6B2D2D"
+  company: Renegates
+  playerBeacons: true

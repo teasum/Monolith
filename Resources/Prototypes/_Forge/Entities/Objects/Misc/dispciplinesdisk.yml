@@ -86,29 +86,6 @@
     vendPrice: 50000
 
 - type: entity
-  id: DisciplinesDiskRenegate
-  parent: BaseItem
-  name: technology disk (Renegate)
-  description: Disk with Renegates technology.
-  components:
-  - type: DisciplinesDisk
-    disciplines:
-    - RenegateWeaponry
-    - RenegateEquipment
-    - RenegateVouchers
-  - type: Item
-    size: Small
-  - type: Sprite
-    layers:
-    - sprite: Objects/Misc/diskcases.rsi
-      state: icon_base
-    - sprite: _Forge/Objects/Specific/Research/disciplinesdisk.rsi
-      state: noname
-  - type: StaticPrice
-    price: 1000
-    vendPrice: 50000
-
-- type: entity
   id: DisciplinesDiskDrakeIndustries
   parent: BaseItem
   name: technology disk (Drake Industries)

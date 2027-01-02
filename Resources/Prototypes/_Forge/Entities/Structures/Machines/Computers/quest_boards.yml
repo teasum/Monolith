@@ -73,20 +73,3 @@
   - type: PointLight
     color: "#1f9a2a"
 
-- type: entity
-  parent: ForgeBaseQuestBoard
-  id: ForgeQuestBoardRenegate
-  name: Renegade quest board
-  description: A large tactical map where you can take on quests.
-  components:
-  - type: Sprite
-    sprite: _Forge/Structures/Machines/Computers/quest_board.rsi
-    noRot: true
-    layers:
-    - state: computer
-    - state: quest_renegate
-      shader: unshaded
-  - type: WFContractBoard
-    board: Renegate
-  - type: PointLight
-    color: "#6B2D2D"

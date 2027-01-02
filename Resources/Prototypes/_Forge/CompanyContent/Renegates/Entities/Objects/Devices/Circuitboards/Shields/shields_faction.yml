@@ -1,0 +1,36 @@
+- type: entity
+  id: MachineShieldForgeRenegateHeavyCircuitboard
+  parent: MachineShieldFSG420Circuitboard
+  name: Renegate Dust Citadel shield generator board
+  description: A machine board for an RSG-420 Dust Citadel shield generator.
+  components:
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeRenegateHeavy
+    frameSize: 2x2
+- type: entity
+  id: MachineShieldForgeRenegatePrismaticCircuitboard
+  parent: MachineShieldFSG470PCircuitboard
+  name: Renegate Azimuth Veil shield generator board
+  description: A machine board for an RSG-470P Azimuth Veil shield generator.
+  components:
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeRenegatePrismatic
+    frameSize: 2x2
+- type: entity
+  id: MachineShieldForgeRenegateCollisionCircuitboard
+  parent: MachineShieldFSG600CCircuitboard
+  name: Renegate Galandec Spur shield generator board
+  description: A machine board for an RSG-600C Galandec Spur shield generator.
+  components:
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeRenegateCollision
+    frameSize: 2x2
+- type: entity
+  id: MachineShieldForgeRenegateSkullDebtCircuitboard
+  parent: MachineShieldFSG420Circuitboard
+  name: Renegate Skull Debt shield generator board
+  description: A machine board for an RSG-435 Skull Debt shield generator.
+  components:
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeRenegateSkullDebt
+    frameSize: 2x2

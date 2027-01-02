@@ -11,12 +11,3 @@
     prototype:
     - EncryptionKeyTechnicLogistic
 
-- type: company
-  id: Renegates
-  memberLimit: 100
-  form: Antagonist
-  name: Восставшие колонии Ренегатов
-  description: renegate-resistance-description
-  color: "#6B2D2D"
-  icon: ForgeRenegates # Forge-Change: company icon
-  whitelisted: true

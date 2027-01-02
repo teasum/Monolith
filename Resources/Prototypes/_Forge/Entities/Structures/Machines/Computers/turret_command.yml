@@ -24,18 +24,6 @@
 
 - type: entity
   parent: ComputerTurretCommandTSF
-  id: ComputerTurretCommandRenegate
-  name: renegade turret command console
-  description: Sets the doctrine and friend or foe list for renegade turrets on this grid. Officers and above can open it.
-  components:
-  - type: TurretCommandServer
-    faction: Renegate
-    accent: "#d08838"
-  - type: AccessReader
-    access: [["RenegateOfficer"]]
-
-- type: entity
-  parent: ComputerTurretCommandTSF
   id: ComputerTurretCommandPDV
   name: PDV turret command console
   description: Sets the doctrine and friend or foe list for PDV turrets on this grid. Officers and above can open it.
@@ -113,16 +101,6 @@
   components:
   - type: AccessReader
     access: [["USSP"]]
-
-- type: entity
-  parent: ComputerTurretCommandRenegate
-  id: ComputerTurretCommandRenegateShuttle
-  name: renegade shuttle turret command console
-  suffix: Shuttle
-  description: Sets the doctrine and friend or foe list for renegade turrets on this shuttle. Any renegade can open it.
-  components:
-  - type: AccessReader
-    access: [["Renegate"]]
 
 - type: entity
   parent: ComputerTurretCommandPDV

@@ -118,13 +118,6 @@
     state: tl
 
 - type: companyIcon
-  id: ForgeRenegates
-  parent: CompanyIconBase
-  icon:
-    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
-    state: renegates
-
-- type: companyIcon
   id: ForgeTSFCivilian
   parent: CompanyIconBase
   icon:
@@ -172,4 +165,3 @@
   icon:
     sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
     state: reavers
-

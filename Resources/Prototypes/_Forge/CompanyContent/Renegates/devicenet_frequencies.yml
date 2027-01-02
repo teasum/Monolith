@@ -1,0 +1,8 @@
+- type: deviceFrequency
+  id: SuitRenegadeSensor
+  name: device-frequency-prototype-name-suit-sensors-renegade
+  frequency: 1224
+- type: deviceFrequency
+  id: CrewRenegadeMonitor
+  name: device-frequency-prototype-name-crew-monitor-renegade
+  frequency: 1223
