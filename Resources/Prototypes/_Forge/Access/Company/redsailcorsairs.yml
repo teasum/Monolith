@@ -1,0 +1,29 @@
+- type: accessLevel
+  id: RedSailCorsairsTierLow
+  name: id-card-access-level-company-tier-low
+
+- type: accessLevel
+  id: RedSailCorsairsTierMedium
+  name: id-card-access-level-company-tier-medium
+
+- type: accessLevel
+  id: RedSailCorsairsTierHigh
+  name: id-card-access-level-company-tier-high
+
+- type: accessGroup
+  id: RedSailCorsairsTierLow
+  tags:
+  - RedSailCorsairsTierLow
+
+- type: accessGroup
+  id: RedSailCorsairsTierMedium
+  tags:
+  - RedSailCorsairsTierLow
+  - RedSailCorsairsTierMedium
+
+- type: accessGroup
+  id: RedSailCorsairsTierHigh
+  tags:
+  - RedSailCorsairsTierLow
+  - RedSailCorsairsTierMedium
+  - RedSailCorsairsTierHigh

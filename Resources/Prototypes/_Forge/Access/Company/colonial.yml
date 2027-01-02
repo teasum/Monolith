@@ -1,0 +1,29 @@
+- type: accessLevel
+  id: ColonialTierLow
+  name: id-card-access-level-company-tier-low
+
+- type: accessLevel
+  id: ColonialTierMedium
+  name: id-card-access-level-company-tier-medium
+
+- type: accessLevel
+  id: ColonialTierHigh
+  name: id-card-access-level-company-tier-high
+
+- type: accessGroup
+  id: ColonialTierLow
+  tags:
+  - ColonialTierLow
+
+- type: accessGroup
+  id: ColonialTierMedium
+  tags:
+  - ColonialTierLow
+  - ColonialTierMedium
+
+- type: accessGroup
+  id: ColonialTierHigh
+  tags:
+  - ColonialTierLow
+  - ColonialTierMedium
+  - ColonialTierHigh

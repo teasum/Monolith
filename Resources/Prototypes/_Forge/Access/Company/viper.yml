@@ -1,0 +1,29 @@
+- type: accessLevel
+  id: TheViperGroupTierLow
+  name: id-card-access-level-company-tier-low
+
+- type: accessLevel
+  id: TheViperGroupTierMedium
+  name: id-card-access-level-company-tier-medium
+
+- type: accessLevel
+  id: TheViperGroupTierHigh
+  name: id-card-access-level-company-tier-high
+
+- type: accessGroup
+  id: TheViperGroupTierLow
+  tags:
+  - TheViperGroupTierLow
+
+- type: accessGroup
+  id: TheViperGroupTierMedium
+  tags:
+  - TheViperGroupTierLow
+  - TheViperGroupTierMedium
+
+- type: accessGroup
+  id: TheViperGroupTierHigh
+  tags:
+  - TheViperGroupTierLow
+  - TheViperGroupTierMedium
+  - TheViperGroupTierHigh

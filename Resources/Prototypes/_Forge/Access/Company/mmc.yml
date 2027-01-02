@@ -1,0 +1,29 @@
+- type: accessLevel
+  id: MMCTierLow
+  name: id-card-access-level-company-tier-low
+
+- type: accessLevel
+  id: MMCTierMedium
+  name: id-card-access-level-company-tier-medium
+
+- type: accessLevel
+  id: MMCTierHigh
+  name: id-card-access-level-company-tier-high
+
+- type: accessGroup
+  id: MMCTierLow
+  tags:
+  - MMCTierLow
+
+- type: accessGroup
+  id: MMCTierMedium
+  tags:
+  - MMCTierLow
+  - MMCTierMedium
+
+- type: accessGroup
+  id: MMCTierHigh
+  tags:
+  - MMCTierLow
+  - MMCTierMedium
+  - MMCTierHigh

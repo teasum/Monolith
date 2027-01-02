@@ -1,0 +1,29 @@
+- type: accessLevel
+  id: AetherionDynamicsTierLow
+  name: id-card-access-level-company-tier-low
+
+- type: accessLevel
+  id: AetherionDynamicsTierMedium
+  name: id-card-access-level-company-tier-medium
+
+- type: accessLevel
+  id: AetherionDynamicsTierHigh
+  name: id-card-access-level-company-tier-high
+
+- type: accessGroup
+  id: AetherionDynamicsTierLow
+  tags:
+  - AetherionDynamicsTierLow
+
+- type: accessGroup
+  id: AetherionDynamicsTierMedium
+  tags:
+  - AetherionDynamicsTierLow
+  - AetherionDynamicsTierMedium
+
+- type: accessGroup
+  id: AetherionDynamicsTierHigh
+  tags:
+  - AetherionDynamicsTierLow
+  - AetherionDynamicsTierMedium
+  - AetherionDynamicsTierHigh

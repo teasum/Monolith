@@ -1,0 +1,29 @@
+- type: accessLevel
+  id: PLXCORTierLow
+  name: id-card-access-level-company-tier-low
+
+- type: accessLevel
+  id: PLXCORTierMedium
+  name: id-card-access-level-company-tier-medium
+
+- type: accessLevel
+  id: PLXCORTierHigh
+  name: id-card-access-level-company-tier-high
+
+- type: accessGroup
+  id: PLXCORTierLow
+  tags:
+  - PLXCORTierLow
+
+- type: accessGroup
+  id: PLXCORTierMedium
+  tags:
+  - PLXCORTierLow
+  - PLXCORTierMedium
+
+- type: accessGroup
+  id: PLXCORTierHigh
+  tags:
+  - PLXCORTierLow
+  - PLXCORTierMedium
+  - PLXCORTierHigh

@@ -1,0 +1,29 @@
+- type: accessLevel
+  id: WFAsfTierLow
+  name: id-card-access-level-company-tier-low
+
+- type: accessLevel
+  id: WFAsfTierMedium
+  name: id-card-access-level-company-tier-medium
+
+- type: accessLevel
+  id: WFAsfTierHigh
+  name: id-card-access-level-company-tier-high
+
+- type: accessGroup
+  id: WFAsfTierLow
+  tags:
+  - WFAsfTierLow
+
+- type: accessGroup
+  id: WFAsfTierMedium
+  tags:
+  - WFAsfTierLow
+  - WFAsfTierMedium
+
+- type: accessGroup
+  id: WFAsfTierHigh
+  tags:
+  - WFAsfTierLow
+  - WFAsfTierMedium
+  - WFAsfTierHigh

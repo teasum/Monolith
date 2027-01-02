@@ -1,0 +1,29 @@
+- type: accessLevel
+  id: WFUndergroundTierLow
+  name: id-card-access-level-company-tier-low
+
+- type: accessLevel
+  id: WFUndergroundTierMedium
+  name: id-card-access-level-company-tier-medium
+
+- type: accessLevel
+  id: WFUndergroundTierHigh
+  name: id-card-access-level-company-tier-high
+
+- type: accessGroup
+  id: WFUndergroundTierLow
+  tags:
+  - WFUndergroundTierLow
+
+- type: accessGroup
+  id: WFUndergroundTierMedium
+  tags:
+  - WFUndergroundTierLow
+  - WFUndergroundTierMedium
+
+- type: accessGroup
+  id: WFUndergroundTierHigh
+  tags:
+  - WFUndergroundTierLow
+  - WFUndergroundTierMedium
+  - WFUndergroundTierHigh

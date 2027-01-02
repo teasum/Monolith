@@ -1,4 +1,34 @@
 - type: accessLevel
+  id: TSFTierLow
+  name: id-card-access-level-company-tier-low
+
+- type: accessLevel
+  id: TSFTierMedium
+  name: id-card-access-level-company-tier-medium
+
+- type: accessLevel
+  id: TSFTierHigh
+  name: id-card-access-level-company-tier-high
+
+- type: accessGroup
+  id: TSFTierLow
+  tags:
+  - TSFTierLow
+
+- type: accessGroup
+  id: TSFTierMedium
+  tags:
+  - TSFTierLow
+  - TSFTierMedium
+
+- type: accessGroup
+  id: TSFTierHigh
+  tags:
+  - TSFTierLow
+  - TSFTierMedium
+  - TSFTierHigh
+
+- type: accessLevel
   id: TsfDiplomacy
   name: id-card-access-level-tsf-diplomacy
 

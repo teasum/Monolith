@@ -1,0 +1,29 @@
+- type: accessLevel
+  id: TSFHighCommTierLow
+  name: id-card-access-level-company-tier-low
+
+- type: accessLevel
+  id: TSFHighCommTierMedium
+  name: id-card-access-level-company-tier-medium
+
+- type: accessLevel
+  id: TSFHighCommTierHigh
+  name: id-card-access-level-company-tier-high
+
+- type: accessGroup
+  id: TSFHighCommTierLow
+  tags:
+  - TSFHighCommTierLow
+
+- type: accessGroup
+  id: TSFHighCommTierMedium
+  tags:
+  - TSFHighCommTierLow
+  - TSFHighCommTierMedium
+
+- type: accessGroup
+  id: TSFHighCommTierHigh
+  tags:
+  - TSFHighCommTierLow
+  - TSFHighCommTierMedium
+  - TSFHighCommTierHigh
