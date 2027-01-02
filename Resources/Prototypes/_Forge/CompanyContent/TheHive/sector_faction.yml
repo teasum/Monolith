@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconTheHive
+  name: wf-sector-faction-thehive
+  color: "#5918a8"
+  company: TheHive
+  playerBeacons: true

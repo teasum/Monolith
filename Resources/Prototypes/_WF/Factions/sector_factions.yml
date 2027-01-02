@@ -170,12 +170,13 @@
 #   company: TechnicLogistic
 #   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconTheHive
-  name: wf-sector-faction-thehive
-  color: "#5918a8"
-  company: TheHive
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconTheHive
+#   name: wf-sector-faction-thehive
+#   color: "#5918a8"
+#   company: TheHive
+#   playerBeacons: true
 
 #Forge-Change: moved to _Forge/CompanyContent
 # - type: wfSectorFaction

@@ -260,21 +260,22 @@
 #  color: "#DEBC50"
 #   image: /Textures/_Mono/Companies/CMG.png
 
-- type: company
-  id: TheHive
-  form: Protagonist
-  name: Улей # Forge-change: locale The Hive
-  description: The-Hive-description
-  color: "#5918a8"
-  # Forge-change: add icon, note & special's
-  icon: TheHive # Forge-change
-  special:
-  - !type:PlaySpawnSoundSpecial
-    sound:
-      path: /Audio/Ambience/ambimystery.ogg
-      params:
-        volume: -5
-        variation: 0.2
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: TheHive
+#   form: Protagonist
+#   name: Улей # Forge-change: locale The Hive
+#   description: The-Hive-description
+#   color: "#5918a8"
+#   # Forge-change: add icon, note & special's
+#   icon: TheHive # Forge-change
+#   special:
+#   - !type:PlaySpawnSoundSpecial
+#     sound:
+#       path: /Audio/Ambience/ambimystery.ogg
+#       params:
+#         volume: -5
+#         variation: 0.2
 
 # Black Market Companies
 
