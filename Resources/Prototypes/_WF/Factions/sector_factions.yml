@@ -30,12 +30,13 @@
 #   company: Colonial
 #   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconDarkMatterEnterprises
-  name: wf-sector-faction-darkmatterenterprises
-  color: "#BF00B9"
-  company: DarkMatterEnterprises
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconDarkMatterEnterprises
+#   name: wf-sector-faction-darkmatterenterprises
+#   color: "#BF00B9"
+#   company: DarkMatterEnterprises
+#   playerBeacons: true
 
 #Forge-Change: moved to _Forge/CompanyContent
 # - type: wfSectorFaction

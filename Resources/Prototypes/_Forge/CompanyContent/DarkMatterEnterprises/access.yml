@@ -1,0 +1,24 @@
+- type: accessLevel
+  id: DarkMatterEnterprisesTierLow
+  name: id-card-access-level-company-tier-low
+- type: accessLevel
+  id: DarkMatterEnterprisesTierMedium
+  name: id-card-access-level-company-tier-medium
+- type: accessLevel
+  id: DarkMatterEnterprisesTierHigh
+  name: id-card-access-level-company-tier-high
+- type: accessGroup
+  id: DarkMatterEnterprisesTierLow
+  tags:
+  - DarkMatterEnterprisesTierLow
+- type: accessGroup
+  id: DarkMatterEnterprisesTierMedium
+  tags:
+  - DarkMatterEnterprisesTierLow
+  - DarkMatterEnterprisesTierMedium
+- type: accessGroup
+  id: DarkMatterEnterprisesTierHigh
+  tags:
+  - DarkMatterEnterprisesTierLow
+  - DarkMatterEnterprisesTierMedium
+  - DarkMatterEnterprisesTierHigh

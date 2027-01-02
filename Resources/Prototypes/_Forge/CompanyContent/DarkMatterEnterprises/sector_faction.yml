@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconDarkMatterEnterprises
+  name: wf-sector-faction-darkmatterenterprises
+  color: "#BF00B9"
+  company: DarkMatterEnterprises
+  playerBeacons: true
