@@ -6,13 +6,6 @@
   isShaded: true
 
 - type: companyIcon
-  id: SteelHammerManufacturing
-  parent: CompanyIconBase
-  icon:
-    sprite: /Textures/_Forge/Interface/Misc/company_icons.rsi
-    state: shm
-
-- type: companyIcon
   id: DarkMatterEnterprises
   parent: CompanyIconBase
   icon:

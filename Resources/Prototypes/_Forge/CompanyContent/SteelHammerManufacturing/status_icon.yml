@@ -1,0 +1,6 @@
+- type: companyIcon
+  id: SteelHammerManufacturing
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons.rsi
+    state: shm

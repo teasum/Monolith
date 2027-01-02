@@ -1,0 +1,24 @@
+- type: accessLevel
+  id: SteelHammerManufacturingTierLow
+  name: id-card-access-level-company-tier-low
+- type: accessLevel
+  id: SteelHammerManufacturingTierMedium
+  name: id-card-access-level-company-tier-medium
+- type: accessLevel
+  id: SteelHammerManufacturingTierHigh
+  name: id-card-access-level-company-tier-high
+- type: accessGroup
+  id: SteelHammerManufacturingTierLow
+  tags:
+  - SteelHammerManufacturingTierLow
+- type: accessGroup
+  id: SteelHammerManufacturingTierMedium
+  tags:
+  - SteelHammerManufacturingTierLow
+  - SteelHammerManufacturingTierMedium
+- type: accessGroup
+  id: SteelHammerManufacturingTierHigh
+  tags:
+  - SteelHammerManufacturingTierLow
+  - SteelHammerManufacturingTierMedium
+  - SteelHammerManufacturingTierHigh

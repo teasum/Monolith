@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconSteelHammerManufacturing
+  name: wf-sector-faction-steelhammermanufacturing
+  color: "#92a2a1"
+  company: SteelHammerManufacturing
+  playerBeacons: true

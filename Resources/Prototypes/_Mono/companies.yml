@@ -78,14 +78,15 @@
 #     prototype:
 #     - EncryptionKeyDrakeIndustries
 
-- type: company
-  id: SteelHammerManufacturing
-  name: Steel Hammer Manufacturing
-  description: steel-hammer-description
-  color: "#92a2a1"
-  image: /Textures/_Mono/Companies/steel_hammer.png
-  # Forge-change: add icon & note
-  icon: SteelHammerManufacturing
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: SteelHammerManufacturing
+#   name: Steel Hammer Manufacturing
+#   description: steel-hammer-description
+#   color: "#92a2a1"
+#   image: /Textures/_Mono/Companies/steel_hammer.png
+#   # Forge-change: add icon & note
+#   icon: SteelHammerManufacturing
 
 #Forge-Change: moved to _Forge/CompanyContent
 # - type: company
