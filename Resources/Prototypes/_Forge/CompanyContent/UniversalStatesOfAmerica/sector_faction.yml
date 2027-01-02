@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconUniversalStatesOfAmerica
+  name: wf-sector-faction-universalstatesofamerica
+  color: "#0A3161"
+  company: UniversalStatesOfAmerica
+  playerBeacons: true

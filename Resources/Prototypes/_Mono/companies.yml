@@ -175,18 +175,19 @@
 
 # Minor companies
 
-- type: company
-  id: UniversalStatesOfAmerica
-  name: Universal States of America
-  description: universal-states-of-america-description
-  color: "#0A3161"
-  image: /Textures/_Mono/Companies/UNSA.png
-  # Forge-change: add icon & special's
-  icon: UniversalStatesOfAmerica
-  special:
-  - !type:GiveItemSpecial
-    prototype:
-    - EncryptionKeyUNSA
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: UniversalStatesOfAmerica
+#   name: Universal States of America
+#   description: universal-states-of-america-description
+#   color: "#0A3161"
+#   image: /Textures/_Mono/Companies/UNSA.png
+#   # Forge-change: add icon & special's
+#   icon: UniversalStatesOfAmerica
+#   special:
+#   - !type:GiveItemSpecial
+#     prototype:
+#     - EncryptionKeyUNSA
 
 - type: company
   id: CivilDefenseMilita

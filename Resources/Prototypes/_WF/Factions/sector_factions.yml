@@ -196,12 +196,13 @@
 #   company: UllmanIndustries
 #   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconUniversalStatesOfAmerica
-  name: wf-sector-faction-universalstatesofamerica
-  color: "#0A3161"
-  company: UniversalStatesOfAmerica
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconUniversalStatesOfAmerica
+#   name: wf-sector-faction-universalstatesofamerica
+#   color: "#0A3161"
+#   company: UniversalStatesOfAmerica
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconWFAds

@@ -1,0 +1,6 @@
+- type: radioChannel
+  id: UNSA
+  name: chat-radio-unsa
+  keycode: 'ъ'
+  frequency: 7007
+  color: "#0A3161"

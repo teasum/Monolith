@@ -1,0 +1,6 @@
+- type: companyIcon
+  id: UniversalStatesOfAmerica
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons.rsi
+    state: unsa
