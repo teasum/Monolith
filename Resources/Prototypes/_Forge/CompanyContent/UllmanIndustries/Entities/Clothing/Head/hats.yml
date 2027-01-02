@@ -1,0 +1,13 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretUI
+  name: beret U.I.
+  description: Dark beret with the logo of Ullman Industries. Why do smugglers stand out?
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Head/Hats/ui_beret.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Head/Hats/ui_beret.rsi
+  - type: StaticPrice
+    price: 80
+    vendPrice: 120

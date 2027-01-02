@@ -1,0 +1,19 @@
+- type: company
+  id: UllmanIndustries
+  name: Ullman Industries
+  description: ullman-industries-description
+  color: "#52326A"
+  image: /Textures/_Mono/Companies/ullman_industries.png
+  # Forge-change: add icon & special's
+  whitelisted: true
+  icon: UllmanIndustries
+  special:
+  - !type:GiveItemSpecial
+    prototype:
+    - EncryptionKeyUllmanIndustries
+  - !type:PlaySpawnSoundSpecial
+    sound:
+      path: /Audio/Ambience/Antag/pirate_start.ogg
+      params:
+        volume: -5
+        variation: 0.2

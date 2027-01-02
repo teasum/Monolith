@@ -332,36 +332,6 @@
   - CivilDefenseMilitaTierHigh
 
 - type: accessLevel
-  id: UllmanIndustriesTierLow
-  name: id-card-access-level-company-tier-low
-
-- type: accessLevel
-  id: UllmanIndustriesTierMedium
-  name: id-card-access-level-company-tier-medium
-
-- type: accessLevel
-  id: UllmanIndustriesTierHigh
-  name: id-card-access-level-company-tier-high
-
-- type: accessGroup
-  id: UllmanIndustriesTierLow
-  tags:
-  - UllmanIndustriesTierLow
-
-- type: accessGroup
-  id: UllmanIndustriesTierMedium
-  tags:
-  - UllmanIndustriesTierLow
-  - UllmanIndustriesTierMedium
-
-- type: accessGroup
-  id: UllmanIndustriesTierHigh
-  tags:
-  - UllmanIndustriesTierLow
-  - UllmanIndustriesTierMedium
-  - UllmanIndustriesTierHigh
-
-- type: accessLevel
   id: NosskeEienResearchandDevelopmentTierLow
   name: id-card-access-level-company-tier-low
 

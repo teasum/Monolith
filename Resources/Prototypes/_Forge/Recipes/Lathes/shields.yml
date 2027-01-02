@@ -75,28 +75,8 @@
 
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
-  id: MachineShieldForgeUllmanHeavyCircuitboard
-  result: MachineShieldForgeUllmanHeavyCircuitboard
-
-- type: latheRecipe
-  parent: BaseGoldCircuitboardRecipe
-  id: MachineShieldForgeUllmanPrismaticCircuitboard
-  result: MachineShieldForgeUllmanPrismaticCircuitboard
-
-- type: latheRecipe
-  parent: BaseGoldCircuitboardRecipe
-  id: MachineShieldForgeUllmanCollisionCircuitboard
-  result: MachineShieldForgeUllmanCollisionCircuitboard
-
-- type: latheRecipe
-  parent: BaseGoldCircuitboardRecipe
   id: MachineShieldForgeViperKiteCircuitboard
   result: MachineShieldForgeViperKiteCircuitboard
-
-- type: latheRecipe
-  parent: BaseGoldCircuitboardRecipe
-  id: MachineShieldForgeUllmanLockboxCircuitboard
-  result: MachineShieldForgeUllmanLockboxCircuitboard
 
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe

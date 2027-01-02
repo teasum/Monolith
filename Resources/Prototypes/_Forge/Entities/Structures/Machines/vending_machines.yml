@@ -135,34 +135,6 @@
     requiredCompany: TheViperGroup
 
 - type: entity
-  parent: [VendingMachineWallmount, BaseStructureDisableToolUse, BaseStructureAccessReaderImmuneToEmag]
-  id: VendingMachineCompanyUllman
-  name: U.I. Vendor
-  description: Sells various U.I. equipment.
-  components:
-  - type: VendingMachine
-    pack: CompanyVendInventoryUllman
-    requiresCash: true
-    offState: off
-    brokenState: broken
-    normalState: normal-unshaded
-    denyState: deny-unshaded
-  - type: MarketModifier
-    mod: 8
-  - type: Sprite
-    sprite: _Forge/Structures/Machines/VendingMachines/wallullman.rsi
-    layers:
-    - state: "off"
-      map: ["enum.VendingMachineVisualLayers.Base"]
-    - state: "off"
-      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
-      shader: unshaded
-    - state: panel
-      map: ["enum.WiresVisualLayers.MaintenancePanel"]
-  - type: AccessReader
-    requiredCompany: UllmanIndustries
-
-- type: entity
   parent: [VendingMachineAstroVend, BaseStructureDisableToolUse, BaseStructureAccessReaderImmuneToEmag]
   id: VendingMachineNanotrasen
   name: Nanotrasen Vendor

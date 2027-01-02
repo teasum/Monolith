@@ -44,27 +44,6 @@
     vendPrice: 50000
 
 - type: entity
-  id: DisciplinesDiskUllman
-  parent: BaseItem
-  name: technology disk (U.I.)
-  description: Disk with Ullman Industries technology.
-  components:
-  - type: DisciplinesDisk
-    disciplines:
-    - Ullman
-  - type: Item
-    size: Small
-  - type: Sprite
-    layers:
-    - sprite: Objects/Misc/diskcases.rsi
-      state: icon_base
-    - sprite: _Forge/Objects/Specific/Research/disciplinesdisk.rsi
-      state: ullman
-  - type: StaticPrice
-    price: 1000
-    vendPrice: 50000
-
-- type: entity
   id: DisciplinesDiskNanotrasen
   parent: BaseItem
   name: technology disk (NT)

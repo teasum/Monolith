@@ -185,12 +185,13 @@
 #   company: USSP
 #   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconUllmanIndustries
-  name: wf-sector-faction-ullmanindustries
-  color: "#52326A"
-  company: UllmanIndustries
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconUllmanIndustries
+#   name: wf-sector-faction-ullmanindustries
+#   color: "#52326A"
+#   company: UllmanIndustries
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconUniversalStatesOfAmerica

@@ -51,3 +51,19 @@
   technologyPrerequisites:
   - UllmanWeaponHiEnd
   position: 16, 1
+- type: technology
+  id: ForgeFSGShieldsUllmanT3
+  name: research-technology-forge-fsg-shields-tier3
+  entityIcon: MachineShieldForgeUllmanHeavyCircuitboard
+  discipline: Ullman
+  tier: 3
+  cost: 65000
+  recipeUnlocks:
+  - MachineShieldForgeUllmanHeavyCircuitboard
+  - MachineShieldForgeUllmanPrismaticCircuitboard
+  - MachineShieldForgeUllmanCollisionCircuitboard
+  - MachineShieldForgeUllmanLockboxCircuitboard
+  technologyPrerequisites:
+  - UllmanPulseAdv
+  - UniversalMaterialResearchT2
+  position: -7, -6

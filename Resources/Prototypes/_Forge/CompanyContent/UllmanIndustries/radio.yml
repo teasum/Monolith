@@ -1,0 +1,6 @@
+- type: radioChannel
+  id: Ullman
+  name: chat-radio-ullman
+  keycode: 'л'
+  frequency: 7005
+  color: "#52326A"

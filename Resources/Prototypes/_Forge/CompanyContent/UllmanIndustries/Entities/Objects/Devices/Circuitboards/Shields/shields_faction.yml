@@ -1,0 +1,36 @@
+- type: entity
+  id: MachineShieldForgeUllmanHeavyCircuitboard
+  parent: MachineShieldFSG420Circuitboard
+  name: Ullman Indigo Bulwark shield generator board
+  description: A machine board for a UIS SGD-440 Indigo Bulwark shield generator.
+  components:
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeUllmanHeavy
+    frameSize: 2x2
+- type: entity
+  id: MachineShieldForgeUllmanPrismaticCircuitboard
+  parent: MachineShieldFSG470PCircuitboard
+  name: Ullman Clause Lattice shield generator board
+  description: A machine board for a UIS SGD-470P Clause Lattice shield generator.
+  components:
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeUllmanPrismatic
+    frameSize: 2x2
+- type: entity
+  id: MachineShieldForgeUllmanCollisionCircuitboard
+  parent: MachineShieldFSG600CCircuitboard
+  name: Ullman Kinetic Escrow Ram shield generator board
+  description: A machine board for a UIS SGD-600C Kinetic Escrow Ram shield generator.
+  components:
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeUllmanCollision
+    frameSize: 2x2
+- type: entity
+  id: MachineShieldForgeUllmanLockboxCircuitboard
+  parent: MachineShieldFSG470PCircuitboard
+  name: Ullman Lockbox shield generator board
+  description: A machine board for a UIS SGD-435 Lockbox shield generator.
+  components:
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeUllmanLockbox
+    frameSize: 2x2

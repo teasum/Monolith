@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconUllmanIndustries
+  name: wf-sector-faction-ullmanindustries
+  color: "#52326A"
+  company: UllmanIndustries
+  playerBeacons: true

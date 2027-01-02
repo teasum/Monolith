@@ -1,0 +1,15 @@
+- type: entity
+  id: ClothingNightVision2Ullman
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NightVision
+    relayOverlay: true
+    goggleEffect: true
+    action: ActionToggleNightVision
+    viewCircleRadius: 525
+    viewCircleCount: 2
+    viewCircleSpacing: 400
+    phosphorColor: "#c2ffc2"
+    lightingColor: "#0EFFFFFF"
+    amplification: 1.2

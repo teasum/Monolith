@@ -245,10 +245,6 @@
 - type: Tag
   id: AncientBattery
 
-# Ullman Industries
-- type: Tag
-  id: ForgeMagazineUllman135x110mm
-
 - type: Tag
   id: SeismicCharge
 
