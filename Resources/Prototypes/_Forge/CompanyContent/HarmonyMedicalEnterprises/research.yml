@@ -1,3 +1,15 @@
+- type: techDiscipline
+  id: HME
+  name: research-discipline-HME
+  color: "#FF8C00"
+  icon:
+    sprite: _Forge/Interface/Misc/company_icons.rsi
+    state: harmony
+  tierPrerequisites:
+    1: 0
+    2: 0.5
+    3: 0.5
+  uiName: HME
 - type: technology
   id: HMEIndustrialProductionMedpacks
   name: research-technology-industrial-production-medpacks

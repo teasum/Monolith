@@ -1,0 +1,9 @@
+- type: vendingMachineInventory
+  id: CompanyVendInventoryHarmony
+  startingInventory:
+    TelecomServerFlatpack: 1
+    EncryptionKeyHarmony: 4
+    DisciplinesDiskHME: 4
+    ClothingUniformJumpsuitHME: 4
+    ClothingUniformJumpskirtHME: 4
+    ClothingHeadHatBeretHME: 4

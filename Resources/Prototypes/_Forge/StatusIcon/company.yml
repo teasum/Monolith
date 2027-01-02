@@ -13,13 +13,6 @@
     state: shm
 
 - type: companyIcon
-  id: HarmonyMedicalEnterprises
-  parent: CompanyIconBase
-  icon:
-    sprite: /Textures/_Forge/Interface/Misc/company_icons.rsi
-    state: harmony
-
-- type: companyIcon
   id: MidnightArmsCo
   parent: CompanyIconBase
   icon:

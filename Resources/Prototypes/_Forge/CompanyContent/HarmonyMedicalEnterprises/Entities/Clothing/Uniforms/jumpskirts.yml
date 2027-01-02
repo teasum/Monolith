@@ -1,0 +1,13 @@
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpskirtHME
+  name: HME jumpskirt
+  description: HME-jumpskirt-desc
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Uniforms/Jumpskirts/hme_skirt.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Uniforms/Jumpskirts/hme_skirt.rsi
+  - type: StaticPrice
+    price: 80
+    vendPrice: 250

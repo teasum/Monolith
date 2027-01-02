@@ -41,13 +41,6 @@
   frequency: 7007
   color: "#0A3161"
 
-- type: radioChannel
-  id: Harmony
-  name: chat-radio-harmony
-  keycode: 'е'
-  frequency: 7009
-  color: "#FF8C00"
-
 # region Custom
 # Popular handheld / custom-key frequencies. Players pick one and tell others.
 - type: radioFrequencyPresetList

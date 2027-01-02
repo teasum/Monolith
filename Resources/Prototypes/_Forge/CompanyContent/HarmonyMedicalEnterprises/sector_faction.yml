@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconHarmonyMedicalEnterprises
+  name: wf-sector-faction-harmonymedicalenterprises
+  color: "#FC7303"
+  company: HarmonyMedicalEnterprises
+  playerBeacons: true

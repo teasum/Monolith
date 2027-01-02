@@ -1,0 +1,24 @@
+- type: accessLevel
+  id: HarmonyMedicalEnterprisesTierLow
+  name: id-card-access-level-company-tier-low
+- type: accessLevel
+  id: HarmonyMedicalEnterprisesTierMedium
+  name: id-card-access-level-company-tier-medium
+- type: accessLevel
+  id: HarmonyMedicalEnterprisesTierHigh
+  name: id-card-access-level-company-tier-high
+- type: accessGroup
+  id: HarmonyMedicalEnterprisesTierLow
+  tags:
+  - HarmonyMedicalEnterprisesTierLow
+- type: accessGroup
+  id: HarmonyMedicalEnterprisesTierMedium
+  tags:
+  - HarmonyMedicalEnterprisesTierLow
+  - HarmonyMedicalEnterprisesTierMedium
+- type: accessGroup
+  id: HarmonyMedicalEnterprisesTierHigh
+  tags:
+  - HarmonyMedicalEnterprisesTierLow
+  - HarmonyMedicalEnterprisesTierMedium
+  - HarmonyMedicalEnterprisesTierHigh

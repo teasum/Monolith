@@ -86,18 +86,19 @@
   # Forge-change: add icon & note
   icon: SteelHammerManufacturing
 
-- type: company
-  id: HarmonyMedicalEnterprises
-  name: Harmony Medical Enterprises
-  description: harmony-medical-enterprises-description
-  color: "#FC7303"
-  image: /Textures/_Mono/Companies/HME.png
-  # Forge-change: add icon, note & special's
-  icon: HarmonyMedicalEnterprises
-  special:
-  - !type:GiveItemSpecial
-    prototype:
-    - EncryptionKeyHarmony
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: HarmonyMedicalEnterprises
+#   name: Harmony Medical Enterprises
+#   description: harmony-medical-enterprises-description
+#   color: "#FC7303"
+#   image: /Textures/_Mono/Companies/HME.png
+#   # Forge-change: add icon, note & special's
+#   icon: HarmonyMedicalEnterprises
+#   special:
+#   - !type:GiveItemSpecial
+#     prototype:
+#     - EncryptionKeyHarmony
 
 - type: company
   id: MidnightArmsCo

@@ -1,20 +1,4 @@
 # region Company
-# Harmony Medical Enterprises company
-- type: entity
-  parent: ClothingHeadBase
-  id: ClothingHeadHatBeretHME
-  name: HME beret
-  description: HME-beret-desc
-  suffix: HME
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Head/Hats/hme_beret.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Head/Hats/hme_beret.rsi
-  - type: StaticPrice
-    price: 80
-    vendPrice: 250
-
 # region U.I.
 - type: entity
   parent: ClothingHeadBase

@@ -44,12 +44,13 @@
 #   company: DrakeIndustries
 #   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconHarmonyMedicalEnterprises
-  name: wf-sector-faction-harmonymedicalenterprises
-  color: "#FC7303"
-  company: HarmonyMedicalEnterprises
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconHarmonyMedicalEnterprises
+#   name: wf-sector-faction-harmonymedicalenterprises
+#   color: "#FC7303"
+#   company: HarmonyMedicalEnterprises
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconHorizonEnergy
