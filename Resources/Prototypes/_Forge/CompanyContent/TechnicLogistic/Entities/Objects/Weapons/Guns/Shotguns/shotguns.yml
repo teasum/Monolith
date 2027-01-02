@@ -1,31 +1,3 @@
-# - type: entity
-#   parent: [ NFBaseWeaponFrameShotgun, BaseC1Contraband ]
-#   id: WeaponShotgunKS23
-#   name: Shotgun KS23
-#   components:
-#   - type: Sprite
-#     sprite: _Forge/Objects/Weapons/Guns/Shotguns/ks23.rsi
-#     scale: 0.8, 0.8
-#     state: icon
-#   - type: Item
-#     size: Normal
-#     shape:
-#     - 0,0,3,0
-#   - type: Clothing
-#     sprite: _Forge/Objects/Weapons/Guns/Shotguns/ks23.rsi
-#   - type: Gun
-#     fireRate: 1
-#   - type: BallisticAmmoProvider
-#     whitelist:
-#       tags:
-#       - ShellKS23
-#     capacity: 4
-#     proto: ShellKS23Base
-#   - type: ContainerContainer
-#     containers:
-#       ballistic-ammo: !type:Container
-#         ents: []
-
 - type: entity
   name: KD12
   parent: ForgeBaseWeaponFrameShotgun
@@ -54,7 +26,6 @@
     containers:
       ballistic-ammo: !type:Container
         ents: []
-
 - type: entity
   name: KD12Medic
   parent: ForgeBaseWeaponFrameShotgun
@@ -83,7 +54,6 @@
     containers:
       ballistic-ammo: !type:Container
         ents: []
-
 - type: entity
   name: Отбойник
   parent: [BaseItem, ForgeBaseWeaponFrameShotgunWieldable, BaseC2Contraband]
@@ -151,7 +121,6 @@
     sprintModifier: 0.95
   - type: PirateBountyItem
     id: FTechLogisticGuns
-
 - type: entity
   name: Suppressor
   parent: [BaseItem, ForgeBaseWeaponFrameShotgunWieldable, BaseC2Contraband]
@@ -215,7 +184,6 @@
   - type: ClothingSpeedModifier
     walkModifier: 0.95
     sprintModifier: 0.95
-
 - type: entity
   id: WeaponShotgunChimera
   parent: [ ForgeBaseWeaponShotgunChamber50, ForgeBaseWeaponFrameShotgunWieldable ]
@@ -239,4 +207,3 @@
     sprite: _Forge/Objects/Weapons/Guns/Shotguns/chimera.rsi
   - type: PirateBountyItem
     id: FTechLogisticGuns
-

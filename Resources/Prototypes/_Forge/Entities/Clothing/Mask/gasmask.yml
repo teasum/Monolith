@@ -1,19 +1,5 @@
 # region Company
 - type: entity
-  parent: [ClothingMaskGas, BaseFactionGearOtherFactionT0]
-  id: ClothingMaskGasTL
-  name: gas mask TL
-  suffix: TechnicLogistic
-  description: A standard issue TechnicLogistic gas mask.
-  components:
-  - type: Item
-    size: Tiny
-  - type: Sprite
-    sprite: _Forge/Clothing/Mask/mask_techniclogistic.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Mask/mask_techniclogistic.rsi
-
-- type: entity
   parent: ClothingMaskGasSecurity
   id: ClothingMaskGasUllman
   name: ullman gas mask

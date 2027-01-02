@@ -1,15 +1,4 @@
 # region Company
-- type: entity
-  parent: [ClothingEyesGlassesSecurity, BaseFactionGearOtherFactionT0]
-  id: ClothingEyesGlassesTL
-  name: glasses TL
-  suffix: TechnicLogistic
-  description: There is an incomprehensible engraving on the glasses; all I can make out is the word "Nian"
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Eyes/Goggles/glasses_techniclogistic.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Eyes/Goggles/glasses_techniclogistic.rsi
 
 #region Other
 - type: entity

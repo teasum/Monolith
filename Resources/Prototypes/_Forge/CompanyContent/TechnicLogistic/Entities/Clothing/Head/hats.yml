@@ -1,0 +1,11 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretTL
+  name: Sub-lieutenant beret
+  suffix: TechnicLogistic
+  description: Takes the officer rank of sub-lieutenants of the Self-Defense Forces TechnicLogistic.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Head/Hats/beret_techniclogistic.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Head/Hats/beret_techniclogistic.rsi

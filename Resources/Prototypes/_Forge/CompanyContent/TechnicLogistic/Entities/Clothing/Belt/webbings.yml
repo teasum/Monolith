@@ -1,0 +1,11 @@
+- type: entity
+  parent: NFClothingBeltStorageBase
+  id: ClothingBeltTL
+  name: РПС TechnicLogistic
+  suffix: TechnicLogistic
+  description: Unloading of self-defense forces fighters TechnicLogistic.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Belt/belt_techniclogistic.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Belt/belt_techniclogistic.rsi

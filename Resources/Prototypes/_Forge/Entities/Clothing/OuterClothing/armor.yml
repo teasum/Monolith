@@ -1,18 +1,4 @@
 # region Company
-- type: entity
-  parent: [ClothingOuterArmorHoS, ClothingOuterStorageBase, ClothingArmorPlate, BaseFactionGearOtherFactionT0]
-  id: ClothingOuterArmorTL
-  name: Self-Defense TechnicLogistic
-  suffix: TechnicLogistic
-  description: TechnicLogistic Self-Defense Forces Bulletproof Vest.
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/OuterClothing/Armor/vest_techniclogistic.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/OuterClothing/Armor/vest_techniclogistic.rsi
-    equippedState: equipped-OUTHERCLOTHING
-  - type: Armor
-    coverage: [Torso, Arm, Leg]
 
 #region Other
 - type: entity

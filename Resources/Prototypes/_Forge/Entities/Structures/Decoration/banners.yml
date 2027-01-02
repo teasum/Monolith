@@ -10,16 +10,6 @@
     state: banner_scraptech
 
 - type: entity
-  id: BannerTL
-  parent: BannerBase
-  name: Banner TL
-  description: Banner of the advanced military-industrial corporation TechnicLogistic.
-  components:
-  - type: Sprite
-    sprite: _Forge/Structures/Decoration/banner.rsi
-    state: banner_tl
-
-- type: entity
   id: BannerDaybreak
   parent: BannerBase
   name: Banner Daybreak

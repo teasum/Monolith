@@ -153,12 +153,13 @@
   company: TSFHighComm
   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconTechnicLogistic
-  name: wf-sector-faction-techniclogistic
-  color: "#83489d"
-  company: TechnicLogistic
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconTechnicLogistic
+#   name: wf-sector-faction-techniclogistic
+#   color: "#83489d"
+#   company: TechnicLogistic
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconTheHive

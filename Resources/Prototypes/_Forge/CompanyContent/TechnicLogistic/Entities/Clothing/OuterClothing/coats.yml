@@ -1,0 +1,11 @@
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatLongCoatTL
+  name: coat TL
+  suffix: TechnicLogistic
+  description: coat TL
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/OuterClothing/Coats/coat_techniclogistic.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/OuterClothing/Coats/coat_techniclogistic.rsi

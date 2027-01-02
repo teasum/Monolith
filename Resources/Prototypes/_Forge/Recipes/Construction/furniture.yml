@@ -29,13 +29,3 @@
             max: 5
         offset: 0
 
-- type: entity
-  parent: BaseFlagForge
-  id: TLFlag
-  name: флаг TechnicLogistic
-  description: Выглядит довольно странно... Судя по всему в конструкции присутствует тритий.
-  components:
-  - type: Sprite
-    sprite: _Forge/Structures/Wallmounts/flags.rsi
-    state: techniclogistic_flag
-

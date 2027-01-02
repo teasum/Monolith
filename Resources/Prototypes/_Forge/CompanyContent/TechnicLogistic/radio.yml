@@ -1,0 +1,6 @@
+- type: radioChannel
+  id: TL
+  name: chat-radio-tl
+  keycode: 'ж'
+  frequency: 7008
+  color: "#83489d"

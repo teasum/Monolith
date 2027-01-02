@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconTechnicLogistic
+  name: wf-sector-faction-techniclogistic
+  color: "#83489d"
+  company: TechnicLogistic
+  playerBeacons: true

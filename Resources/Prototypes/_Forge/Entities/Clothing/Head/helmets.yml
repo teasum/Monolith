@@ -1,15 +1,4 @@
 # region Company
-- type: entity
-  parent: ClothingHeadHelmetMercenary
-  id: ClothingHeadHelmetTL
-  name: Forces TechnicLogistic
-  suffix: TechnicLogistic
-  description: TechnicLogistic Self-Defense Forces helmet.
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Head/Helmets/helmet_techniclogistic.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Head/Helmets/helmet_techniclogistic.rsi
 
 #region Other
 - type: entity

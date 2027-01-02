@@ -1,0 +1,13 @@
+- type: entity
+  parent: ClothingBackpackDuffel
+  id: ClothingBackpackDuffelTL
+  name:  Back TechnicLogistic
+  suffix: TechnicLogistic
+  description: A large duffel bag for holding any army goods.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Back/Duffels/duffel_bag_techniclogistic.rsi
+  - type: Storage
+    grid:
+    - 0,0,7,4
+    maxItemSize: Huge

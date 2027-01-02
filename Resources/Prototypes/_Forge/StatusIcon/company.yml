@@ -104,13 +104,6 @@
     state: tech_tree
 
 - type: companyIcon
-  id: TL
-  parent: CompanyIconBase
-  icon:
-    sprite: /Textures/_Forge/Interface/Misc/company_icons.rsi
-    state: tl
-
-- type: companyIcon
   id: ForgeTSFCivilian
   parent: CompanyIconBase
   icon:

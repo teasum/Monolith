@@ -1,18 +1,6 @@
 # region Company
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitTL
-  name: uniform TL
-  suffix: TechnicLogistic
-  description: Advanced armored jumpsuit used by special forces in special operations.
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Uniforms/Jumpsuits/jumpsuit_techniclogistic.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Uniforms/Jumpsuits/jumpsuit_techniclogistic.rsi
-
-- type: entity
-  parent: ClothingUniformBase
   id: ClothingUniformJumpsuitViperGroupTankTop
   name: Viper tank top
   description: VG-jumpsuit-desc
