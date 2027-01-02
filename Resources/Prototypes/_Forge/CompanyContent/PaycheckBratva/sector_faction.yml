@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconpaycheckbratva
+  name: wf-sector-faction-paycheckbratva
+  color: "#971f47"
+  company: paycheckbratva
+  playerBeacons: true

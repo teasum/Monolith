@@ -273,18 +273,19 @@
 
 # Black Market Companies
 
-- type: company
-  id: paycheckbratva
-  name: Paycheck Bratva
-  description: paycheck-bratva-description
-  color: "#971f47"
-  # Forge-change: add icon, note & special's
-  note: paycheck-bratva-company-note
-  icon: Paycheck
-  special:
-  - !type:GiveItemSpecial
-    prototype:
-    - EncryptionKeyPaycheckBratva
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: paycheckbratva
+#   name: Paycheck Bratva
+#   description: paycheck-bratva-description
+#   color: "#971f47"
+#   # Forge-change: add icon, note & special's
+#   note: paycheck-bratva-company-note
+#   icon: Paycheck
+#   special:
+#   - !type:GiveItemSpecial
+#     prototype:
+#     - EncryptionKeyPaycheckBratva
 
 - type: company
   id: CerberusSurplusProvisions

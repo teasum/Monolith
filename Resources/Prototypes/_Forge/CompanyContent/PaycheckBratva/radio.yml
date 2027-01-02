@@ -1,0 +1,6 @@
+- type: radioChannel
+  id: PaycheckBratva
+  name: chat-radio-paycheck
+  keycode: 'б'
+  frequency: 7002
+  color: "#971f47"

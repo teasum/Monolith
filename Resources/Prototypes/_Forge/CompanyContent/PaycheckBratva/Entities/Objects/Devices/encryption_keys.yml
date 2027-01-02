@@ -1,0 +1,19 @@
+- type: entity
+  parent: EncryptionKey
+  id: EncryptionKeyPaycheckBratva
+  suffix: PaycheckBratva
+  name: paycheck bratva encryption key
+  categories: [ DoNotMap ]
+  description: An encryption key for imperial command staff. Grants general imperial and command net access.
+  components:
+  - type: EncryptionKey
+    channels:
+    - PaycheckBratva
+    defaultChannel: PaycheckBratva
+  - type: Item
+    sprite: _Forge/Objects/Devices/encryption_keys.rsi
+  - type: Sprite
+    sprite: _Forge/Objects/Devices/encryption_keys.rsi
+    layers:
+    - state: crypt_black
+    - state: paycheck_label

@@ -302,36 +302,6 @@
   - TheHiveTierHigh
 
 - type: accessLevel
-  id: paycheckbratvaTierLow
-  name: id-card-access-level-company-tier-low
-
-- type: accessLevel
-  id: paycheckbratvaTierMedium
-  name: id-card-access-level-company-tier-medium
-
-- type: accessLevel
-  id: paycheckbratvaTierHigh
-  name: id-card-access-level-company-tier-high
-
-- type: accessGroup
-  id: paycheckbratvaTierLow
-  tags:
-  - paycheckbratvaTierLow
-
-- type: accessGroup
-  id: paycheckbratvaTierMedium
-  tags:
-  - paycheckbratvaTierLow
-  - paycheckbratvaTierMedium
-
-- type: accessGroup
-  id: paycheckbratvaTierHigh
-  tags:
-  - paycheckbratvaTierLow
-  - paycheckbratvaTierMedium
-  - paycheckbratvaTierHigh
-
-- type: accessLevel
   id: CerberusSurplusProvisionsTierLow
   name: id-card-access-level-company-tier-low
 
