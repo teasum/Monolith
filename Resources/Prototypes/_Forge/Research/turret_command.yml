@@ -66,22 +66,6 @@
   - WeaponTurretNTMachinegunPacked
 
 - type: technology
-  id: ForgeTurretUSSP
-  name: research-technology-forge-turret-ussp
-  entityIcon: WeaponTurretUSSPPacked
-  discipline: Ussp
-  tier: 2
-  cost: 15000
-  position: 14, 8
-  technologyPrerequisites:
-  - ForgeTurretCommand
-  recipeUnlocks:
-  - WeaponTurretUSSPPacked
-  - WeaponTurretUSSPShotgunPacked
-  - WeaponTurretUSSPSniperPacked
-  - WeaponTurretUSSPMachinegunPacked
-
-- type: technology
   id: ForgeTurretPDV
   name: research-technology-forge-turret-pdv
   entityIcon: WeaponTurretPDVPacked

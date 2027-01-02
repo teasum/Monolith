@@ -1,0 +1,36 @@
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretUSSPPacked
+  name: packed USSP ballistic turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretUSSP
+    doAfter: 5
+    removeOnInteract: true
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretUSSPShotgunPacked
+  name: packed USSP shotgun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretUSSPShotgun
+    doAfter: 5
+    removeOnInteract: true
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretUSSPSniperPacked
+  name: packed USSP sniper turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretUSSPSniper
+    doAfter: 5
+    removeOnInteract: true
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretUSSPMachinegunPacked
+  name: packed USSP machine gun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretUSSPMachinegun
+    doAfter: 5
+    removeOnInteract: true

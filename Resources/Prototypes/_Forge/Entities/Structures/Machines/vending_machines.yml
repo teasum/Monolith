@@ -191,18 +191,6 @@
     requiredCompany: UllmanIndustries
 
 - type: entity
-  parent: VendingMachineUSSP
-  id: VendingMachineCompanyUSSP
-  name: USSP Automated Requisition Vendor
-  description: Sells various USSP equipment.
-  suffix: Central
-  components:
-  - type: VendingMachine
-    pack: CompanyVendInventoryUSSP
-  - type: AccessReader
-    requiredCompany: USSP
-
-- type: entity
   parent: [VendingMachineAstroVend, BaseStructureDisableToolUse, BaseStructureAccessReaderImmuneToEmag]
   id: VendingMachineCompanyHME
   name: HME Vendor

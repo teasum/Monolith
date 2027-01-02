@@ -1,0 +1,36 @@
+- type: entity
+  id: MachineShieldForgeUsspHeavyCircuitboard
+  parent: MachineShieldFSG420Circuitboard
+  name: Union Forward Redoubt shield generator board
+  description: A machine board for a Union SGS-420 Forward Redoubt shield generator.
+  components:
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeUsspHeavy
+    frameSize: 2x2
+- type: entity
+  id: MachineShieldForgeUsspPrismaticCircuitboard
+  parent: MachineShieldFSG470PCircuitboard
+  name: Union Polar Lattice shield generator board
+  description: A machine board for a Union SGS-470P Polar Lattice shield generator.
+  components:
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeUsspPrismatic
+    frameSize: 2x2
+- type: entity
+  id: MachineShieldForgeUsspCollisionCircuitboard
+  parent: MachineShieldFSG600CCircuitboard
+  name: Union Ledokol Ramfield shield generator board
+  description: A machine board for a Union SGS-600C Ledokol Ramfield shield generator.
+  components:
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeUsspCollision
+    frameSize: 2x2
+- type: entity
+  id: MachineShieldForgeUsspKerchCircuitboard
+  parent: MachineShieldFSG420Circuitboard
+  name: Union Kerch shield generator board
+  description: A machine board for a Union SGS-435 Kerch shield generator.
+  components:
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeUsspKerch
+    frameSize: 2x2

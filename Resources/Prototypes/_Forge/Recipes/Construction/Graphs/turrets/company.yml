@@ -1,23 +1,4 @@
 #region Ballistic turret
-#USSP
-- type: constructionGraph
-  id: WeaponTurretUSSPPackingGraph
-  start: WeaponTurretUSSPPacked
-  graph:
-  - node: WeaponTurretUSSPPacked
-    entity: WeaponTurretUSSP
-    edges:
-    - to: WeaponTurretUSSPPacked
-      completed:
-      - !type:SpawnPrototype
-        prototype: WeaponTurretUSSPPacked
-        amount: 1
-      - !type:EmptyAllContainers
-      - !type:DeleteEntity {}
-      steps:
-      - tool: Screwing
-        doAfter: 14
-
 #Viper
 - type: constructionGraph
   id: WeaponTurretViperPackingGraph
@@ -76,25 +57,6 @@
         doAfter: 14
 
 #region Shotgun
-#USSP
-- type: constructionGraph
-  id: WeaponTurretUSSPShotgunPackingGraph
-  start: WeaponTurretUSSPShotgunPacked
-  graph:
-  - node: WeaponTurretUSSPShotgunPacked
-    entity: WeaponTurretUSSPShotgun
-    edges:
-    - to: WeaponTurretUSSPShotgunPacked
-      completed:
-      - !type:SpawnPrototype
-        prototype: WeaponTurretUSSPShotgunPacked
-        amount: 1
-      - !type:EmptyAllContainers
-      - !type:DeleteEntity {}
-      steps:
-      - tool: Screwing
-        doAfter: 14
-
 #Viper
 - type: constructionGraph
   id: WeaponTurretVGShotgunPackingGraph
@@ -153,25 +115,6 @@
         doAfter: 14
 
 #region Sniper
-#USSP
-- type: constructionGraph
-  id: WeaponTurretUSSPSniperPackingGraph
-  start: WeaponTurretUSSPSniperPacked
-  graph:
-  - node: WeaponTurretUSSPSniperPacked
-    entity: WeaponTurretUSSPSniper
-    edges:
-    - to: WeaponTurretUSSPSniperPacked
-      completed:
-      - !type:SpawnPrototype
-        prototype: WeaponTurretUSSPSniperPacked
-        amount: 1
-      - !type:EmptyAllContainers
-      - !type:DeleteEntity {}
-      steps:
-      - tool: Screwing
-        doAfter: 14
-
 #Viper
 - type: constructionGraph
   id: WeaponTurretVGSniperPackingGraph
@@ -230,25 +173,6 @@
         doAfter: 14
 
 #region Machine
-#USSP
-- type: constructionGraph
-  id: WeaponTurretUSSPMachinegunPackingGraph
-  start: WeaponTurretUSSPMachinegunPacked
-  graph:
-  - node: WeaponTurretUSSPMachinegunPacked
-    entity: WeaponTurretUSSPMachinegun
-    edges:
-    - to: WeaponTurretUSSPMachinegunPacked
-      completed:
-      - !type:SpawnPrototype
-        prototype: WeaponTurretUSSPMachinegunPacked
-        amount: 1
-      - !type:EmptyAllContainers
-      - !type:DeleteEntity {}
-      steps:
-      - tool: Screwing
-        doAfter: 14
-
 #Viper
 - type: constructionGraph
   id: WeaponTurretVGMachinegunPackingGraph

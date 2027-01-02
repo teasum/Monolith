@@ -174,12 +174,13 @@
   company: TheViperGroup
   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconUSSP
-  name: wf-sector-faction-ussp
-  color: "#B01340"
-  company: USSP
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconUSSP
+#   name: wf-sector-faction-ussp
+#   color: "#B01340"
+#   company: USSP
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconUllmanIndustries

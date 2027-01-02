@@ -1,0 +1,10 @@
+- type: entity
+  parent: PosterBase
+  id: PosterContrabandUSSP
+  name: Strength in unity
+  description: A poster calling for unity in the name of revolution.
+  suffix: Forge, USSP
+  components:
+    - type: Sprite
+      sprite: _Forge/Structures/Wallmounts/posters.rsi
+      state: cf_poster2_contraband

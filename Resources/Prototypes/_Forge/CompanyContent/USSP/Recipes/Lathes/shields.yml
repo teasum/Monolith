@@ -1,0 +1,16 @@
+- type: latheRecipe
+  parent: BaseGoldCircuitboardRecipe
+  id: MachineShieldForgeUsspHeavyCircuitboard
+  result: MachineShieldForgeUsspHeavyCircuitboard
+- type: latheRecipe
+  parent: BaseGoldCircuitboardRecipe
+  id: MachineShieldForgeUsspPrismaticCircuitboard
+  result: MachineShieldForgeUsspPrismaticCircuitboard
+- type: latheRecipe
+  parent: BaseGoldCircuitboardRecipe
+  id: MachineShieldForgeUsspCollisionCircuitboard
+  result: MachineShieldForgeUsspCollisionCircuitboard
+- type: latheRecipe
+  parent: BaseGoldCircuitboardRecipe
+  id: MachineShieldForgeUsspKerchCircuitboard
+  result: MachineShieldForgeUsspKerchCircuitboard

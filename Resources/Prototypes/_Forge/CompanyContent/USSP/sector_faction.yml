@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconUSSP
+  name: wf-sector-faction-ussp
+  color: "#B01340"
+  company: USSP
+  playerBeacons: true

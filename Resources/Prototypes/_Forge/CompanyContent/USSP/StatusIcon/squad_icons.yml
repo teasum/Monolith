@@ -1,0 +1,102 @@
+- type: securityIcon
+  id: USSPSquadIcon
+  abstract: true
+  priority: 2
+  locationPreference: Right
+  isShaded: true
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconAlpha
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: alpha }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconBeta
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: beta }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconGamma
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: gamma }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconDelta
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: delta }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconEpsilon
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: epsilon }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconZeta
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: zeta }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconHeta
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: heta }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconTheta
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: theta }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconIota
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: iota }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconKappa
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: kappa }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconLambda
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: lambda }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconMu
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: mu }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconNu
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: nu }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconXi
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: xi }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconOmicron
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: omicron }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconPi
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: pi }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconRo
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: ro }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconSigma
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: sigma }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconTau
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: tau }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconUpsilon
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: upsilon }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconFi
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: fi }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconHi
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: hi }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconPsi
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: psi }
+- type: securityIcon
+  parent: USSPSquadIcon
+  id: USSPSquadIconOmega
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/USSP.rsi, state: omega }

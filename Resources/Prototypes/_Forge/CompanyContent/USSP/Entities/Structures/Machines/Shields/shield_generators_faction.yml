@@ -1,0 +1,168 @@
+- type: entity
+  id: ShieldGeneratorForgeUsspHeavy
+  parent: ShieldGeneratorFSG420
+  name: Union SGS-420 "Forward Redoubt" shield generator
+  suffix: tier 3
+  description: >-
+    A Union heavy screen that is very gentle on convoy reactors—low idle and peak draw—
+    but noticeably slower to rebuild the shield face, with a lower overload ceiling and a harsher damage-power curve.
+  components:
+  - type: Machine
+    board: MachineShieldForgeUsspHeavyCircuitboard
+  - type: ShipShieldEmitter
+    shieldColor: "#5EB8AA"
+    healPerSecond: 1683
+    damageLimit: 86400
+    damageExp: 1.06
+    baseDraw: 40500
+    maxDraw: 121500
+    unpoweredBonus: 5.5
+    damageOverloadTimePunishment: 92
+    collisionResistanceMultiplier: 0.4
+  - type: ApcPowerReceiver
+    powerLoad: 40500
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/shield_fsg_tier3.rsi
+    offset: 0.5,-0.5
+    snapCardinals: false
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: light
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#5EB8AA"
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#5EB8AA"
+- type: entity
+  id: ShieldGeneratorForgeUsspPrismatic
+  parent: ShieldGeneratorFSG470P
+  name: Union SGS-470P "Polar Lattice" shield generator
+  suffix: tier 3
+  description: >-
+    A Union prismatic lattice that is cheap to run and rebounds aggressively off-grid,
+    at the cost of a much smaller buffer, slower in-combat regeneration and a steep power penalty once damaged.
+  components:
+  - type: Machine
+    board: MachineShieldForgeUsspPrismaticCircuitboard
+  - type: ShipShieldEmitter
+    shieldColor: "#D9A066"
+    healPerSecond: 1224
+    damageLimit: 187200
+    damageExp: 1.05
+    baseDraw: 49500
+    maxDraw: 172000
+    unpoweredBonus: 4.4
+    damageOverloadTimePunishment: 165
+    collisionResistanceMultiplier: 0.4
+  - type: ApcPowerReceiver
+    powerLoad: 49500
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/shield_fsg_tier3.rsi
+    offset: 0.5,-0.5
+    snapCardinals: false
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: light
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#D9A066"
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#D9A066"
+- type: entity
+  id: ShieldGeneratorForgeUsspCollision
+  parent: ShieldGeneratorFSG600C
+  name: Union SGS-600C "Ledokol Ramfield" shield generator
+  suffix: tier 3
+  description: >-
+    A Union icebreaker field with a huge buffer, very fast face regeneration and a forgiving damage-power curve,
+    but hull-impact damping is clearly worse than a civilian Bastion—expect harder rams.
+  components:
+  - type: Machine
+    board: MachineShieldForgeUsspCollisionCircuitboard
+  - type: ShipShieldEmitter
+    shieldColor: "#B84C2A"
+    collisionResistanceMultiplier: 0.4
+    healPerSecond: 1377
+    damageLimit: 86400
+    damageExp: 1.00
+    baseDraw: 46350
+    maxDraw: 139050
+    unpoweredBonus: 5.5
+    damageOverloadTimePunishment: 181
+  - type: ApcPowerReceiver
+    powerLoad: 46350
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/shield_fsg_tier3.rsi
+    offset: 0.5,-0.5
+    snapCardinals: false
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: light
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#B84C2A"
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#B84C2A"
+- type: entity
+  id: ShieldGeneratorForgeUsspKerch
+  parent: ShieldGeneratorFSG420
+  name: Union SGS-435 "Kerch" shield generator
+  suffix: tier 3
+  description: >-
+    A Union escort lattice built for cheap cruise power and heroic off-grid rebound,
+    trading a razor-thin overload ceiling and mediocre kinetic damping for convoy economics.
+  components:
+  - type: Machine
+    board: MachineShieldForgeUsspKerchCircuitboard
+  - type: ShipShieldEmitter
+    shieldColor: "#4ECDC4"
+    healPerSecond: 1377
+    damageLimit: 64800
+    damageExp: 1.09
+    baseDraw: 36000
+    maxDraw: 108000
+    unpoweredBonus: 5.5
+    damageOverloadTimePunishment: 125
+    collisionResistanceMultiplier: 0.4
+  - type: ApcPowerReceiver
+    powerLoad: 36000
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/shield_fsg_tier3.rsi
+    offset: 0.5,-0.5
+    snapCardinals: false
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: light
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#4ECDC4"
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#4ECDC4"

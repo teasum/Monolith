@@ -54,50 +54,6 @@
     DisciplinesDiskUllman: 4
     
 
-#region USSP
-- type: vendingMachineInventory
-  id: CompanyVendInventoryUSSP
-  startingInventory:
-    # MagazineDP29: 6 # Forge Removed
-    Magazine762x39mmFMJ: 3 # Infinite
-    Magazine762x39mmLowCapacityFMJ: 6 # Infinite
-    Magazine762x54mmRFMJ: 6 # Infinite
-    Magazine9x19mmPistolFMJ: 6 # Infinite
-    Magazine9x19mmPistolHighCapacityFMJ: 6
-    SpeedLoader762x39mmFMJ: 6 # Infinite
-    SpeedLoader762x54mmRFMJ: 6 # Infinite
-    AmmoBox23x75mmSlug: 6 # 4 gauge
-    AmmoBox23x75mmBuckshot: 6 # 4 gauge
-    AmmoBox23x75mmBeanbag: 6 # 4 gauge
-    AmmoBox23x75mmDozd: 6 # 4 gauge
-    AmmoBox23x75mmFlashbang: 6 # 4 gauge
-    AmmoBox762x39mmFMJ: 6 # 762x39mm
-    AmmoBox762x39mmBigFMJ: 6 # 762x39mm
-    AmmoBox762x54mmRFMJ: 6 # 762x54mmR
-    AmmoBox762x54mmRBigFMJ: 6 # 762x54mmR
-    AmmoBox9x19mmFMJ: 6 # 9x19mm
-    AmmoBox9x19mmBigFMJ: 6 # 9x19mm
-    AmmoBox357_magnumFMJ: 6 # .357 magnum
-    WeaponSniperMosin: 3 # Infinite
-    WeaponRifleSVS: 3 # Infinite
-    CombatKnife: 6 # Infinite
-    SurvivalKnife: 6 # Infinite
-    ClothingHeadHatBeretVdv: 4294967295
-    ClothingUniformJumpsuitVdvtyelnyazhka: 4294967295
-    ClothingUniformUSSP: 6 # Infinite
-    ClothingHeadsetUSSP: 6 # Infinite
-    EncryptionKeyUssp: 6
-    # ClothingOuterHardsuitUsspL27: 4 # Infinite # Forge-change remove L27 hardsuit
-    ClothingOuterHardsuitUsspL10: 4 # Infinite
-    ClothingOuterHardsuitUsspM10: 4 # Infinite
-    ClothingOuterCoatUSSP: 4 # Infinite
-    ClothingHeadHelmetHeavyUSSP: 4 # Infinite
-    # WeaponRifleAK502: 3 # Forge Removed
-    # WeaponShotgunBigLeady: 3 # Forge Removed
-    # WeaponDP29: 3 # Forge Removed
-    DisciplinesDiskUssp: 4
-    FactionLatheFlatpack: 2
-
 #region Drake I.
 - type: vendingMachineInventory
   id: CompanyVendInventoryDrake
@@ -150,4 +106,3 @@
     VehicleElectroscooterCL: 4
     VehicleGravichairCL: 4
     VehicleKeyCLUniversal: 8
-

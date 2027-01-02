@@ -1,0 +1,6 @@
+- type: companyIcon
+  id: USSP
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons.rsi
+    state: ussp

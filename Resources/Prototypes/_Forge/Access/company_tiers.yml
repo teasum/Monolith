@@ -212,36 +212,6 @@
   - MidnightArmsCoTierHigh
 
 - type: accessLevel
-  id: USSPTierLow
-  name: id-card-access-level-company-tier-low
-
-- type: accessLevel
-  id: USSPTierMedium
-  name: id-card-access-level-company-tier-medium
-
-- type: accessLevel
-  id: USSPTierHigh
-  name: id-card-access-level-company-tier-high
-
-- type: accessGroup
-  id: USSPTierLow
-  tags:
-  - USSPTierLow
-
-- type: accessGroup
-  id: USSPTierMedium
-  tags:
-  - USSPTierLow
-  - USSPTierMedium
-
-- type: accessGroup
-  id: USSPTierHigh
-  tags:
-  - USSPTierLow
-  - USSPTierMedium
-  - USSPTierHigh
-
-- type: accessLevel
   id: MMCTierLow
   name: id-card-access-level-company-tier-low
 

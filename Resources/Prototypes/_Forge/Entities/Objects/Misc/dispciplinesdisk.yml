@@ -1,25 +1,4 @@
 - type: entity
-  id: DisciplinesDiskUssp
-  parent: BaseItem
-  name: technology disk (USSP)
-  description: Disk with USSP technology.
-  components:
-  - type: DisciplinesDisk
-    disciplines:
-    - Ussp
-  - type: Item
-    size: Small
-  - type: Sprite
-    layers:
-    - sprite: Objects/Misc/diskcases.rsi
-      state: icon_base
-    - sprite: _Forge/Objects/Specific/Research/disciplinesdisk.rsi
-      state: ussp
-  - type: StaticPrice
-    price: 5000
-    vendPrice: 50000
-
-- type: entity
   id: DisciplinesDiskRogue
   parent: BaseItem
   name: technology disk (PDV)

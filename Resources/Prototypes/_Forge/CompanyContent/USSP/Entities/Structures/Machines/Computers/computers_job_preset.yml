@@ -1,0 +1,27 @@
+- type: entity
+  parent: BaseComputerJobPreset
+  id: ComputerUspRank
+  name: Консоль должностей СССП
+  description: Терминал для назначения должностей СССП и предустановленных доступов.
+  components:
+  - type: JobPresetIdCardConsole
+    rankPresets:
+    - USSPCommissar
+    - USSPSergeant
+    - USSPRifleman
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      sprite: _Forge/Structures/Machines/job_preset_screens.rsi
+      state: usp
+    - map: ["computerLayerKeys"]
+      state: id_key
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: Computer
+    board: UspRankComputerCircuitboard

@@ -1,0 +1,38 @@
+- type: entity
+  abstract: true
+  id: WeaponTurretUSSPBase
+  name: USSP turret
+  suffix: USSP
+  components:
+  - type: NpcFactionMember
+    factions:
+    - USSPTurret
+  - type: TurretCommandLink
+    faction: USSP
+- type: entity
+  parent: [BaseWeaponShotgunTurret, WeaponTurretUSSPBase]
+  id: WeaponTurretUSSPShotgun
+  name: USSP shotgun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretUSSPShotgunPackingGraph
+    node: WeaponTurretUSSPShotgunPacked
+- type: entity
+  parent: [BaseWeaponSniperTurret, WeaponTurretUSSPBase]
+  id: WeaponTurretUSSPSniper
+  name: USSP sniper turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretUSSPSniperPackingGraph
+    node: WeaponTurretUSSPSniperPacked
+- type: entity
+  parent: [BaseWeaponMachinegunTurret, WeaponTurretUSSPBase]
+  id: WeaponTurretUSSPMachinegun
+  name: USSP machine gun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretUSSPMachinegunPackingGraph
+    node: WeaponTurretUSSPMachinegunPacked

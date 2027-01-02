@@ -37,14 +37,6 @@
   - WeaponTurretNTMachinegunPacked
 
 - type: latheRecipePack
-  id: ForgeTurretUSSP
-  recipes:
-  - WeaponTurretUSSPPacked
-  - WeaponTurretUSSPShotgunPacked
-  - WeaponTurretUSSPSniperPacked
-  - WeaponTurretUSSPMachinegunPacked
-
-- type: latheRecipePack
   id: ForgeTurretPDV
   recipes:
   - WeaponTurretPDVPacked

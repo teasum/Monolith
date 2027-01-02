@@ -15,21 +15,6 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
-  id: UspRankComputerCircuitboard
-  name: USP rank console board
-  description: A computer printed circuit board for a USP rank console.
-  components:
-    - type: Sprite
-      state: cpu_command
-    - type: ComputerBoard
-      prototype: ComputerUspRank
-    - type: Tag
-      tags:
-      - DroneUsable
-      - HighRiskItem
-
-- type: entity
-  parent: BaseComputerCircuitboard
   id: PassportRegistryComputerCircuitboard
   name: passport registry console board
   description: A computer printed circuit board for a passport registry console.

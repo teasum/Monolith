@@ -1,0 +1,28 @@
+- type: entity
+  parent: ComputerComms
+  id: ComputerCommsUSSP
+  suffix: СССП
+  name: Comms USSP
+  description: A computer used to make station wide announcements via keyboard, set the appropriate alert level, and call the emergency shuttle.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: comm
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: AccessReader
+    access: [["USSPCommand"], ["USSP"]]
+  - type: CommunicationsConsole
+    title: comms-console-announcement-title-ussp
+    color: "#b01340"
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#b01340"
