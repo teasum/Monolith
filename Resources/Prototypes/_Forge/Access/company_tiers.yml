@@ -32,36 +32,6 @@
   - PDVTierHigh
 
 - type: accessLevel
-  id: MDTierLow
-  name: id-card-access-level-company-tier-low
-
-- type: accessLevel
-  id: MDTierMedium
-  name: id-card-access-level-company-tier-medium
-
-- type: accessLevel
-  id: MDTierHigh
-  name: id-card-access-level-company-tier-high
-
-- type: accessGroup
-  id: MDTierLow
-  tags:
-  - MDTierLow
-
-- type: accessGroup
-  id: MDTierMedium
-  tags:
-  - MDTierLow
-  - MDTierMedium
-
-- type: accessGroup
-  id: MDTierHigh
-  tags:
-  - MDTierLow
-  - MDTierMedium
-  - MDTierHigh
-
-- type: accessLevel
   id: ColonialTierLow
   name: id-card-access-level-company-tier-low
 

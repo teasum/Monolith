@@ -292,13 +292,6 @@
 - type: Tag
   id: PortableVinylPlayer
 
-#region TTI
-- type: Tag
-  id: FactionStaticUplinkTTI
-
-- type: Tag
-  id: TTIEquip
-
 #nuclear machines
 - type: Tag
   id: NuclearReactorSmallMachineCircuitboard

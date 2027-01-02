@@ -1,0 +1,8 @@
+- type: deviceFrequency
+  id: SuitTTISensor
+  name: device-frequency-prototype-name-suit-sensors-tti
+  frequency: 1256
+- type: deviceFrequency
+  id: CrewTTIMonitor
+  name: device-frequency-prototype-name-crew-monitor-tti
+  frequency: 1255

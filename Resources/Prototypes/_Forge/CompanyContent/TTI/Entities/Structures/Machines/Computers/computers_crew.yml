@@ -1,0 +1,23 @@
+- type: entity
+  parent: [ComputerCrewMonitoring, BaseStructureDisableToolUse]
+  id: ComputerCrewTTIMonitoring
+  name: crew TTI monitoring console
+  description: Used to monitor active health sensors built into most of the crew's TTI implants.
+  suffix: NT
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      sprite: _Forge/Structures/Machines/factions_crew_monitors_screens.rsi
+      state: crew-nt
+    - map: ["computerLayerKeys"]
+      state: med_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: CrewTTIMonitor

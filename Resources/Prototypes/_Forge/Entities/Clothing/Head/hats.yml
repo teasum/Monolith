@@ -115,32 +115,7 @@
     accent: OwOAccent
 
 # region Company
-# Trauma Team
-- type: entity
-  parent: [ClothingHeadBase, BaseFactionGearOtherFactionT1]
-  id: ClothingHeadHatTraumaBeret
-  name: trauma beret
-  suffix: TTI
-  description: A black beret with a white star emblem. For those that are more inclined towards style than safety.
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Head/Hats/tti_beret.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Head/Hats/tti_beret.rsi
-
-- type: entity
-  parent: [ClothingHeadBase, BaseFactionGearOtherFactionT1]
-  id: ClothingHeadHatTraumaDirectorBeret
-  name: trauma director beret
-  suffix: TTI
-  description: A black beret with a white star emblem. For those that are more inclined towards style than safety.
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Head/Hats/tti_beret_director.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Head/Hats/tti_beret_director.rsi
 # Drake Industries company
-
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatBeretDrakeIndustries

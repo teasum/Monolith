@@ -30,16 +30,17 @@
   hidden: true # Forge-change: hide
   companyUplinkCurrency: Doubloon
 
-- type: company
-  id: MD
-  memberLimit: 100 # Forge-Change
-  form: Protagonist
-  name: Trauma Team International # Forge-change
-  color: "#00d1a0" # Forge-change
-  whitelisted: true
-  description: company-tti-description
-  hidden: false # Forge-Change: players join it from the lobby
-  companyUplinkCurrency: TTIMedicalCredit # Forge-change
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: MD
+#   memberLimit: 100 # Forge-Change
+#   form: Protagonist
+#   name: Trauma Team International # Forge-change
+#   color: "#00d1a0" # Forge-change
+#   whitelisted: true
+#   description: company-tti-description
+#   hidden: false # Forge-Change: players join it from the lobby
+#   companyUplinkCurrency: TTIMedicalCredit # Forge-change
 
 - type: company
   id: Colonial

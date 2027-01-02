@@ -11,11 +11,6 @@
   frequency: 1248
 
 - type: deviceFrequency
-  id: SuitTTISensor
-  name: device-frequency-prototype-name-suit-sensors-tti
-  frequency: 1256
-
-- type: deviceFrequency
   id: SuitEmpireSensor
   name: device-frequency-prototype-name-suit-sensors-empire
   frequency: 1280
@@ -30,11 +25,6 @@
   id: CrewNanotrasenMonitor
   name: device-frequency-prototype-name-crew-monitor-nt
   frequency: 1247
-
-- type: deviceFrequency
-  id: CrewTTIMonitor
-  name: device-frequency-prototype-name-crew-monitor-tti
-  frequency: 1255
 
 - type: deviceFrequency
   id: CrewEmpireMonitor

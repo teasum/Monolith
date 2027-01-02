@@ -1,0 +1,72 @@
+- type: entity
+  id: TraumaTechFab
+  parent: [BlueprintReceiverBase, BaseLatheLube]
+  name: trauma techfab
+  description: Prints equipment for use by the medbay.
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/techfab.rsi
+    layers:
+    - state: icon
+      map: [ "enum.LatheVisualLayers.IsRunning" ]
+    - state: tti
+    - state: unlit
+      shader: unshaded
+      map: [ "enum.PowerDeviceVisualLayers.Powered"]
+    - state: inserting
+      map: ["enum.MaterialStorageVisualLayers.Inserting"]
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: Lathe
+    idleState: icon
+    runningState: icon
+    staticPacks:
+    - TopicalsStatic
+    - ChemistryStatic
+    - MedicalStatic
+    - RollerBedsStatic
+    - MedicalClothingStatic
+    - EmptyMedkitsStatic
+    - SurgeryStatic
+    - NFMedicalStatic # Frontier
+    dynamicPacks:
+    - TTISuplplies # Forge-change
+    - TTIEquipment # Forge-change
+    - Chemistry
+    - SyringeGuns # DeltaV
+    - NFMedical # Frontier
+    # Shitmed Change
+    - SMSurgery
+    - SMCybernetics
+    # Einstein Engines Packs
+    - Translators # Language
+    - TranslatorImplanters # Language
+  - type: Machine
+    board: TraumaTechFabCircuitboard
+- type: entity
+  id: TTIIDPrinter
+  parent: BaseLatheLube
+  name: TTI ID printer
+  description: a printer that produces ID cards and TTI encryption keys.
+  suffix: TTI
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/idprinter.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+      map: ["enum.LatheVisualLayers.IsRunning"]
+    - state: unlit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: Machine
+    board: TTIIDPrinterCircuitboard
+  - type: Lathe
+    idleState: icon
+    runningState: icon
+    staticPacks:
+    - TTIIDStatic
+    - TTIHeadsetStatic
+    - Bureaucracytatic

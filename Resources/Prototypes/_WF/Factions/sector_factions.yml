@@ -64,12 +64,13 @@
   company: Imperial
   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconMD
-  name: wf-sector-faction-md
-  color: "#00d1a0"
-  company: MD
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconMD
+#   name: wf-sector-faction-md
+#   color: "#00d1a0"
+#   company: MD
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconMMC

@@ -1,0 +1,28 @@
+- type: entity
+  id: SuitStorageHardsuitTrauma
+  parent: SuitStorageBase
+  suffix: Hardsuit, TTI, T-23
+  components:
+  - type: StorageFill
+    contents:
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+    - id: ClothingOuterHardsuitTrauma
+    - id: ClothingShoesBootsMagTrauma
+    - id: ClothingMaskSterileTrauma
+  - type: AccessReader
+    access: [["Trauma"]]
+- type: entity
+  id: SuitStorageTraumaLeader
+  parent: SuitStorageBase
+  suffix: Hardsuit, TTI, T-53, Director
+  components:
+  - type: StorageFill
+    contents:
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+    - id: ClothingOuterHardsuitTraumaLeader
+    - id: ClothingShoesBootsMagTrauma
+    - id: ClothingMaskSterileTrauma
+  - type: AccessReader
+    access: [["TraumaCommand"]]

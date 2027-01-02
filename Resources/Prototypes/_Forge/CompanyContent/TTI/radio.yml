@@ -1,0 +1,6 @@
+- type: radioChannel
+  id: Hospital
+  name: chat-radio-trauma
+  keycode: 'п'
+  frequency: 1356
+  color: "#009e79"

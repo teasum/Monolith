@@ -1,0 +1,74 @@
+- type: entity
+  parent: ClothingHeadEVAHelmetBase
+  id: ClothingHeadHatArmoredTrauma
+  name: Trauma Team helmet
+  suffix: TTI
+  description: A high-tech enclosed helmet, made in the color scheme of an active Trauma Team doctor. Provides excellent head protection and has a built-in respirator with air filtration.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Head/Helmets/tti.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Head/Helmets/tti.rsi
+  - type: Armor
+    coverage: [Head]
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.85
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: Tag
+    tags:
+    - HelmetEVA
+    - TTIEquip
+  - type: Engraveable # Forge-change
+    engravedMessage: Trauma Team International
+    hasEngravingText: forge-engraving-generic-has-message
+- type: entity
+  parent: [ClothingHeadEVAHelmetBase, BaseFactionGearOtherFactionT1]
+  id: ClothingHeadHatArmoredTraumaShooter
+  name: Trauma Team helmet
+  suffix: TTI
+  description: A high-tech enclosed helmet, made in the color scheme of an active Trauma Team doctor. Provides excellent head protection and has a built-in respirator with air filtration.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Head/Hardsuits/tti_hardsuit_shooter.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Head/Hardsuits/tti_hardsuit_shooter.rsi
+  - type: Armor
+    coverage: [Head]
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.85
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: Tag
+    tags:
+    - HelmetEVA
+    - TTIEquip
+  - type: Engraveable # Forge-change
+    engravedMessage: Trauma Team International
+    hasEngravingText: forge-engraving-generic-has-message
+- type: entity
+  parent: [ClothingHeadEVAHelmetBase, BaseFactionGearOtherFactionT1]
+  id: ClothingHeadHatArmoredTraumaCommander
+  name: Trauma Team commander helmet
+  suffix: TTI
+  description: A high-tech enclosed helmet, made in the color scheme of an active Trauma Team doctor. Provides excellent head protection and has a built-in respirator with air filtration.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Head/Hardsuits/tti_hardsuit_command.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Head/Hardsuits/tti_hardsuit_command.rsi
+  - type: Tag
+    tags:
+    - HelmetEVA
+    - TTIEquip
+  - type: Engraveable # Forge-change
+    engravedMessage: Trauma Team International
+    hasEngravingText: forge-engraving-generic-has-message

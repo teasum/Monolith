@@ -33,13 +33,6 @@
   frequency: 1247
   color: "#c49a6c"
 
-- type: radioChannel
-  id: Hospital
-  name: chat-radio-trauma
-  keycode: 'п'
-  frequency: 1356
-  color: "#009e79"
-
 # region Company
 - type: radioChannel
   id: ViperGroup

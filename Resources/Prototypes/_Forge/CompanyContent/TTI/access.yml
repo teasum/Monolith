@@ -1,0 +1,64 @@
+- type: accessLevel
+  id: MDTierLow
+  name: id-card-access-level-company-tier-low
+- type: accessLevel
+  id: MDTierMedium
+  name: id-card-access-level-company-tier-medium
+- type: accessLevel
+  id: MDTierHigh
+  name: id-card-access-level-company-tier-high
+- type: accessGroup
+  id: MDTierLow
+  tags:
+  - MDTierLow
+- type: accessGroup
+  id: MDTierMedium
+  tags:
+  - MDTierLow
+  - MDTierMedium
+- type: accessGroup
+  id: MDTierHigh
+  tags:
+  - MDTierLow
+  - MDTierMedium
+  - MDTierHigh
+- type: accessLevel
+  id: Trauma
+  name: id-card-access-level-trauma
+
+- type: accessLevel
+  id: TraumaCommand
+  name: id-card-access-level-trauma-command
+
+- type: accessLevel
+  id: TraumaSecApartment
+  name: id-card-access-level-trauma-sec-apartment
+
+- type: accessGroup
+  id: GeneralTraumaAccess
+  tags:
+  - Maintenance
+  - External
+  - Trauma
+  - TurretCommandTraumaShuttle
+  - Captain
+  - Mercenary
+
+- type: accessGroup
+  id: CommandTraumaAccess
+  tags:
+  - Maintenance
+  - External
+  - Trauma
+  - TraumaCommand
+  - TraumaSecApartment
+  - TurretCommandTraumaShuttle
+  - TurretCommandTrauma
+  - Captain
+  - Mercenary
+- type: accessLevel
+  id: TurretCommandTrauma
+  name: id-card-access-level-turret-command-trauma
+- type: accessLevel
+  id: TurretCommandTraumaShuttle
+  name: id-card-access-level-turret-command-trauma-shuttle

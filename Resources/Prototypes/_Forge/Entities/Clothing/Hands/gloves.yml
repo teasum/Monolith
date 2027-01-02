@@ -88,22 +88,6 @@
     mustBeEquippedToUse: true
 
 - type: entity
-  parent: [ClothingHandsGlovesCaptain, BaseFactionGearOtherFactionT1]
-  id: ClothingHandsGlovesCombatTrauma
-  name: trauma combat gloves
-  description: trauma desk
-  suffix: TTI
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Hands/Gloves/tti_gloves.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Hands/Gloves/tti_gloves.rsi
-  - type: Insulated
-  - type: ClothingGrantComponent
-    component:
-    - type: SurgeryIgnoreClothing
-
-- type: entity
   parent: ClothingHandsButcherable
   id: ClothingHandsGlovesMercWhite
   name: white reinforced gloves

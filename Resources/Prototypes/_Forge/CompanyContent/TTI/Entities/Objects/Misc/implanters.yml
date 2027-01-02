@@ -1,0 +1,24 @@
+- type: entity
+  id: TTITrackingImplanter
+  suffix: TTI tracking
+  parent: BaseImplantOnlyImplanter
+  components:
+  - type: Implanter
+    implant: TTITrackingImplant
+- type: entity
+  parent: BaseImplantOnlyImplanter
+  id: TTIPremiumTrackingImplanter
+  suffix: TTI
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Specific/Medical/implanter.rsi
+  - type: Item
+    sprite: _Forge/Objects/Specific/Medical/implanter.rsi
+  - type: Implanter
+    implant: TTIPremiumTrackingImplant
+  - type: Engraveable
+    engravedMessage: Trauma Team International
+    hasEngravingText: forge-engraving-generic-has-message
+  - type: StaticPrice
+    price: 100
+    vendPrice: 10000

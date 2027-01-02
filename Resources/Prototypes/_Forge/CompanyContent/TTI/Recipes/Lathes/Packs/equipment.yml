@@ -1,0 +1,12 @@
+- type: latheRecipePack
+  id: TTIEquipment
+  recipes:
+  - ClothingOuterHardsuitTrauma
+  - ClothingOuterHardsuitTraumaShooter
+  - ClothingOuterArmorBodyTrauma
+  - ClothingShoesBootsMagTrauma
+  - ClothingOuterCoatTrauma
+  - ClothingOuterRobeTraumaBomber
+  - ClothingMaskSterileTrauma
+  - ClothingHeadHatArmoredTrauma
+  - ClothingHeadHatArmoredTraumaShooter

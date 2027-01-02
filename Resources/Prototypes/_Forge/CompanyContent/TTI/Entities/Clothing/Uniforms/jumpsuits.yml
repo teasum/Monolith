@@ -1,0 +1,42 @@
+- type: entity
+  parent: [ClothingUniformBase, BaseFactionGearOtherFactionT1]
+  id: ClothingUniformJumpsuitTraumaDirector
+  name: armed director trauma unit jumpsuit
+  suffix: TTI
+  description: Standard fatigues of the Armed Trauma Unit.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/tti_director.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/tti_director.rsi
+  - type: SuitSensor
+    randomMode: false
+    mode: SensorVitals
+- type: entity
+  parent: [ClothingUniformBase, BaseFactionGearOtherFactionT1]
+  id: ClothingUniformJumpsuitTraumaStandart
+  name: armed standart trauma unit jumpsuit
+  suffix: TTI
+  description: Standard fatigues of the Armed Trauma Unit.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/tti_standard.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/tti_standard.rsi
+  - type: SuitSensor
+    randomMode: false
+    mode: SensorVitals
+- type: entity
+  parent: [ClothingUniformBase, BaseFactionGearOtherFactionT1]
+  id: ClothingUniformJumpsuitTraumaBlue
+  name: armed blue trauma unit jumpsuit
+  suffix: TTI
+  description: Standard fatigues of the Armed Trauma Unit.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/tti_suit_blue.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/tti_suit_blue.rsi
+  - type: SuitSensor
+    randomMode: false
+    mode: SensorVitals

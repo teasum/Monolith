@@ -103,43 +103,9 @@
     Plasteel: 200
     Plastic: 200
 
-# TTI
-
-- type: latheRecipe
-  id: TTIDocPDA_recipe
-  parent: basePDArecipe
-  result: TTIDocPDA
-  materials:
-    Glass: 200
-    Steel: 500
-    Plasteel: 200
-    Diamond: 150
-
-- type: latheRecipe
-  id: TTIParamedPDA_recipe
-  parent: basePDArecipe
-  result: TTIParamedPDA
-  materials:
-    Glass: 200
-    Steel: 500
-    Plasteel: 200
-    Plastic: 200
-
-- type: latheRecipe
-  id: TTIMedicPDA_recipe
-  parent: basePDArecipe
-  result: TTIMedicPDA
-  materials:
-    Glass: 200
-    Steel: 500
-    Plasteel: 200
-    Plastic: 200
 #                                           PDA recipes END
-
 #                                           ID recipes START
-
 # Empire
-
 - type: latheRecipe
   id: EmpireCommanderIDCard_recipe
   parent: baseIDrecipe
@@ -221,36 +187,9 @@
     Plasteel: 100
     Plastic: 100
 
-# TTI
-
-- type: latheRecipe
-  id: TTIDirectorIDCard_recipe
-  parent: baseIDrecipe
-  result: TTIDirectorIDCard
-  materials:
-    Plasteel: 200
-    Diamond: 100
-
-- type: latheRecipe
-  id: TTIParamedicIDCard_recipe
-  parent: baseIDrecipe
-  result: TTIParamedicIDCard
-  materials:
-    Plasteel: 100
-    Plastic: 100
-
-- type: latheRecipe
-  id: TTIDoctorIDCard_recipe
-  parent: baseIDrecipe
-  result: TTIDoctorIDCard
-  materials:
-    Plasteel: 100
-    Plastic: 100
 #                                           ID recipes END
-
 #                                           Headsets recipes START
 # Empire
-
 - type: latheRecipe
   id: ClothingHeadsetEmpireCommand_recipe
   parent: baseHeadsetrecipe
@@ -293,30 +232,10 @@
     Plastic: 1500
     Diamond: 150
 
-# TTI
-
-- type: latheRecipe
-  id: ClothingHeadsetDoc_recipe
-  parent: baseHeadsetrecipe
-  result: ClothingHeadsetDoc
-  materials:
-    Steel: 500
-    Plastic: 1500
-    Diamond: 200
-
-- type: latheRecipe
-  id: ClothingHeadsetMdMedical_recipe
-  parent: baseHeadsetrecipe
-  result: ClothingHeadsetMdMedical
-  materials:
-    Steel: 500
-    Plastic: 1000
 #                                           Headsets recipes END
 # Ryomzeck is so cool
 #                                           Encryption keys START
-
 # Empire
-
 - type: latheRecipe
   id: EncryptionKeyEmpireCommand_recipe
   parent: baseEncryptionKeyrecipe
@@ -356,25 +275,8 @@
     Steel: 100
     Diamond: 50
 
-# TTI
-
-- type: latheRecipe
-  id: EncryptionKeyService_recipe
-  parent: baseEncryptionKeyrecipe
-  result: EncryptionKeyService
-  materials:
-    Steel: 50
-
-- type: latheRecipe
-  id: EncryptionKeyHospital_recipe
-  parent: baseEncryptionKeyrecipe
-  result: EncryptionKeyHospital
-  materials:
-    Steel: 50
 #                                           Encryption keys END
-
 #                                           Bureaucracy START
-
 - type: latheRecipe
   id: Pen_recipe
   parent: baseBureaucracyrecipe
@@ -435,26 +337,8 @@
   - ClothingHeadsetEmpire_recipe
   - EncryptionKeyEmpireCommand_recipe
   - EncryptionKeyEmpire_recipe
-- type: latheRecipePack
-  id: TTIIDStatic
-  recipes:
-  - TTIDocPDA_recipe
-  - TTIParamedPDA_recipe
-  - TTIMedicPDA_recipe
-  - TTIDirectorIDCard_recipe
-  - TTIParamedicIDCard_recipe
-  - TTIDoctorIDCard_recipe
-
-- type: latheRecipePack
-  id: TTIHeadsetStatic
-  recipes:
-  - ClothingHeadsetDoc_recipe
-  - ClothingHeadsetMdMedical_recipe
-  - EncryptionKeyService_recipe
-  - EncryptionKeyHospital_recipe
 
 #     For all here
-
 - type: latheRecipePack
   id: Bureaucracytatic
   recipes:

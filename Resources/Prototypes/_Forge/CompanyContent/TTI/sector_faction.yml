@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconMD
+  name: wf-sector-faction-md
+  color: "#00d1a0"
+  company: MD
+  playerBeacons: true
