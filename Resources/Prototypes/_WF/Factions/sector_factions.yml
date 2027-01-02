@@ -102,12 +102,13 @@
 #   company: Nexus
 #   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconNosskeEienResearchandDevelopment
-  name: wf-sector-faction-nosskeeienresearchanddevelopment
-  color: "#9573AF"
-  company: NosskeEienResearchandDevelopment
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconNosskeEienResearchandDevelopment
+#   name: wf-sector-faction-nosskeeienresearchanddevelopment
+#   color: "#9573AF"
+#   company: NosskeEienResearchandDevelopment
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconPDV

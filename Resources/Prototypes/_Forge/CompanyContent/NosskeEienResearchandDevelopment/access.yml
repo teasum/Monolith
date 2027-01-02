@@ -1,0 +1,24 @@
+- type: accessLevel
+  id: NosskeEienResearchandDevelopmentTierLow
+  name: id-card-access-level-company-tier-low
+- type: accessLevel
+  id: NosskeEienResearchandDevelopmentTierMedium
+  name: id-card-access-level-company-tier-medium
+- type: accessLevel
+  id: NosskeEienResearchandDevelopmentTierHigh
+  name: id-card-access-level-company-tier-high
+- type: accessGroup
+  id: NosskeEienResearchandDevelopmentTierLow
+  tags:
+  - NosskeEienResearchandDevelopmentTierLow
+- type: accessGroup
+  id: NosskeEienResearchandDevelopmentTierMedium
+  tags:
+  - NosskeEienResearchandDevelopmentTierLow
+  - NosskeEienResearchandDevelopmentTierMedium
+- type: accessGroup
+  id: NosskeEienResearchandDevelopmentTierHigh
+  tags:
+  - NosskeEienResearchandDevelopmentTierLow
+  - NosskeEienResearchandDevelopmentTierMedium
+  - NosskeEienResearchandDevelopmentTierHigh

@@ -222,13 +222,14 @@
 #         volume: -5
 #         variation: 0.2
 
-- type: company
-  id: NosskeEienResearchandDevelopment
-  name: Nosske-Eien Research and Development
-  description: nosske-eien-rnd-description
-  color: "#9573AF"
-  image: /Textures/_Mono/Companies/ne_rd.png
-  icon: Nosske # Forge-change
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: NosskeEienResearchandDevelopment
+#   name: Nosske-Eien Research and Development
+#   description: nosske-eien-rnd-description
+#   color: "#9573AF"
+#   image: /Textures/_Mono/Companies/ne_rd.png
+#   icon: Nosske # Forge-change
 
 #Forge-Change: moved to _Forge/CompanyContent
 # - type: company

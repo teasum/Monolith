@@ -6,13 +6,6 @@
   isShaded: true
 
 - type: companyIcon
-  id: Nosske
-  parent: CompanyIconBase
-  icon:
-    sprite: /Textures/_Forge/Interface/Misc/company_icons.rsi
-    state: nosske
-
-- type: companyIcon
   id: TheHive
   parent: CompanyIconBase
   icon:

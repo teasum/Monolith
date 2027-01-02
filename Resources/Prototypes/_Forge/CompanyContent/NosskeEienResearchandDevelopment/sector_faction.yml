@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconNosskeEienResearchandDevelopment
+  name: wf-sector-faction-nosskeeienresearchanddevelopment
+  color: "#9573AF"
+  company: NosskeEienResearchandDevelopment
+  playerBeacons: true
