@@ -1,0 +1,14 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretDrakeIndustries
+  name: Drake Industries beret
+  description: drake-industries-beret-desc
+  suffix: Drake
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Head/Hats/drake_beret.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Head/Hats/drake_beret.rsi
+  - type: StaticPrice
+    price: 80
+    vendPrice: 250

@@ -253,9 +253,6 @@
   id: SeismicCharge
 
 - type: Tag
-  id: DrakePlasmaTank
-
-- type: Tag
   id: Kanabo
 
 - type: Tag

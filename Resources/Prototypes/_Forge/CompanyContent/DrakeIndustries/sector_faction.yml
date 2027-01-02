@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconDrakeIndustries
+  name: wf-sector-faction-drakeindustries
+  color: "#C97D7D"
+  company: DrakeIndustries
+  playerBeacons: true

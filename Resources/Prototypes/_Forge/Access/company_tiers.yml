@@ -92,36 +92,6 @@
   - TSFHighCommTierHigh
 
 - type: accessLevel
-  id: DrakeIndustriesTierLow
-  name: id-card-access-level-company-tier-low
-
-- type: accessLevel
-  id: DrakeIndustriesTierMedium
-  name: id-card-access-level-company-tier-medium
-
-- type: accessLevel
-  id: DrakeIndustriesTierHigh
-  name: id-card-access-level-company-tier-high
-
-- type: accessGroup
-  id: DrakeIndustriesTierLow
-  tags:
-  - DrakeIndustriesTierLow
-
-- type: accessGroup
-  id: DrakeIndustriesTierMedium
-  tags:
-  - DrakeIndustriesTierLow
-  - DrakeIndustriesTierMedium
-
-- type: accessGroup
-  id: DrakeIndustriesTierHigh
-  tags:
-  - DrakeIndustriesTierLow
-  - DrakeIndustriesTierMedium
-  - DrakeIndustriesTierHigh
-
-- type: accessLevel
   id: SteelHammerManufacturingTierLow
   name: id-card-access-level-company-tier-low
 

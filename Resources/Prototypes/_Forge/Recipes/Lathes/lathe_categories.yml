@@ -19,9 +19,5 @@
   name: lathe-category-bureaucracy
 
 - type: latheCategory
-  id: DrakeIndustries
-  name: lathe-category-drake-industries
-
-- type: latheCategory
   id: Turrets
   name: lathe-category-turrets

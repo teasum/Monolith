@@ -1,0 +1,27 @@
+- type: entity
+  id: WeaponTurretDrakeApolloMk2Circuitboard
+  parent: ForgeShipWeaponCircuitboardT4
+  name: Apollo MK2 mining laser machine board
+  description: An upgraded machine printed circuit board for a Drake Industries D-20 Apollo MK2 mining laser cannon. Used with a naval weapon fabricator.
+  components:
+  - type: ShipWeaponBoard
+    fabricationTime: 360
+    requiredPartRating: 3
+  - type: MachineBoard
+    prototype: WeaponTurretDrakeApolloMk2Portable
+    requirements:
+      Capacitor: 10
+      Manipulator: 10
+      MatterBin: 8
+    stackRequirements:
+      Steel: 70
+      Glass: 50
+      Plasteel: 60
+      Gold: 50
+      Plasma: 40
+      Uranium: 35
+      Silver: 40
+      Copper: 40
+      Lithium: 15
+      Plastitanium: 30
+      Iridite: 5

@@ -1,0 +1,13 @@
+- type: company
+  id: DrakeIndustries
+  name: Drake Industries
+  description: drake-industries-description
+  color: "#C97D7D"
+  image: /Textures/_Mono/Companies/drake_industries.png
+  # Forge-change: add icon & note
+  icon: Drake
+  # Forge-Change: company spawn encryption key
+  special:
+  - !type:GiveItemSpecial
+    prototype:
+    - EncryptionKeyDrakeIndustries

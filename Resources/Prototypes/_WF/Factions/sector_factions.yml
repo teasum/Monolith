@@ -36,12 +36,13 @@
   company: DarkMatterEnterprises
   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconDrakeIndustries
-  name: wf-sector-faction-drakeindustries
-  color: "#C97D7D"
-  company: DrakeIndustries
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconDrakeIndustries
+#   name: wf-sector-faction-drakeindustries
+#   color: "#C97D7D"
+#   company: DrakeIndustries
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconHarmonyMedicalEnterprises

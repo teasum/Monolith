@@ -62,19 +62,20 @@
 
 # Core companies
 
-- type: company
-  id: DrakeIndustries
-  name: Drake Industries
-  description: drake-industries-description
-  color: "#C97D7D"
-  image: /Textures/_Mono/Companies/drake_industries.png
-  # Forge-change: add icon & note
-  icon: Drake
-  # Forge-Change: company spawn encryption key
-  special:
-  - !type:GiveItemSpecial
-    prototype:
-    - EncryptionKeyDrakeIndustries
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: DrakeIndustries
+#   name: Drake Industries
+#   description: drake-industries-description
+#   color: "#C97D7D"
+#   image: /Textures/_Mono/Companies/drake_industries.png
+#   # Forge-change: add icon & note
+#   icon: Drake
+#   # Forge-Change: company spawn encryption key
+#   special:
+#   - !type:GiveItemSpecial
+#     prototype:
+#     - EncryptionKeyDrakeIndustries
 
 - type: company
   id: SteelHammerManufacturing

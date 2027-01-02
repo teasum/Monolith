@@ -1,0 +1,90 @@
+- type: entity
+  parent: [ TechDiskBase, BaseFactionGearOtherFactionT1 ]
+  id: TechDiskDrakeIndustriesBroken1
+  name: A shabby, worn disc with scratches and chips.
+  description: A disk capable of adding advanced bluespace storage to a server's recipes. Drake Industries sticker is attached.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    layers:
+    - sprite: Objects/Misc/diskcases.rsi
+      state: icon_base
+    - sprite: _Forge/Objects/Specific/Research/drake_disciplines_disk.rsi
+      state: broken
+  - type: TechnologyDisk
+    recipes:
+    - ClothingUniformDrakeIndustriesHauler
+    - ClothingUniformDrakeIndustriesTrucker
+    - ClothingUniformDrakeIndustriesWatchdog
+    - ClothingMaskDrakeIndustries
+    - ClothingMaskDrakeIndustriesWatchdog
+    - ClothingBeltDrakeIndustries
+    - ClothingOuterDrakeIndustriesTruckerPuffyVest
+    - ClothingNeckDrakeIndustriesBadge
+    - ClothingBackpackDrakeIndustries
+    - ClothingBackpackDuffelDrakeIndustries
+    - ClothingBackpackSatchelDrakeIndustries
+    - ClothingShoesBootsMagDrakeIndustries
+    - ClothingNeckCloakDrakeIndustries
+    - ClothingNeckCloakDrakeIndustriesRipped
+    - ClothingHeadHatBeretDrakeIndustries
+    - ClothingOuterHardsuitDrakeMk4
+    - ClothingOuterHardsuitDrakeMk8
+    - ClothingOuterHardsuitDrakeMk16
+    - ClothingShoesBootsMagDrakeIndustrial
+    - JetpackDrakeIndustrial
+  - type: StaticPrice
+    price: 1000
+- type: entity
+  parent: [ TechDiskBase, BaseFactionGearOtherFactionT1 ]
+  id: TechDiskDrakeIndustriesBroken2
+  name: A shabby, worn disc with scratches and chips.
+  description: A disk capable of adding advanced bluespace storage to a server's recipes. Drake Industries sticker is attached.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    layers:
+    - sprite: Objects/Misc/diskcases.rsi
+      state: icon_base
+    - sprite: _Forge/Objects/Specific/Research/drake_disciplines_disk.rsi
+      state: broken
+  - type: TechnologyDisk
+    recipes:
+    - DrakeOreProcessorMk2MachineCircuitboard
+    - DrakeScrapProcessorMachineCircuitboard
+    - DrakeUraniumCentrifugeMachineCircuitboard
+    - DrakeCentrifugeFissileUranium3
+    - DrakeCentrifugePlastitanium
+    - DrakeCentrifugeIridiumMatrix
+    - DrakeCentrifugeCryoBinder
+    - DrakeCentrifugeIridite
+  - type: StaticPrice
+    price: 1000
+- type: entity
+  parent: [ TechDiskBase, BaseFactionGearOtherFactionT1 ]
+  id: TechDiskDrakeIndustriesBroken3
+  name: A shabby, worn disc with scratches and chips.
+  description: A disk capable of adding advanced bluespace storage to a server's recipes. Drake Industries sticker is attached.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    layers:
+    - sprite: Objects/Misc/diskcases.rsi
+      state: icon_base
+    - sprite: _Forge/Objects/Specific/Research/drake_disciplines_disk.rsi
+      state: broken
+  - type: TechnologyDisk
+    recipes:
+    - WeaponDrakeIndustrialGrenadeLauncher
+    - SeismicCharge
+    - DrakeIndustrialOreBag
+    - DrakeIndustrialConstructionBag
+    - WeaponDrakeIndustrialCutter
+    - PlasmaTank
+    - WeaponDrakeIndustrialLaser
+    - WeaponTurretDrakeApolloMk2Circuitboard
+  - type: StaticPrice
+    price: 1000
