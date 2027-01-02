@@ -118,13 +118,6 @@
     state: tl
 
 - type: companyIcon
-  id: Nexus
-  parent: CompanyIconBase
-  icon:
-    sprite: /Textures/_Forge/Interface/Misc/company_icons.rsi
-    state: nexus
-
-- type: companyIcon
   id: ForgeRenegates
   parent: CompanyIconBase
   icon:

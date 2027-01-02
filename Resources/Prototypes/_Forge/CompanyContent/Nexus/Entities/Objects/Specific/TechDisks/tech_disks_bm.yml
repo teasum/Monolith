@@ -1,0 +1,103 @@
+#Clothing
+- type: entity
+  parent: [ TechDiskBase, BaseFactionGearOtherFactionT1 ]
+  id: TechDiskNexusStarConsortiumBroken1
+  name: A shabby, worn disc with scratches and chips.
+  description: A disk capable of adding advanced bluespace storage to a server's recipes. Nexus Star Consortium sticker is attached.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    layers:
+    - sprite: Objects/Misc/diskcases.rsi
+      state: icon_base
+    - sprite: _Forge/Objects/Specific/Research/drake_disciplines_disk.rsi
+      state: broken
+    - sprite: _Forge/Objects/Specific/Research/disciplinesdisk.rsi
+      state: nsc
+  - type: TechnologyDisk
+    recipes:
+    - ClothingUniformJumpsuitNexusTurtleneck
+    - ClothingUniformJumpsuitNexusWorker
+    - ClothingOuterCoatNexusGreatcoat
+    - ClothingHeadHatNexusBeret
+    - ClothingHeadHatNexusCap
+    - ClothingHeadHatNexusStarBeret
+    - ClothingHeadHatNexusGarrisonCap
+    - ClothingOuterHardsuitNexusWorker
+    - ClothingOuterHardsuitNexusMilT1
+    - ClothingOuterHardsuitNexusMilT2
+    - ClothingOuterHardsuitNexusMilT3
+    - ClothingUniformJumpsuitNexusSecurity
+    - ClothingEyesGlassesNexus
+    - ClothingMaskGasNexus
+    - ClothingBeltWebbingsNormalNexus
+    - ClothingBeltWebbingsBigNexus
+    - ClothingOuterVestWebNexus
+    - ClothingHeadHelmetNexus
+    - ClothingHelmetAttachmentNVGsNexus
+    - ClothingHandsGlovesCombatNexus
+    - ClothingShoesBootsMagNexus
+  - type: StaticPrice
+    price: 1000
+
+#Weapon
+- type: entity
+  parent: [ TechDiskBase, BaseFactionGearOtherFactionT1 ]
+  id: TechDiskNexusStarConsortiumBroken2
+  name: A shabby, worn disc with scratches and chips.
+  description: A disk capable of adding advanced bluespace storage to a server's recipes. Nexus Star Consortium sticker is attached.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    layers:
+    - sprite: Objects/Misc/diskcases.rsi
+      state: icon_base
+    - sprite: _Forge/Objects/Specific/Research/drake_disciplines_disk.rsi
+      state: broken
+    - sprite: _Forge/Objects/Specific/Research/disciplinesdisk.rsi
+      state: nsc
+  - type: TechnologyDisk
+    recipes:
+    - WeaponEnergyPistolNexusProjector
+    - WeaponEnergyPistolNexusDoznavatel
+    - WeaponEnergySwordNexusProtos
+    - WeaponEnergyRifleNexusKiy
+    - WeaponEnergyShotgunNexusUdarnik
+    - WeaponSubMachineGunNexusShebet
+    - Magazine635x40mmCaselessNexus
+    - Magazine635x40mmCaselessNexusEmpty
+    - WeaponSniperRifleNexusDlan
+    - Magazine135x110mm
+    - Magazine135x110mmHE
+    - AmmoBox135x110mm
+    - AmmoBox135x110mmHE
+  - type: StaticPrice
+    price: 1000
+
+#Technologies
+- type: entity
+  parent: [ TechDiskBase, BaseFactionGearOtherFactionT1 ]
+  id: TechDiskNexusStarConsortiumBroken3
+  name: A shabby, worn disc with scratches and chips.
+  description: A disk capable of adding advanced bluespace storage to a server's recipes. Nexus Star Consortium sticker is attached.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    layers:
+    - sprite: Objects/Misc/diskcases.rsi
+      state: icon_base
+    - sprite: _Forge/Objects/Specific/Research/drake_disciplines_disk.rsi
+      state: broken
+    - sprite: _Forge/Objects/Specific/Research/disciplinesdisk.rsi
+      state: nsc
+  - type: TechnologyDisk
+    recipes:
+    - BriefcaseNexus
+    - PenNexus
+    - BoxFolderClipboardNexus
+    - RubberStampNexus
+  - type: StaticPrice
+    price: 1000

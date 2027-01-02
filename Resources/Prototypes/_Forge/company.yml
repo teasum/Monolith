@@ -23,19 +23,6 @@
     - EncryptionKeyTechnicLogistic
 
 - type: company
-  id: Nexus
-  form: Protagonist
-  name: Nexus Star Consortium
-  description: company-nexus-description
-  color: "#0f3b62"
-  icon: Nexus
-  whitelisted: true
-  special:
-  - !type:GiveItemSpecial
-    prototype:
-    - EncryptionKeyNexus
-
-- type: company
   id: Renegates
   memberLimit: 100
   form: Antagonist

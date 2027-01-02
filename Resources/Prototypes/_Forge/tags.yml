@@ -267,16 +267,6 @@
 - type: Tag
   id: AncientBattery
 
-# NSC ammunition
-- type: Tag
-  id: Cartridge135x110mm
-
-- type: Tag
-  id: Magazine135x110mm
-
-- type: Tag
-  id: Magazine635x40mmCaselessNexus
-
 # Ullman Industries
 - type: Tag
   id: ForgeMagazineUllman135x110mm

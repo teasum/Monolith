@@ -1,0 +1,15 @@
+- type: entity
+  parent: RubberStampBase
+  id: RubberStampNexus
+  name: Nexus rubber stamp
+  suffix: Forge, Nexus
+  description: Official rubber stamp of the Nexus Star Consortium.
+  categories: [ DoNotMap ]
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-nexus
+    stampedColor: "#0f3b62"
+    stampState: paper_stamp-nexus
+  - type: Sprite
+    sprite: _Forge/Objects/Misc/stamps/nexus_stamp.rsi
+    state: stamp-nexus

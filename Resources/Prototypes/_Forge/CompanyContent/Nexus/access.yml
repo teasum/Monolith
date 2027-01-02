@@ -1,0 +1,29 @@
+- type: accessLevel
+  id: NexusTierLow
+  name: id-card-access-level-company-tier-low
+
+- type: accessLevel
+  id: NexusTierMedium
+  name: id-card-access-level-company-tier-medium
+
+- type: accessLevel
+  id: NexusTierHigh
+  name: id-card-access-level-company-tier-high
+
+- type: accessGroup
+  id: NexusTierLow
+  tags:
+  - NexusTierLow
+
+- type: accessGroup
+  id: NexusTierMedium
+  tags:
+  - NexusTierLow
+  - NexusTierMedium
+
+- type: accessGroup
+  id: NexusTierHigh
+  tags:
+  - NexusTierLow
+  - NexusTierMedium
+  - NexusTierHigh

@@ -23,9 +23,5 @@
   name: lathe-category-drake-industries
 
 - type: latheCategory
-  id: NSC
-  name: lathe-category-nsc
-
-- type: latheCategory
   id: Turrets
   name: lathe-category-turrets

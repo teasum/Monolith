@@ -1,0 +1,11 @@
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatNexusGreatcoat
+  name: nexus greatcoat
+  suffix: Нексус
+  description: A long greatcoat worn by Nexus personnel.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/OuterClothing/Coats/nexus_greatcoat.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/OuterClothing/Coats/nexus_greatcoat.rsi

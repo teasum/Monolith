@@ -85,12 +85,13 @@
   company: MidnightArmsCo
   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconNexus
-  name: wf-sector-faction-nexus
-  color: "#0f3b62"
-  company: Nexus
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconNexus
+#   name: wf-sector-faction-nexus
+#   color: "#0f3b62"
+#   company: Nexus
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconNosskeEienResearchandDevelopment

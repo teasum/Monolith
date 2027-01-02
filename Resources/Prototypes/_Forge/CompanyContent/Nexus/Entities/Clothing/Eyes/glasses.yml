@@ -1,0 +1,11 @@
+- type: entity
+  parent: [ ClothingEyesBase, ShowSecurityIcons ]
+  id: ClothingEyesGlassesNexus
+  name: nexus ballistic goggles
+  suffix: Нексус
+  description: Standard ballistic goggles mostly used by Nexus security forces.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Eyes/Goggles/nexus.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Eyes/Goggles/nexus.rsi

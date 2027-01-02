@@ -1,0 +1,12 @@
+- type: entity
+  parent: ClothingHandsGlovesCaptain
+  id: ClothingHandsGlovesCombatNexus
+  name: nexus security combat gloves
+  description: High-quality combat gloves made for Nexus security forces.
+  suffix: Нексус
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Hands/Gloves/nexus_gloves.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Hands/Gloves/nexus_gloves.rsi
+  - type: Insulated

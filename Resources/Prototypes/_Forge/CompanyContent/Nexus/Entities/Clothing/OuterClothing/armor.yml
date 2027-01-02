@@ -1,0 +1,10 @@
+- type: entity
+  parent: ClothingOuterVestWebMercenary
+  name: nexus web vest
+  id: ClothingOuterVestWebNexus
+  suffix: Нексус
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/OuterClothing/Armor/nexus_vest.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/OuterClothing/Armor/nexus_vest.rsi

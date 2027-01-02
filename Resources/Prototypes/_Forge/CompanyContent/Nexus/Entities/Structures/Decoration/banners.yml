@@ -1,0 +1,10 @@
+- type: entity
+  id: BannerNSC
+  parent: BannerBase
+  name: Banner NSC
+  description: The banner of the trade alliance Nexus Star Consortium smells like expensive paint.
+  suffix: Нексус
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Decoration/banner.rsi
+    state: banner_nexus

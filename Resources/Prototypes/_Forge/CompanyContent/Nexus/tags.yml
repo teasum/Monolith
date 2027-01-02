@@ -1,0 +1,9 @@
+# NSC ammunition
+- type: Tag
+  id: Cartridge135x110mm
+
+- type: Tag
+  id: Magazine135x110mm
+
+- type: Tag
+  id: Magazine635x40mmCaselessNexus
