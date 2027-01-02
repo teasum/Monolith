@@ -1,0 +1,7 @@
+- type: company
+  id: HorizonEnergy
+  name: Horizon Energy
+  description: horizon-energy-description
+  color: "#69E37F"
+  image: /Textures/_Mono/Companies/horizon_energy.png
+  icon: HorizonEnergy # Forge-change

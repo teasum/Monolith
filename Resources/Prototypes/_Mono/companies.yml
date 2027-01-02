@@ -167,13 +167,14 @@
 #   color: "#7E72B2"
 #   icon: AetherionDynamics # Forge-change
 
-- type: company
-  id: HorizonEnergy
-  name: Horizon Energy
-  description: horizon-energy-description
-  color: "#69E37F"
-  image: /Textures/_Mono/Companies/horizon_energy.png
-  icon: HorizonEnergy # Forge-change
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: HorizonEnergy
+#   name: Horizon Energy
+#   description: horizon-energy-description
+#   color: "#69E37F"
+#   image: /Textures/_Mono/Companies/horizon_energy.png
+#   icon: HorizonEnergy # Forge-change
 
 
 # Minor companies

@@ -92,36 +92,6 @@
   - MMCTierHigh
 
 - type: accessLevel
-  id: HorizonEnergyTierLow
-  name: id-card-access-level-company-tier-low
-
-- type: accessLevel
-  id: HorizonEnergyTierMedium
-  name: id-card-access-level-company-tier-medium
-
-- type: accessLevel
-  id: HorizonEnergyTierHigh
-  name: id-card-access-level-company-tier-high
-
-- type: accessGroup
-  id: HorizonEnergyTierLow
-  tags:
-  - HorizonEnergyTierLow
-
-- type: accessGroup
-  id: HorizonEnergyTierMedium
-  tags:
-  - HorizonEnergyTierLow
-  - HorizonEnergyTierMedium
-
-- type: accessGroup
-  id: HorizonEnergyTierHigh
-  tags:
-  - HorizonEnergyTierLow
-  - HorizonEnergyTierMedium
-  - HorizonEnergyTierHigh
-
-- type: accessLevel
   id: CivilDefenseMilitaTierLow
   name: id-card-access-level-company-tier-low
 

@@ -55,12 +55,13 @@
 #   company: HarmonyMedicalEnterprises
 #   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconHorizonEnergy
-  name: wf-sector-faction-horizonenergy
-  color: "#69E37F"
-  company: HorizonEnergy
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconHorizonEnergy
+#   name: wf-sector-faction-horizonenergy
+#   color: "#69E37F"
+#   company: HorizonEnergy
+#   playerBeacons: true
 
 #Forge-Change: moved to _Forge/CompanyContent
 # - type: wfSectorFaction
