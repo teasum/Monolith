@@ -159,12 +159,13 @@
 #   image: /Textures/_Mono/Companies/dme.png #DME Logo
 #   icon: DarkMatterEnterprises # Forge-change
 
-- type: company
-  id: AetherionDynamics
-  name: Aetherion Dynamics
-  description: aetherion-dynamics-description
-  color: "#7E72B2"
-  icon: AetherionDynamics # Forge-change
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: AetherionDynamics
+#   name: Aetherion Dynamics
+#   description: aetherion-dynamics-description
+#   color: "#7E72B2"
+#   icon: AetherionDynamics # Forge-change
 
 - type: company
   id: HorizonEnergy

@@ -1,12 +1,13 @@
 # One player-beacon faction per company. The sector map paints a claimed cell in this colour
 # and names the company. NPC campaign factions stay separate, so a player beacon cannot join their claims.
 
-- type: wfSectorFaction
-  id: WFSectorBeaconAetherionDynamics
-  name: wf-sector-faction-aetheriondynamics
-  color: "#7E72B2"
-  company: AetherionDynamics
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconAetherionDynamics
+#   name: wf-sector-faction-aetheriondynamics
+#   color: "#7E72B2"
+#   company: AetherionDynamics
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconCerberusSurplusProvisions
