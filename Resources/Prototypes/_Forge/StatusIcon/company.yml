@@ -13,13 +13,6 @@
     state: shm
 
 - type: companyIcon
-  id: MidnightArmsCo
-  parent: CompanyIconBase
-  icon:
-    sprite: /Textures/_Forge/Interface/Misc/company_icons.rsi
-    state: mac
-
-- type: companyIcon
   id: DarkMatterEnterprises
   parent: CompanyIconBase
   icon:

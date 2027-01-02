@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconMidnightArmsCo
+  name: wf-sector-faction-midnightarmsco
+  color: "#FF2E2E"
+  company: MidnightArmsCo
+  playerBeacons: true

@@ -1,0 +1,12 @@
+- type: company
+  id: MidnightArmsCo
+  name: Midnight Arms Co.
+  description: midnight-arms-co-description
+  color: "#FF2E2E"
+  image: /Textures/_Mono/Companies/MACo.png
+  # Forge-change: add icon & special's
+  icon: MidnightArmsCo
+  special:
+  - !type:GiveItemSpecial
+    prototype:
+    - EncryptionKeyMidnightArmsCo

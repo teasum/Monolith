@@ -14,13 +14,6 @@
   color: "#419E23"
 
 - type: radioChannel
-  id: MAC
-  name: chat-radio-mac
-  keycode: 'э'
-  frequency: 7004
-  color: "#FF2E2E"
-
-- type: radioChannel
   id: UNSA
   name: chat-radio-unsa
   keycode: 'ъ'

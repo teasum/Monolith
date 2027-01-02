@@ -1,0 +1,6 @@
+- type: radioChannel
+  id: MAC
+  name: chat-radio-mac
+  keycode: 'э'
+  frequency: 7004
+  color: "#FF2E2E"

@@ -83,12 +83,13 @@
   company: MMC
   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconMidnightArmsCo
-  name: wf-sector-faction-midnightarmsco
-  color: "#FF2E2E"
-  company: MidnightArmsCo
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconMidnightArmsCo
+#   name: wf-sector-faction-midnightarmsco
+#   color: "#FF2E2E"
+#   company: MidnightArmsCo
+#   playerBeacons: true
 
 #Forge-Change: moved to _Forge/CompanyContent
 # - type: wfSectorFaction
