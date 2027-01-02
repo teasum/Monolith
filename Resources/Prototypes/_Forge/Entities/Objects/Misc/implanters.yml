@@ -56,14 +56,6 @@
     implant: RenegadeTrackingImplant
 
 - type: entity
-  id: TSFTrackingImplanter
-  suffix: TSF tracking
-  parent: BaseImplantOnlyImplanter
-  components:
-  - type: Implanter
-    implant: TSFTrackingImplant
-
-- type: entity
   id: NanotrasenTrackingImplanter
   suffix: NT tracking
   parent: BaseImplantOnlyImplanter

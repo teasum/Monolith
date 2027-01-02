@@ -13,21 +13,6 @@
       stackRequirements:
         Glass: 5
 
-#region Federation
-- type: entity
-  id: TSFIDPrinterCircuitboard
-  parent: BaseMachineCircuitboard
-  name: TSF ID printer board
-  description: A machine printed circuit board for an TSF ID printer.
-  components:
-    - type: MachineBoard
-      prototype: TSFIDPrinter
-      requirements:
-        MatterBin: 3
-        Manipulator: 4
-      stackRequirements:
-        Glass: 5
-
 #region TTI
 - type: entity
   id: TTIIDPrinterCircuitboard

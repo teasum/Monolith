@@ -10,16 +10,17 @@
 # On a less serious note, these are just companies that are auto-assigned to jobs.
 # You can add to this in CompanySystem.cs in Content.Server
 
-- type: company
-  id: TSF
-  memberLimit: 100 # Forge-Change
-  form: Protagonist
-  name: Транс-Солнечная Федерация # Forge-change: locale
-  description: solarfed-company-description # Forge-change
-  color: "#047ABD"
-  icon: ForgeTSF # Forge-Change: company icon
-  whitelisted: true
-  companyUplinkCurrency: FederationMilitaryCredit
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: TSF
+#   memberLimit: 100 # Forge-Change
+#   form: Protagonist
+#   name: Транс-Солнечная Федерация # Forge-change: locale
+#   description: solarfed-company-description # Forge-change
+#   color: "#047ABD"
+#   icon: ForgeTSF # Forge-Change: company icon
+#   whitelisted: true
+#   companyUplinkCurrency: FederationMilitaryCredit
 
 - type: company
   id: PDV

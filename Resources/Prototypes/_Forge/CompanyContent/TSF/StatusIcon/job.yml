@@ -1,0 +1,63 @@
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTsfCommandingOfficer
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
+    state: tsf_com
+  jobName: job-name-tsf-commanding-officer
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTsfExecutiveOfficer
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
+    state: tsf_exec
+  jobName: job-name-tsf-executive-officer
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTsfSeniorOfficer
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
+    state: tsf_sen
+  jobName: job-name-tsf-senior-officer
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTsfSeniorAide
+  icon:
+    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
+    state: nfsdsergeant
+  jobName: job-name-tsf-senior-aide
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTsfRanger
+  icon:
+    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
+    state: nfsddeputy
+  jobName: job-name-tsf-ranger
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTsfRecruit
+  icon:
+    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
+    state: nfsdcadet
+  jobName: job-name-tsf-recruit
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTsfSl
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
+    state: tsf_sl
+  jobName: job-name-tsf-sl
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTsfCrew
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
+    state: tsf_crew
+  jobName: job-name-tsf-crew
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTsfOfficerCrew
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
+    state: tsf_crewofficer
+  jobName: job-name-tsf-crewofficer

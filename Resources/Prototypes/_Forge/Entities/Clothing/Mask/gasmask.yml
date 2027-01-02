@@ -28,28 +28,6 @@
   - type: Clothing
     sprite: _Forge/Clothing/Mask/renegate.rsi
 
-# region TSF
-- type: entity
-  parent: [ ClothingMaskGasSecurity, BaseFactionGearTSFT0 ]
-  id: ClothingMaskGasTSFMC
-  name: federation gas mask
-  description: A very comfortable gas mask supplied by a little-known mercenary company. Quite stylish, too.
-  suffix: TSF
-  components:
-  - type: Item
-    size: Tiny
-  - type: Sprite
-    sprite: _Forge/Clothing/Mask/tsf_elited_mask.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Mask/tsf_elited_mask.rsi
-  - type: HideLayerClothing
-    slots:
-    - Hair
-    - Snout
-    - HeadTop
-    - HeadSide
-
-
 # region Company
 - type: entity
   parent: [ClothingMaskGas, BaseFactionGearOtherFactionT0]

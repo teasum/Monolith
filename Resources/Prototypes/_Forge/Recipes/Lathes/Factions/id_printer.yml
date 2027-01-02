@@ -103,68 +103,6 @@
     Plasteel: 200
     Plastic: 200
 
-# TSF
-
-- type: latheRecipe
-  id: TsfCommandingOfficerPDA_recipe
-  parent: basePDArecipe
-  result: TsfCommandingOfficerPDA
-  materials:
-    Glass: 200
-    Steel: 500
-    Plasteel: 200
-    Diamond: 150
-
-- type: latheRecipe
-  id: TsfExecutiveOfficerPDA_recipe
-  parent: basePDArecipe
-  result: TsfExecutiveOfficerPDA
-  materials:
-    Glass: 200
-    Steel: 500
-    Plasteel: 200
-    Gold: 200
-
-- type: latheRecipe
-  id: TsfSeniorAidePDA_recipe
-  parent: basePDArecipe
-  result: TsfSeniorAidePDA
-  materials:
-    Glass: 200
-    Steel: 500
-    Plasteel: 200
-    Gold: 200
-
-- type: latheRecipe
-  id: TsfSeniorOfficerPDA_recipe
-  parent: basePDArecipe
-  result: TsfSeniorOfficerPDA
-  materials:
-    Glass: 200
-    Steel: 500
-    Plasteel: 200
-    Silver: 200
-
-- type: latheRecipe
-  id: TsfRangerPDA_recipe
-  parent: basePDArecipe
-  result: TsfRangerPDA
-  materials:
-    Glass: 200
-    Steel: 500
-    Plasteel: 200
-    Plastic: 200
-
-- type: latheRecipe
-  id: TsfRecruitPDA_recipe
-  parent: basePDArecipe
-  result: TsfRecruitPDA
-  materials:
-    Glass: 200
-    Steel: 500
-    Plasteel: 200
-    Plastic: 200
-
 # TTI
 
 - type: latheRecipe
@@ -283,56 +221,6 @@
     Plasteel: 100
     Plastic: 100
 
-# TSF
-
-- type: latheRecipe
-  id: TsfCommandingOfficerIDCard_recipe
-  parent: baseIDrecipe
-  result: TsfCommandingOfficerIDCard
-  materials:
-    Plasteel: 200
-    Diamond: 100
-
-- type: latheRecipe
-  id: TsfExecutiveOfficerIDCard_recipe
-  parent: baseIDrecipe
-  result: TsfExecutiveOfficerIDCard
-  materials:
-    Plasteel: 100
-    Gold: 100
-
-- type: latheRecipe
-  id: TsfSeniorOfficerIDCard_recipe
-  parent: baseIDrecipe
-  result: TsfSeniorOfficerIDCard
-  materials:
-    Plasteel: 100
-    Gold: 100
-
-- type: latheRecipe
-  id: TsfSeniorAideIDCard_recipe
-  parent: baseIDrecipe
-  result: TsfSeniorAideIDCard
-  materials:
-    Plasteel: 100
-    Silver: 100
-
-- type: latheRecipe
-  id: TsfRangerIDCard_recipe
-  parent: baseIDrecipe
-  result: TsfRangerIDCard
-  materials:
-    Plasteel: 100
-    Plastic: 100
-
-- type: latheRecipe
-  id: TsfRecruitIDCard_recipe
-  parent: baseIDrecipe
-  result: TsfRecruitIDCard
-  materials:
-    Plasteel: 100
-    Plastic: 100
-
 # TTI
 
 - type: latheRecipe
@@ -405,34 +293,6 @@
     Plastic: 1500
     Diamond: 150
 
-# TSF
-
-- type: latheRecipe
-  id: ClothingHeadsetTsfmc_recipe
-  parent: baseHeadsetrecipe
-  result: ClothingHeadsetTsfmc
-  materials:
-    Steel: 500
-    Plastic: 500
-
-- type: latheRecipe
-  id: ClothingHeadsetAltTsfmc_recipe
-  parent: baseHeadsetrecipe
-  result: ClothingHeadsetAltTsfmc
-  materials:
-    Steel: 500
-    Plastic: 1500
-    Diamond: 200
-
-- type: latheRecipe
-  id: ClothingHeadsetAltTsfmcCommander_recipe
-  parent: baseHeadsetrecipe
-  result: ClothingHeadsetAltTsfmcCommander
-  materials:
-    Steel: 500
-    Plastic: 3000
-    Diamond: 150
-
 # TTI
 
 - type: latheRecipe
@@ -472,7 +332,6 @@
   materials:
     Steel: 500
 
-
 # Renegades
 
 - type: latheRecipe
@@ -496,38 +355,6 @@
   materials:
     Steel: 100
     Diamond: 50
-
-# TSF
-
-- type: latheRecipe
-  id: EncryptionKeyNfsd_recipe
-  parent: baseEncryptionKeyrecipe
-  result: EncryptionKeyNfsd
-  materials:
-    Steel: 500
-
-- type: latheRecipe
-  id: EncryptionKeyCommand_recipe
-  parent: baseEncryptionKeyrecipe
-  result: EncryptionKeyCommand
-  materials:
-    Steel: 100
-    Diamond: 200
-
-- type: latheRecipe
-  id: EncryptionKeyTsfTech_recipe
-  parent: baseEncryptionKeyrecipe
-  result: EncryptionKeyTsfTech
-  materials:
-    Steel: 100
-
-- type: latheRecipe
-  id: EncryptionKeyTsfCom_recipe
-  parent: baseEncryptionKeyrecipe
-  result: EncryptionKeyTsfCom
-  materials:
-    Steel: 100
-    Diamond: 500
 
 # TTI
 
@@ -609,22 +436,6 @@
   - EncryptionKeyEmpireCommand_recipe
   - EncryptionKeyEmpire_recipe
 - type: latheRecipePack
-  id: TSFIDStatic
-  recipes:
-  - TsfCommandingOfficerPDA_recipe
-  - TsfExecutiveOfficerPDA_recipe
-  - TsfSeniorAidePDA_recipe
-  - TsfSeniorOfficerPDA_recipe
-  - TsfRangerPDA_recipe
-  - TsfRecruitPDA_recipe
-  - TsfCommandingOfficerIDCard_recipe
-  - TsfExecutiveOfficerIDCard_recipe
-  - TsfSeniorOfficerIDCard_recipe
-  - TsfSeniorAideIDCard_recipe
-  - TsfRangerIDCard_recipe
-  - TsfRecruitIDCard_recipe
-
-- type: latheRecipePack
   id: TTIIDStatic
   recipes:
   - TTIDocPDA_recipe
@@ -633,17 +444,6 @@
   - TTIDirectorIDCard_recipe
   - TTIParamedicIDCard_recipe
   - TTIDoctorIDCard_recipe
-
-- type: latheRecipePack
-  id: TSFHeadsetStatic
-  recipes:
-  - ClothingHeadsetTsfmc_recipe
-  - ClothingHeadsetAltTsfmc_recipe
-  - ClothingHeadsetAltTsfmcCommander_recipe
-  - EncryptionKeyCommand_recipe
-  - EncryptionKeyNfsd_recipe
-  - EncryptionKeyTsfTech_recipe
-  - EncryptionKeyTsfCom_recipe
 
 - type: latheRecipePack
   id: TTIHeadsetStatic

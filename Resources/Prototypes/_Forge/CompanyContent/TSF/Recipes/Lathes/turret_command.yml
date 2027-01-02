@@ -1,0 +1,40 @@
+- type: latheRecipe
+  id: WeaponTurretTSFMCPacked
+  result: WeaponTurretTSFMCPacked
+  categories:
+  - Turrets
+  completetime: 10
+  materials:
+    Steel: 2000
+    Glass: 500
+    Plastic: 500
+- type: latheRecipe
+  id: WeaponTurretTSFShotgunPacked
+  result: WeaponTurretTSFShotgunPacked
+  categories:
+  - Turrets
+  completetime: 10
+  materials:
+    Steel: 2000
+    Glass: 500
+    Plastic: 500
+- type: latheRecipe
+  id: WeaponTurretTSFSniperPacked
+  result: WeaponTurretTSFSniperPacked
+  categories:
+  - Turrets
+  completetime: 10
+  materials:
+    Steel: 2000
+    Glass: 500
+    Plastic: 500
+- type: latheRecipe
+  id: WeaponTurretTSFMachinegunPacked
+  result: WeaponTurretTSFMachinegunPacked
+  categories:
+  - Turrets
+  completetime: 10
+  materials:
+    Steel: 2000
+    Glass: 500
+    Plastic: 500

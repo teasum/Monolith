@@ -2,13 +2,6 @@
 # otherwise they conflict with the required EmpireBelt / RenegateBelt / TsfmcBelt slot.
 
 - type: loadout
-  id: SpecialSabreTsf
-  name: loadout-special-sabre-tsf
-  price: 0
-  equipment:
-    belt: SeniorOfficerSheathFilled
-
-- type: loadout
   id: SpecialSabreSiv
   name: loadout-special-sabre-siv
   price: 0
@@ -21,4 +14,3 @@
   price: 0
   equipment:
     belt: BrigadeCommanderSheathFilled 
-

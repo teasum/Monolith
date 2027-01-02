@@ -135,12 +135,13 @@
   company: SteelHammerManufacturing
   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconTSF
-  name: wf-sector-faction-tsf
-  color: "#047ABD"
-  company: TSF
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconTSF
+#   name: wf-sector-faction-tsf
+#   color: "#047ABD"
+#   company: TSF
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconTSFHighComm
@@ -248,4 +249,3 @@
   blockades: false
   enteredNotice: wf-ads-notice-entered
   leftNotice: wf-ads-notice-left
-

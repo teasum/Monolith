@@ -1,0 +1,8 @@
+- type: deviceFrequency
+  id: SuitTSFSensor
+  name: device-frequency-prototype-name-suit-sensors-tsfmc
+  frequency: 1236
+- type: deviceFrequency
+  id: CrewTSFMonitor
+  name: device-frequency-prototype-name-crew-monitor-tsfmc
+  frequency: 1235

@@ -1,0 +1,167 @@
+- type: entity
+  id: ShieldGeneratorForgeTSFHeavy
+  parent: ShieldGeneratorFSG420
+  name: TSFMC SGS-440 "Citadel" shield generator
+  suffix: tier 3
+  description: >-
+    A TSFMC-issue heavy screen with markedly faster regeneration, a much higher overload ceiling and a gentler
+    damage-power curve than civilian FSG-420—at the cost of heavy baseline and peak reactor draw.
+  components:
+  - type: Machine
+    board: MachineShieldForgeTSFHeavyCircuitboard
+  - type: ShipShieldEmitter
+    shieldColor: "#48E8A8"
+    healPerSecond: 2178
+    damageLimit: 118800
+    damageExp: 1.06
+    baseDraw: 58310
+    maxDraw: 174960
+    unpoweredBonus: 5
+    damageOverloadTimePunishment: 63
+    collisionResistanceMultiplier: 0.4
+  - type: ApcPowerReceiver
+    powerLoad: 58320
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/shield_fsg_tier3.rsi
+    offset: 0.5,-0.5
+    snapCardinals: false
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: light
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#48E8A8"
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#48E8A8"
+- type: entity
+  id: ShieldGeneratorForgeTSFPrismatic
+  parent: ShieldGeneratorFSG470P
+  name: TSFMC SGS-470P "Corona Array" shield generator
+  suffix: tier 3
+  description: >-
+    A TSFMC prismatic array with a much deeper buffer, faster in-combat regeneration and a sharply shorter overload lockout;
+    sustained fire makes it far thirstier than civilian Lattice, with a steeper damage-power curve.
+  components:
+  - type: Machine
+    board: MachineShieldForgeTSFPrismaticCircuitboard
+  - type: ShipShieldEmitter
+    shieldColor: "#66CCFF"
+    healPerSecond: 1584
+    damageLimit: 257400
+    damageExp: 1.05
+    damageOverloadTimePunishment: 112
+    baseDraw: 71280
+    maxDraw: 240000
+    unpoweredBonus: 4
+    collisionResistanceMultiplier: 0.4
+  - type: ApcPowerReceiver
+    powerLoad: 71280
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/shield_fsg_tier3.rsi
+    offset: 0.5,-0.5
+    snapCardinals: false
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: light
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#66CCFF"
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#66CCFF"
+- type: entity
+  id: ShieldGeneratorForgeTSFCollision
+  parent: ShieldGeneratorFSG600C
+  name: TSFMC SGS-600C "Breakshell" shield generator
+  suffix: tier 3
+  description: >-
+    A TSFMC siege field that damps hull impacts substantially better than a stock Bastion;
+    shield face regeneration is much slower and overload lockout runs far longer if the field is abused.
+  components:
+  - type: Machine
+    board: MachineShieldForgeTSFCollisionCircuitboard
+  - type: ShipShieldEmitter
+    shieldColor: "#FF6B8A"
+    collisionResistanceMultiplier: 0.4
+    healPerSecond: 1782
+    damageOverloadTimePunishment: 124
+    maxDraw: 200232
+    damageLimit: 118000
+    baseDraw: 66744
+    damageExp: 1.00
+  - type: ApcPowerReceiver
+    powerLoad: 66744
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/shield_fsg_tier3.rsi
+    offset: 0.5,-0.5
+    snapCardinals: false
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: light
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#FF6B8A"
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#FF6B8A"
+- type: entity
+  id: ShieldGeneratorForgeTSFSagitta
+  parent: ShieldGeneratorFSG420
+  name: TSFMC SGS-455 "Sagitta" shield generator
+  suffix: tier 3
+  description: >-
+    A TSFMC reserve doctrine screen: enormous overload wallet and steady face recovery,
+    paid for with thirsty baseline draw and a vicious damage-power curve under sustained fire.
+  components:
+  - type: Machine
+    board: MachineShieldForgeTSFSagittaCircuitboard
+  - type: ShipShieldEmitter
+    shieldColor: "#00C9A7"
+    healPerSecond: 1386
+    damageLimit: 198000
+    damageExp: 1.08
+    baseDraw: 58320
+    maxDraw: 263000
+    unpoweredBonus: 5
+    damageOverloadTimePunishment: 81
+    collisionResistanceMultiplier: 0.4
+  - type: ApcPowerReceiver
+    powerLoad: 58320
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/shield_fsg_tier3.rsi
+    offset: 0.5,-0.5
+    snapCardinals: false
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: light
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#00C9A7"
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#00C9A7"

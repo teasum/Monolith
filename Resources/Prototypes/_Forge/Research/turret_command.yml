@@ -82,22 +82,6 @@
   - WeaponTurretEmpireMachinegunPacked
 
 - type: technology
-  id: ForgeTurretTSF
-  name: research-technology-forge-turret-tsf
-  entityIcon: WeaponTurretTSFMCPacked
-  discipline: Tsfmc
-  tier: 2
-  cost: 15000
-  position: 14, 2
-  technologyPrerequisites:
-  - ForgeTurretCommand
-  recipeUnlocks:
-  - WeaponTurretTSFMCPacked
-  - WeaponTurretTSFShotgunPacked
-  - WeaponTurretTSFSniperPacked
-  - WeaponTurretTSFMachinegunPacked
-
-- type: technology
   id: ForgeTurretUSSP
   name: research-technology-forge-turret-ussp
   entityIcon: WeaponTurretUSSPPacked

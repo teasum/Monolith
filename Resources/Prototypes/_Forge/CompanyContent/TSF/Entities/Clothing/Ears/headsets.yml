@@ -1,0 +1,71 @@
+- type: entity
+  parent: ClothingHeadsetTsfmc
+  id: ClothingHeadsetTsfmcTech
+  suffix: ТСФ
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyNfsd
+      - EncryptionKeyTsfTech
+- type: entity
+  parent: ClothingHeadsetAltTsfmc
+  id: ClothingHeadsetAltTsfmcTech
+  suffix: ТСФ
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyNfsd
+      - EncryptionKeyTsfTech
+- type: entity
+  parent: ClothingHeadsetAltTsfmc
+  id: ClothingHeadsetAltTsfmcCommand
+  suffix: ТСФ
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyNfsd
+      - EncryptionKeyCommand
+      - EncryptionKeyTsfTech
+      - EncryptionKeyTsfCom
+- type: entity
+  parent: ClothingHeadsetAltTsfmc
+  id: ClothingHeadsetAltTsfmcOfficer
+  suffix: ТСФ
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyNfsd
+      - EncryptionKeyTsfTech
+      - EncryptionKeyTsfCom
+- type: entity
+  parent: ClothingHeadsetAltTsfmc
+  id: ClothingHeadsetAltTsfmcAmbassador
+  suffix: ТСФ
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyNfsd
+      - EncryptionKeyCommand
+      - EncryptionKeyTsfCom
+- type: entity
+  parent: ClothingHeadsetAltTsfmcCommander
+  id: ClothingHeadsetAltTsfmcCommanderTsf
+  suffix: ТСФ
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyNfsd
+      - EncryptionKeyTsfTech
+      - EncryptionKeyTsfCom

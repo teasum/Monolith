@@ -1,0 +1,31 @@
+- type: technology
+  id: ForgeFSGShieldsTSFT3
+  name: research-technology-forge-fsg-shields-tier3
+  entityIcon: MachineShieldForgeTSFHeavyCircuitboard
+  discipline: Tsfmc
+  tier: 3
+  cost: 65000
+  recipeUnlocks:
+  - MachineShieldForgeTSFHeavyCircuitboard
+  - MachineShieldForgeTSFPrismaticCircuitboard
+  - MachineShieldForgeTSFCollisionCircuitboard
+  - MachineShieldForgeTSFSagittaCircuitboard
+  technologyPrerequisites:
+  - TsfTierThreeVouchers
+  - UniversalMaterialResearchT2
+  position: 11, 10
+- type: technology
+  id: ForgeTurretTSF
+  name: research-technology-forge-turret-tsf
+  entityIcon: WeaponTurretTSFMCPacked
+  discipline: Tsfmc
+  tier: 2
+  cost: 15000
+  position: 14, 2
+  technologyPrerequisites:
+  - ForgeTurretCommand
+  recipeUnlocks:
+  - WeaponTurretTSFMCPacked
+  - WeaponTurretTSFShotgunPacked
+  - WeaponTurretTSFSniperPacked
+  - WeaponTurretTSFMachinegunPacked

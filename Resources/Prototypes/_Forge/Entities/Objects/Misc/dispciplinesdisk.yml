@@ -20,31 +20,6 @@
     vendPrice: 50000
 
 - type: entity
-  id: DisciplinesDiskTSF
-  parent: BaseItem
-  name: technology disk (TSF)
-  description: Disk with TSF technology.
-  components:
-  - type: DisciplinesDisk
-    disciplines:
-    - Tsfmc
-    - TsfmcEquipment # Forge-Change
-    - TsfmcGear # Forge-Change
-    - TsfmcShipyard # Forge-Change
-    - TsfmcWeaponry # Forge-Change
-  - type: Item
-    size: Small
-  - type: Sprite
-    layers:
-    - sprite: Objects/Misc/diskcases.rsi
-      state: icon_base
-    - sprite: _Forge/Objects/Specific/Research/disciplinesdisk.rsi
-      state: tsf
-  - type: StaticPrice
-    price: 5000
-    vendPrice: 50000
-
-- type: entity
   id: DisciplinesDiskRogue
   parent: BaseItem
   name: technology disk (PDV)

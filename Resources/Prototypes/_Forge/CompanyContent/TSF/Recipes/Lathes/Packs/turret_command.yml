@@ -1,0 +1,7 @@
+- type: latheRecipePack
+  id: ForgeTurretTSF
+  recipes:
+  - WeaponTurretTSFMCPacked
+  - WeaponTurretTSFShotgunPacked
+  - WeaponTurretTSFSniperPacked
+  - WeaponTurretTSFMachinegunPacked

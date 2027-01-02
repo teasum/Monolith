@@ -212,22 +212,6 @@
   - type: Clothing
     sprite: _Forge/Clothing/Uniforms/Jumpsuits/renegate_suit.rsi
 
-# region TSF
-- type: entity
-  parent: [ ClothingUniformBase, BaseFactionGearTSFT0 ]
-  id: ClothingUniformJumpsuitTSFMCElite
-  name: elite tsf suit
-  description: A uniform gifted to the Federation by an unknown mercenary company. It is highly comfortable, whether one is stationed on a flagship or conducting combat operations.
-  suffix: TSF
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Uniforms/Jumpsuits/tsf_elite.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Uniforms/Jumpsuits/tsf_elite.rsi
-  - type: SuitSensor
-    randomMode: false
-    mode: SensorVitals
-
 # region Company
 - type: entity
   parent: ClothingUniformBase
@@ -374,7 +358,6 @@
     sprite: _Forge/Clothing/Uniforms/Jumpsuits/stormtrooperjumpsuit.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Uniforms/Jumpsuits/stormtrooperjumpsuit.rsi
-
 
 - type: entity
   parent: [UnsensoredClothingUniformBase, BaseC3SyndicateContraband, ContrabandClothing]
@@ -585,7 +568,6 @@
   - type: SuitSensor
     randomMode: false
     mode: SensorVitals
-
 
 - type: entity
   parent: [BaseC2ContrabandUnredeemable, ClothingUniformBase]

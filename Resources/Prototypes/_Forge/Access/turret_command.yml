@@ -1,12 +1,4 @@
 - type: accessLevel
-  id: TurretCommandTSF
-  name: id-card-access-level-turret-command-tsf
-
-- type: accessLevel
-  id: TurretCommandTSFShuttle
-  name: id-card-access-level-turret-command-tsf-shuttle
-
-- type: accessLevel
   id: TurretCommandNT
   name: id-card-access-level-turret-command-nt
 
@@ -33,4 +25,3 @@
 - type: accessLevel
   id: TurretCommandTraumaShuttle
   name: id-card-access-level-turret-command-trauma-shuttle
-

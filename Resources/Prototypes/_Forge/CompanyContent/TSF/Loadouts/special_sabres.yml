@@ -1,0 +1,6 @@
+- type: loadout
+  id: SpecialSabreTsf
+  name: loadout-special-sabre-tsf
+  price: 0
+  equipment:
+    belt: SeniorOfficerSheathFilled

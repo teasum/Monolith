@@ -125,13 +125,6 @@
     state: renegates
 
 - type: companyIcon
-  id: ForgeTSF
-  parent: CompanyIconBase
-  icon:
-    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
-    state: tsf
-
-- type: companyIcon
   id: ForgeTSFCivilian
   parent: CompanyIconBase
   icon:

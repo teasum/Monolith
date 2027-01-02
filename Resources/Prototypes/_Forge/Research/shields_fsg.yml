@@ -53,23 +53,6 @@
 # --- Faction & company R&D: T3 (heavy / specialized arrays) ---
 
 - type: technology
-  id: ForgeFSGShieldsTSFT3
-  name: research-technology-forge-fsg-shields-tier3
-  entityIcon: MachineShieldForgeTSFHeavyCircuitboard
-  discipline: Tsfmc
-  tier: 3
-  cost: 65000
-  recipeUnlocks:
-  - MachineShieldForgeTSFHeavyCircuitboard
-  - MachineShieldForgeTSFPrismaticCircuitboard
-  - MachineShieldForgeTSFCollisionCircuitboard
-  - MachineShieldForgeTSFSagittaCircuitboard
-  technologyPrerequisites:
-  - TsfTierThreeVouchers
-  - UniversalMaterialResearchT2
-  position: 11, 10
-
-- type: technology
   id: ForgeFSGShieldsUsspT3
   name: research-technology-forge-fsg-shields-tier3
   entityIcon: MachineShieldForgeUsspHeavyCircuitboard

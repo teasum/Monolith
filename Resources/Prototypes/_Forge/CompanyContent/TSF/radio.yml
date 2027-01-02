@@ -1,0 +1,12 @@
+- type: radioChannel
+  id: TsfTech
+  name: chat-radio-tsf-tech
+  keycode: 'з'
+  frequency: 1024
+  color: "#0c8ad3"
+- type: radioChannel
+  id: TsfCom
+  name: chat-radio-tsf-com
+  keycode: 'ю'
+  frequency: 1025
+  color: "#084d7a"

@@ -1,0 +1,30 @@
+- type: entity
+  id: ClothingNightVision2TSFMC
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NightVision
+    relayOverlay: true
+    goggleEffect: true
+    action: ActionToggleNightVision
+    viewCircleRadius: 525
+    viewCircleCount: 2
+    viewCircleSpacing: 400
+    phosphorColor: "#4ee293"
+    lightingColor: "#FFFFFFFF"
+    amplification: 1.2
+- type: entity
+  id: ClothingNightVision4TSFMC
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NightVision
+    relayOverlay: true
+    goggleEffect: true
+    action: ActionToggleNightVision
+    viewCircleRadius: 475
+    viewCircleCount: 4
+    viewCircleSpacing: 250
+    phosphorColor: "#4ee293"
+    lightingColor: "#FFFFFFFF"
+    amplification: 1.2

@@ -1,36 +1,6 @@
 # Faction heavy shield boards (material costs inherited from FSG-420 / 470P / 600C bases).
 
 - type: entity
-  id: MachineShieldForgeTSFHeavyCircuitboard
-  parent: MachineShieldFSG420Circuitboard
-  name: TSFMC Citadel shield generator board
-  description: A machine board for a TSFMC SGS-440 Citadel shield generator.
-  components:
-  - type: MachineBoard
-    prototype: ShieldGeneratorForgeTSFHeavy
-    frameSize: 2x2
-
-- type: entity
-  id: MachineShieldForgeTSFPrismaticCircuitboard
-  parent: MachineShieldFSG470PCircuitboard
-  name: TSFMC Corona Array shield generator board
-  description: A machine board for a TSFMC SGS-470P Corona Array shield generator.
-  components:
-  - type: MachineBoard
-    prototype: ShieldGeneratorForgeTSFPrismatic
-    frameSize: 2x2
-
-- type: entity
-  id: MachineShieldForgeTSFCollisionCircuitboard
-  parent: MachineShieldFSG600CCircuitboard
-  name: TSFMC Breakshell shield generator board
-  description: A machine board for a TSFMC SGS-600C Breakshell shield generator.
-  components:
-  - type: MachineBoard
-    prototype: ShieldGeneratorForgeTSFCollision
-    frameSize: 2x2
-
-- type: entity
   id: MachineShieldForgeUsspHeavyCircuitboard
   parent: MachineShieldFSG420Circuitboard
   name: Union Forward Redoubt shield generator board
@@ -148,16 +118,6 @@
   components:
   - type: MachineBoard
     prototype: ShieldGeneratorForgeUllmanCollision
-    frameSize: 2x2
-
-- type: entity
-  id: MachineShieldForgeTSFSagittaCircuitboard
-  parent: MachineShieldFSG420Circuitboard
-  name: TSFMC Sagitta shield generator board
-  description: A machine board for a TSFMC SGS-455 Sagitta shield generator.
-  components:
-  - type: MachineBoard
-    prototype: ShieldGeneratorForgeTSFSagitta
     frameSize: 2x2
 
 - type: entity

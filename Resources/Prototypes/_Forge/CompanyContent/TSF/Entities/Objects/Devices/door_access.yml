@@ -1,0 +1,21 @@
+- type: entity
+  parent: DoorElectronics
+  id: DoorElectronicsProvost
+  suffix: ВП, Locked
+  components:
+  - type: AccessReader
+    access: [["Provost"]]
+- type: entity
+  parent: DoorElectronics
+  id: DoorElectronicsProvostOfficer
+  suffix: ВП, Офицер, Locked
+  components:
+  - type: AccessReader
+    access: [["ProvostOfficer"]]
+- type: entity
+  parent: DoorElectronics
+  id: DoorElectronicsProvostInspector
+  suffix: ВП, Инспектор, Locked
+  components:
+  - type: AccessReader
+    access: [["ProvostInspector"]]

@@ -57,38 +57,6 @@
 - type: playTimeTracker
   id: JobWatchman
 
-# region Federation
-
-- type: playTimeTracker
-  id: JobTsfCommandingOfficer
-
-- type: playTimeTracker
-  id: JobTsfExecutiveOfficer
-
-- type: playTimeTracker
-  id: JobTsfSeniorOfficer
-
-- type: playTimeTracker
-  id: JobTsfSeniorAide
-
-- type: playTimeTracker
-  id: JobTsfRanger
-
-- type: playTimeTracker
-  id: JobTsfRecruit
-
-- type: playTimeTracker
-  id: JobTsfMedic
-
-- type: playTimeTracker
-  id: JobTsfsl
-
-- type: playTimeTracker
-  id: JobTsfCrew
-
-- type: playTimeTracker
-  id: JobTsfCrewOfficer
-
 # region NanoTrasen
 - type: playTimeTracker
   id: NtMedic

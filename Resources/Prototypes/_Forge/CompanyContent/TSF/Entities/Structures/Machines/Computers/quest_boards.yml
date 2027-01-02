@@ -1,0 +1,17 @@
+- type: entity
+  parent: ForgeBaseQuestBoard
+  id: ForgeQuestBoardTSF
+  name: TSF quest board
+  description: A large tactical map where you can take on quests.
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/Computers/quest_board.rsi
+    noRot: true
+    layers:
+    - state: computer
+    - state: quest_tsf
+      shader: unshaded
+  - type: WFContractBoard
+    board: TSF
+  - type: PointLight
+    color: "#047ABD"
