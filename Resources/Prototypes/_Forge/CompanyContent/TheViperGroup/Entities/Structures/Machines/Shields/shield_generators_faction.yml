@@ -1,12 +1,3 @@
-# Faction shields: tier-3 chassis (FSG-420 / 470P / 600C), 2x2 construction. Numeric stats synced to the Talantoro shield balance TSV (faction T3 grid).
-# T3 эталон в таблице: damageLimit 180000, heal 1800, baseDraw 60000, maxDraw 180000, unpoweredBonus 5, overload 120, collision 0.4.
-
-# --- TSFMC — sustained regulation fire; pays baseline draw / peak ---
-
-# --- USSP — economical convoy; softer combat regen unless collision doctrine ---
-
-# --- Renegates — brawler tempo; thin wallet or thirsty curve ---
-# --- Viper Group — strike aggression; shallow overload buffer ---
 - type: entity
   id: ShieldGeneratorForgeViperHeavy
   parent: ShieldGeneratorFSG420
@@ -49,7 +40,6 @@
     radius: 2
     energy: 1.5
     color: "#FF7A4A"
-
 - type: entity
   id: ShieldGeneratorForgeViperPrismatic
   parent: ShieldGeneratorFSG470P
@@ -92,7 +82,6 @@
     radius: 2
     energy: 1.5
     color: "#FF3344"
-
 - type: entity
   id: ShieldGeneratorForgeViperCollision
   parent: ShieldGeneratorFSG600C
@@ -135,11 +124,6 @@
     radius: 2
     energy: 1.5
     color: "#991111"
-
-# --- Ullman Industries — lean cruise draw; slow recovery from failure ---
-
-# --- Unique doctrine (one per bloc; no duplicate stat role vs Heavy/Prism/Collision lines) ---
-# --- Imperial (SIV) — TSFMC doctrine clone; golden field tint ---
 - type: entity
   id: ShieldGeneratorForgeViperKite
   parent: ShieldGeneratorFSG420
@@ -182,4 +166,3 @@
     radius: 2
     energy: 1.5
     color: "#FFAA00"
-

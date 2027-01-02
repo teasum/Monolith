@@ -1,0 +1,36 @@
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretViperPacked
+  name: packed Viper Group ballistic turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretViper
+    doAfter: 5
+    removeOnInteract: true
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretVGShotgunPacked
+  name: packed Viper Group shotgun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretVGShotgun
+    doAfter: 5
+    removeOnInteract: true
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretVGSniperPacked
+  name: packed Viper Group sniper turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretVGSniper
+    doAfter: 5
+    removeOnInteract: true
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretVGMachinegunPacked
+  name: packed Viper Group machine gun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretVGMachinegun
+    doAfter: 5
+    removeOnInteract: true

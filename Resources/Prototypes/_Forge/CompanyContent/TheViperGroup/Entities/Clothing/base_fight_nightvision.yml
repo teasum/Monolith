@@ -1,0 +1,45 @@
+- type: entity
+  id: ClothingNightVision1Viper
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NightVision
+    relayOverlay: true
+    goggleEffect: true
+    action: ActionToggleNightVision
+    viewCircleRadius: 500
+    viewCircleCount: 1
+    viewCircleSpacing: 0
+    phosphorColor: "#c2ffc2"
+    lightingColor: "#0EFFFFFF"
+    amplification: 1.2
+- type: entity
+  id: ClothingNightVision2Viper
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NightVision
+    relayOverlay: true
+    goggleEffect: true
+    action: ActionToggleNightVision
+    viewCircleRadius: 525
+    viewCircleCount: 2
+    viewCircleSpacing: 400
+    phosphorColor: "#c2ffc2"
+    lightingColor: "#0EFFFFFF"
+    amplification: 1.2
+- type: entity
+  id: ClothingNightVision4Viper
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NightVision
+    relayOverlay: true
+    goggleEffect: true
+    action: ActionToggleNightVision
+    viewCircleRadius: 475
+    viewCircleCount: 4
+    viewCircleSpacing: 250
+    phosphorColor: "#c2ffc2"
+    lightingColor: "#0EFFFFFF"
+    amplification: 1.2

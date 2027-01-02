@@ -170,12 +170,13 @@
   company: TheHive
   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconTheViperGroup
-  name: wf-sector-faction-thevipergroup
-  color: "#B82121"
-  company: TheViperGroup
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconTheViperGroup
+#   name: wf-sector-faction-thevipergroup
+#   color: "#B82121"
+#   company: TheViperGroup
+#   playerBeacons: true
 
 #Forge-Change: moved to _Forge/CompanyContent
 # - type: wfSectorFaction

@@ -23,27 +23,6 @@
     vendPrice: 50000
 
 - type: entity
-  id: DisciplinesDiskVG
-  parent: BaseItem
-  name: technology disk (VG)
-  description: Disk with VG technology.
-  components:
-  - type: DisciplinesDisk
-    disciplines:
-    - ViperGroup
-  - type: Item
-    size: Small
-  - type: Sprite
-    layers:
-    - sprite: Objects/Misc/diskcases.rsi
-      state: icon_base
-    - sprite: _Forge/Objects/Specific/Research/disciplinesdisk.rsi
-      state: viper
-  - type: StaticPrice
-    price: 5000
-    vendPrice: 50000
-
-- type: entity
   id: DisciplinesDiskNanotrasen
   parent: BaseItem
   name: technology disk (NT)

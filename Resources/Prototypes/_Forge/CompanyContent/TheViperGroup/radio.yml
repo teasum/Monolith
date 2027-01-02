@@ -1,0 +1,6 @@
+- type: radioChannel
+  id: ViperGroup
+  name: chat-radio-vipergroup
+  keycode: 'р'
+  frequency: 7001
+  color: "#B82121"

@@ -1,5 +1,3 @@
-# Faction heavy shield boards (material costs inherited from FSG-420 / 470P / 600C bases).
-
 - type: entity
   id: MachineShieldForgeViperHeavyCircuitboard
   parent: MachineShieldFSG420Circuitboard
@@ -9,7 +7,6 @@
   - type: MachineBoard
     prototype: ShieldGeneratorForgeViperHeavy
     frameSize: 2x2
-
 - type: entity
   id: MachineShieldForgeViperPrismaticCircuitboard
   parent: MachineShieldFSG470PCircuitboard
@@ -19,7 +16,6 @@
   - type: MachineBoard
     prototype: ShieldGeneratorForgeViperPrismatic
     frameSize: 2x2
-
 - type: entity
   id: MachineShieldForgeViperCollisionCircuitboard
   parent: MachineShieldFSG600CCircuitboard
@@ -29,7 +25,6 @@
   - type: MachineBoard
     prototype: ShieldGeneratorForgeViperCollision
     frameSize: 2x2
-
 - type: entity
   id: MachineShieldForgeViperKiteCircuitboard
   parent: MachineShieldFSG420Circuitboard
@@ -39,4 +34,3 @@
   - type: MachineBoard
     prototype: ShieldGeneratorForgeViperKite
     frameSize: 2x2
-

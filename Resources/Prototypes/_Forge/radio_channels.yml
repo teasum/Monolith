@@ -1,12 +1,5 @@
 # region Company
 - type: radioChannel
-  id: ViperGroup
-  name: chat-radio-vipergroup
-  keycode: 'р'
-  frequency: 7001
-  color: "#B82121"
-
-- type: radioChannel
   id: PaycheckBratva
   name: chat-radio-paycheck
   keycode: 'б'

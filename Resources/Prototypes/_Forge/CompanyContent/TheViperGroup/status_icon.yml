@@ -1,0 +1,6 @@
+- type: companyIcon
+  id: ViperGroup
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Mono/Interface/Misc/research_disciplines_viper_group.rsi
+    state: tech_tree

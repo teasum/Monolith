@@ -1,0 +1,38 @@
+- type: entity
+  abstract: true
+  id: WeaponTurretVGBase
+  name: Viper Group turret
+  suffix: VG
+  components:
+  - type: NpcFactionMember
+    factions:
+    - VGTurret
+  - type: TurretCommandLink
+    faction: VG
+- type: entity
+  parent: [BaseWeaponShotgunTurret, WeaponTurretVGBase]
+  id: WeaponTurretVGShotgun
+  name: Viper Group shotgun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretVGShotgunPackingGraph
+    node: WeaponTurretVGShotgunPacked
+- type: entity
+  parent: [BaseWeaponSniperTurret, WeaponTurretVGBase]
+  id: WeaponTurretVGSniper
+  name: Viper Group sniper turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretVGSniperPackingGraph
+    node: WeaponTurretVGSniperPacked
+- type: entity
+  parent: [BaseWeaponMachinegunTurret, WeaponTurretVGBase]
+  id: WeaponTurretVGMachinegun
+  name: Viper Group machine gun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretVGMachinegunPackingGraph
+    node: WeaponTurretVGMachinegunPacked

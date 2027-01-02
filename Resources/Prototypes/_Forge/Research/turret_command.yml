@@ -81,18 +81,3 @@
   - WeaponTurretPDVSniperPacked
   - WeaponTurretPDVMachinegunPacked
 
-- type: technology
-  id: ForgeTurretVG
-  name: research-technology-forge-turret-vg
-  entityIcon: WeaponTurretViperPacked
-  discipline: ViperGroup
-  tier: 2
-  cost: 15000
-  position: 13, 1
-  technologyPrerequisites:
-  - ForgeTurretCommand
-  recipeUnlocks:
-  - WeaponTurretViperPacked
-  - WeaponTurretVGShotgunPacked
-  - WeaponTurretVGSniperPacked
-  - WeaponTurretVGMachinegunPacked

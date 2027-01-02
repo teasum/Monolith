@@ -291,28 +291,29 @@
   whitelisted: true
   hidden: true # Forge-change: hide
 
-- type: company
-  id: TheViperGroup
-  name: Viper Group
-  description: viper-group-description
-  color: "#B82121"
-  image: /Textures/_Mono/Companies/thevipergroup.png # Example
-  whitelisted: true
-  # Forge-change: delete logins, add icon, note & special's
-  icon: ViperGroup
-  special:
-  - !type:GiveItemSpecial
-    prototype:
-    - EncryptionKeyViperGroup
-  - !type:AddAccessSpecial
-    tags:
-    - Viper
-  - !type:PlaySpawnSoundSpecial
-    sound:
-      path: /Audio/_Forge/Ambience/Antag/cut_reaper_spawn.ogg
-      params:
-        volume: -5
-        variation: 0.2
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: TheViperGroup
+#   name: Viper Group
+#   description: viper-group-description
+#   color: "#B82121"
+#   image: /Textures/_Mono/Companies/thevipergroup.png # Example
+#   whitelisted: true
+#   # Forge-change: delete logins, add icon, note & special's
+#   icon: ViperGroup
+#   special:
+#   - !type:GiveItemSpecial
+#     prototype:
+#     - EncryptionKeyViperGroup
+#   - !type:AddAccessSpecial
+#     tags:
+#     - Viper
+#   - !type:PlaySpawnSoundSpecial
+#     sound:
+#       path: /Audio/_Forge/Ambience/Antag/cut_reaper_spawn.ogg
+#       params:
+#         volume: -5
+#         variation: 0.2
 
 - type: company
   id: RedSailCorsairs

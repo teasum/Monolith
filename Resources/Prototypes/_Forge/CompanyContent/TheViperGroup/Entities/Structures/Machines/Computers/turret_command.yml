@@ -1,0 +1,20 @@
+- type: entity
+  parent: ComputerTurretCommandTSF
+  id: ComputerTurretCommandVG
+  name: Viper Group turret command console
+  description: Sets the doctrine and friend or foe list for Viper Group turrets on this grid. Lieutenants and the commander can open it.
+  components:
+  - type: TurretCommandServer
+    faction: VG
+    accent: "#6a9a48"
+  - type: AccessReader
+    access: [["ViperCommand"]]
+- type: entity
+  parent: ComputerTurretCommandVG
+  id: ComputerTurretCommandVGShuttle
+  name: Viper Group shuttle turret command console
+  suffix: Shuttle
+  description: Sets the doctrine and friend or foe list for Viper Group turrets on this shuttle. Any Viper Group member can open it.
+  components:
+  - type: AccessReader
+    access: [["Viper"]]

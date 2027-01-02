@@ -1,18 +1,4 @@
 # region Company
-- type: entity
-  parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitViperGroupTankTop
-  name: Viper tank top
-  description: VG-jumpsuit-desc
-  suffix: VG
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Uniforms/Jumpsuits/viper_group_tanktop.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Uniforms/Jumpsuits/viper_group_tanktop.rsi
-  - type: StaticPrice
-    price: 0
-    vendPrice: 1150
 
 #region Other
 - type: entity

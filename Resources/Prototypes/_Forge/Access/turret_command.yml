@@ -6,6 +6,3 @@
   id: TurretCommandNTShuttle
   name: id-card-access-level-turret-command-nt-shuttle
 
-- type: accessLevel
-  id: TurretCommandVG
-  name: id-card-access-level-turret-command-vg

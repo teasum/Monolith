@@ -1,0 +1,14 @@
+- type: vendingMachineInventory
+  id: CompanyVendInventoryViper
+  startingInventory:
+    ClothingUniformJumpsuitViperGroupUniform: 4294967295
+    ClothingUniformJumpsuitViperGroupTurtleneck: 4294967295
+    ClothingUniformJumpsuitViperGroupTankTop: 4294967295
+    ClothingOuterHardsuitViperGroupInitiate: 2
+    ClothingBeltWebbingsNormalViperGroup: 6
+    ClothingBeltWebbingsBigViperGroup: 6
+    ClothingMaskGasViperGroup: 6
+    ClothingEyesGlassesViperGroup: 6
+    DisciplinesDiskVG: 4
+    EncryptionKeyViperGroup: 3
+    TelecomServerFlatpack: 1

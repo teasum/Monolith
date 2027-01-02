@@ -52,20 +52,3 @@
 
 # --- Faction & company R&D: T3 (heavy / specialized arrays) ---
 
-- type: technology
-  id: ForgeFSGShieldsViperT3
-  name: research-technology-forge-fsg-shields-tier3
-  entityIcon: MachineShieldForgeViperHeavyCircuitboard
-  discipline: ViperGroup
-  tier: 3
-  cost: 65000
-  recipeUnlocks:
-  - MachineShieldForgeViperHeavyCircuitboard
-  - MachineShieldForgeViperPrismaticCircuitboard
-  - MachineShieldForgeViperCollisionCircuitboard
-  - MachineShieldForgeViperKiteCircuitboard
-  technologyPrerequisites:
-  - ViperGroupHardsuitBasic
-  - UniversalMaterialResearchT2
-  position: 19, 5
-

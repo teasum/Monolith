@@ -1,16 +1,4 @@
 # region Company
-- type: entity
-  parent: ClothingMaskGasSecurity
-  id: ClothingMaskGasViperGroup
-  name: viper group gas mask
-  description: A standard issue Viper Group gas mask.
-  components:
-  - type: Item
-    size: Small
-  - type: Sprite
-    sprite: _Forge/Clothing/Mask/viper_group.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Mask/viper_group.rsi
 
 #region Other
 - type: entity

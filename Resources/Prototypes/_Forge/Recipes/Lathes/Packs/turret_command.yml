@@ -44,10 +44,3 @@
   - WeaponTurretPDVSniperPacked
   - WeaponTurretPDVMachinegunPacked
 
-- type: latheRecipePack
-  id: ForgeTurretVG
-  recipes:
-  - WeaponTurretViperPacked
-  - WeaponTurretVGShotgunPacked
-  - WeaponTurretVGSniperPacked
-  - WeaponTurretVGMachinegunPacked

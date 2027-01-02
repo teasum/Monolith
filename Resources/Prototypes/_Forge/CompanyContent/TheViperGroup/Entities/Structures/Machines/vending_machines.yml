@@ -1,0 +1,27 @@
+- type: entity
+  parent: [VendingMachineAstroVend, BaseStructureDisableToolUse, BaseStructureAccessReaderImmuneToEmag]
+  id: VendingMachineCompanyViper
+  name: VG Vendor
+  description: Sells various VG equipment.
+  components:
+  - type: VendingMachine
+    pack: CompanyVendInventoryViper
+    offState: server-nopower
+    brokenState: server-nopower
+    normalState: server-off
+    ejectState: server-on
+    denyState: server-off
+  - type: MarketModifier
+    mod: 8
+  - type: Sprite
+    sprite: _Forge/Structures/Specific/Syndicate/syndicatedataconventor.rsi
+    layers:
+    - state: "server-nopower"
+      map: [ "enum.VendingMachineVisualLayers.Base" ]
+    - state: "server-off"
+      map: [ "enum.VendingMachineVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+    - state: "server-nopower"
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+  - type: AccessReader
+    requiredCompany: TheViperGroup

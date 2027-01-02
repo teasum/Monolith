@@ -1,0 +1,31 @@
+- type: technology
+  id: ForgeFSGShieldsViperT3
+  name: research-technology-forge-fsg-shields-tier3
+  entityIcon: MachineShieldForgeViperHeavyCircuitboard
+  discipline: ViperGroup
+  tier: 3
+  cost: 65000
+  recipeUnlocks:
+  - MachineShieldForgeViperHeavyCircuitboard
+  - MachineShieldForgeViperPrismaticCircuitboard
+  - MachineShieldForgeViperCollisionCircuitboard
+  - MachineShieldForgeViperKiteCircuitboard
+  technologyPrerequisites:
+  - ViperGroupHardsuitBasic
+  - UniversalMaterialResearchT2
+  position: 19, 5
+- type: technology
+  id: ForgeTurretVG
+  name: research-technology-forge-turret-vg
+  entityIcon: WeaponTurretViperPacked
+  discipline: ViperGroup
+  tier: 2
+  cost: 15000
+  position: 13, 1
+  technologyPrerequisites:
+  - ForgeTurretCommand
+  recipeUnlocks:
+  - WeaponTurretViperPacked
+  - WeaponTurretVGShotgunPacked
+  - WeaponTurretVGSniperPacked
+  - WeaponTurretVGMachinegunPacked
