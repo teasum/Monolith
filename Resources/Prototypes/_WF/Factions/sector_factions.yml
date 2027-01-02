@@ -22,12 +22,13 @@
   company: CivilDefenseMilita
   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconColonial
-  name: wf-sector-faction-colonial
-  color: "#334e6d"
-  company: Colonial
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconColonial
+#   name: wf-sector-faction-colonial
+#   color: "#334e6d"
+#   company: Colonial
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconDarkMatterEnterprises

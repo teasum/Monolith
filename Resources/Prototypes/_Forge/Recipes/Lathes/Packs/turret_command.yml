@@ -29,18 +29,9 @@
   - WeaponTurretMercenaryPacked
 
 - type: latheRecipePack
-  id: ForgeTurretNT
-  recipes:
-  - WeaponTurretNanoTrasenPacked
-  - WeaponTurretNTShotgunPacked
-  - WeaponTurretNTSniperPacked
-  - WeaponTurretNTMachinegunPacked
-
-- type: latheRecipePack
   id: ForgeTurretPDV
   recipes:
   - WeaponTurretPDVPacked
   - WeaponTurretPDVShotgunPacked
   - WeaponTurretPDVSniperPacked
   - WeaponTurretPDVMachinegunPacked
-

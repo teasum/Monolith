@@ -1,0 +1,7 @@
+- type: company
+  id: Colonial
+  form: Protagonist
+  name: NanoTrasen # Forge-change
+  color: "#334e6d" # Forge-change
+  whitelisted: true
+  hidden: true # Forge-change: hide cauz' i dont have description and im lazy to create it. If u add the desc: please switch to false

@@ -4,7 +4,6 @@
 
 #Weapon
 
-#region BM Nanotrasen
 #Clothing
 - type: entity
   parent: [ TechDiskBase, BaseFactionGearOtherFactionT1 ]

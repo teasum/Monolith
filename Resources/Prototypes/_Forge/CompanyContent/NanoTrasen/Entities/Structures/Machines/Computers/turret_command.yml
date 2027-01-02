@@ -1,0 +1,20 @@
+- type: entity
+  parent: ComputerTurretCommandTSF
+  id: ComputerTurretCommandNT
+  name: NanoTrasen turret command console
+  description: Sets the doctrine and friend or foe list for NanoTrasen turrets on this grid. The station representative can open it.
+  components:
+  - type: TurretCommandServer
+    faction: NT
+    accent: "#5090c8"
+  - type: AccessReader
+    access: [["TurretCommandNT"]]
+- type: entity
+  parent: ComputerTurretCommandNT
+  id: ComputerTurretCommandNTShuttle
+  name: NanoTrasen shuttle turret command console
+  suffix: Shuttle
+  description: Sets the doctrine and friend or foe list for NanoTrasen turrets on this shuttle. Any NanoTrasen crew member can open it.
+  components:
+  - type: AccessReader
+    access: [["TurretCommandNTShuttle"]]

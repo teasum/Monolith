@@ -1,0 +1,7 @@
+- type: entity
+  id: NanotrasenTrackingImplanter
+  suffix: NT tracking
+  parent: BaseImplantOnlyImplanter
+  components:
+  - type: Implanter
+    implant: NanotrasenTrackingImplant

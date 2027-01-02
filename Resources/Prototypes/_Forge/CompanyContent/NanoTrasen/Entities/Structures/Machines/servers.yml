@@ -1,6 +1,3 @@
-#region R&D
-
-#region Crew
 - type: entity
   id: CrewMonitoringNanotrasenServer
   parent: [CrewMonitoringServer, BaseStructureDisableToolUse]

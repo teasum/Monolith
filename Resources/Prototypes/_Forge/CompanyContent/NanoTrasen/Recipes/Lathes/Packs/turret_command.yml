@@ -1,0 +1,7 @@
+- type: latheRecipePack
+  id: ForgeTurretNT
+  recipes:
+  - WeaponTurretNanoTrasenPacked
+  - WeaponTurretNTShotgunPacked
+  - WeaponTurretNTSniperPacked
+  - WeaponTurretNTMachinegunPacked

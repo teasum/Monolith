@@ -1,8 +1,0 @@
-- type: accessLevel
-  id: TurretCommandNT
-  name: id-card-access-level-turret-command-nt
-
-- type: accessLevel
-  id: TurretCommandNTShuttle
-  name: id-card-access-level-turret-command-nt-shuttle
-
