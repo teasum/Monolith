@@ -225,12 +225,13 @@
   company: WFUnderground
   playerBeacons: true
 
-- type: wfSectorFaction
-  id: WFSectorBeaconblackhawkpmc
-  name: wf-sector-faction-blackhawkpmc
-  color: "#419E23"
-  company: blackhawkpmc
-  playerBeacons: true
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: wfSectorFaction
+#   id: WFSectorBeaconblackhawkpmc
+#   name: wf-sector-faction-blackhawkpmc
+#   color: "#419E23"
+#   company: blackhawkpmc
+#   playerBeacons: true
 
 - type: wfSectorFaction
   id: WFSectorBeaconpaycheckbratva

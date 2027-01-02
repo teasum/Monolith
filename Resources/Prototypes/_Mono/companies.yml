@@ -226,18 +226,19 @@
   image: /Textures/_Mono/Companies/ne_rd.png
   icon: Nosske # Forge-change
 
-- type: company
-  id: blackhawkpmc
-  name: Blackhawk Military Contracting
-  description: blackhawkpmc-description
-  color: "#419E23"
-  image: /Textures/_Mono/Companies/BMC.png
-  # Forge-change: add icon & special's
-  icon: Blackhawk
-  special:
-  - !type:GiveItemSpecial
-    prototype:
-    - EncryptionKeyBlackhawk
+#Forge-Change: moved to _Forge/CompanyContent
+# - type: company
+#   id: blackhawkpmc
+#   name: Blackhawk Military Contracting
+#   description: blackhawkpmc-description
+#   color: "#419E23"
+#   image: /Textures/_Mono/Companies/BMC.png
+#   # Forge-change: add icon & special's
+#   icon: Blackhawk
+#   special:
+#   - !type:GiveItemSpecial
+#     prototype:
+#     - EncryptionKeyBlackhawk
 
 # Religious groups
 

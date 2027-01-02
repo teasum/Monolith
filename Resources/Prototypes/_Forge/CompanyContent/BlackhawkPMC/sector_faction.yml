@@ -1,0 +1,6 @@
+- type: wfSectorFaction
+  id: WFSectorBeaconblackhawkpmc
+  name: wf-sector-faction-blackhawkpmc
+  color: "#419E23"
+  company: blackhawkpmc
+  playerBeacons: true

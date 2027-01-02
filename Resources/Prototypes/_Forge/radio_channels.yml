@@ -6,13 +6,6 @@
   frequency: 7002
   color: "#971f47"
 
-- type: radioChannel
-  id: Blackhawk
-  name: chat-radio-blackhawk
-  keycode: 'х'
-  frequency: 7003
-  color: "#419E23"
-
 # region Custom
 # Popular handheld / custom-key frequencies. Players pick one and tell others.
 - type: radioFrequencyPresetList

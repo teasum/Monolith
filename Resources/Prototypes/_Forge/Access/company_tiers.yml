@@ -272,36 +272,6 @@
   - NosskeEienResearchandDevelopmentTierHigh
 
 - type: accessLevel
-  id: blackhawkpmcTierLow
-  name: id-card-access-level-company-tier-low
-
-- type: accessLevel
-  id: blackhawkpmcTierMedium
-  name: id-card-access-level-company-tier-medium
-
-- type: accessLevel
-  id: blackhawkpmcTierHigh
-  name: id-card-access-level-company-tier-high
-
-- type: accessGroup
-  id: blackhawkpmcTierLow
-  tags:
-  - blackhawkpmcTierLow
-
-- type: accessGroup
-  id: blackhawkpmcTierMedium
-  tags:
-  - blackhawkpmcTierLow
-  - blackhawkpmcTierMedium
-
-- type: accessGroup
-  id: blackhawkpmcTierHigh
-  tags:
-  - blackhawkpmcTierLow
-  - blackhawkpmcTierMedium
-  - blackhawkpmcTierHigh
-
-- type: accessLevel
   id: TheHiveTierLow
   name: id-card-access-level-company-tier-low
 

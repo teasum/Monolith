@@ -41,13 +41,6 @@
     state: nosske
 
 - type: companyIcon
-  id: Blackhawk
-  parent: CompanyIconBase
-  icon:
-    sprite: /Textures/_Forge/Interface/Misc/company_icons.rsi
-    state: blackhawk
-
-- type: companyIcon
   id: TheHive
   parent: CompanyIconBase
   icon:

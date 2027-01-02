@@ -1,0 +1,6 @@
+- type: radioChannel
+  id: Blackhawk
+  name: chat-radio-blackhawk
+  keycode: 'х'
+  frequency: 7003
+  color: "#419E23"
